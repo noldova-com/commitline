@@ -1,0 +1,52 @@
+{
+  "name": "@noldova/commitline",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "npm@11.20.0",
+  "engines": {
+    "node": "26.13.1",
+    "npm": "11.20.0"
+  },
+  "workspaces": [
+    "src",
+    "src/noldova.commitline.docs"
+  ],
+  "scripts": {
+    "build": "node scripts/installs/root-install.ts && node scripts/build.ts",
+    "build:app": "node scripts/app.ts build",
+    "build:docs": "npm run docs:build --workspace src/noldova.commitline.docs",
+    "format:documents": "node scripts/format-documents.ts",
+    "install:app": "node scripts/app.ts install",
+    "install:root": "node scripts/installs/root-install.ts --with-scripts",
+    "lock:app": "node scripts/app.ts lock",
+    "package:app": "node scripts/app.ts package",
+    "package:smoke": "node scripts/app.ts package-smoke",
+    "relock:app": "npm run install:root && npm run build && npm run lock:app",
+    "set-version": "node scripts/set-version.ts",
+    "start": "node scripts/app.ts start",
+    "test": "node scripts/test.ts",
+    "test:angular": "node scripts/test.ts angular",
+    "test:docs": "npm run docs:test --workspace src/noldova.commitline.docs"
+  },
+  "dependencies": {
+    "@noldova/context.collections": "0.0.18",
+    "@noldova/context.core": "0.0.18",
+    "@noldova/context.exceptions": "0.0.18",
+    "@noldova/context.processes": "0.0.18"
+  },
+  "devDependencies": {
+    "@noldova/context.testing": "0.0.18",
+    "@noldova/context.text": "0.0.18",
+    "@types/node": "26.6.6",
+    "typescript": "6.0.3"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "esbuild": false,
+    "fsevents": false,
+    "lmdb": false,
+    "msgpackr-extract": false
+  }
+}

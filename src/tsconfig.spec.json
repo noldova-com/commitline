@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../_build/angular/spec-tsc",
+    "types": [
+      "vitest/globals"
+    ],
+    "paths": {
+      "@noldova/commitline.window": [
+        "./noldova.commitline.window/src/api/index.ts"
+      ],
+      "@noldova/commitline/window": [
+        "./noldova.commitline/src/api/index.ts"
+      ],
+      "@noldova/commitline/module.json": [
+        "./noldova.commitline/module.json"
+      ]
+    }
+  },
+  "include": [
+    "noldova.commitline/src/api/index.ts",
+    "noldova.commitline.window/src/**/*.ts",
+    "noldova.commitline.window/tests/**/*.ts"
+  ]
+}

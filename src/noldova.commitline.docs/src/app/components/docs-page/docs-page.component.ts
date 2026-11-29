@@ -1,0 +1,38 @@
+/**
+ * @license
+ * Copyright (c) Noldova.
+ *
+ * This source code is licensed under the license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+import { Component, input } from "@angular/core";
+import { MessageImageDirective } from "@noldova/ui.components.angular";
+import { MarkdownViewComponent } from "@noldova/ui.components.angular/markdown";
+
+import type { DocsPage } from "../../models/docs-page";
+import { DocsLinksDirective } from "../docs-links/docs-links.directive";
+
+@Component({
+  selector: "nol-docs-page",
+  imports: [DocsLinksDirective, MarkdownViewComponent, MessageImageDirective],
+  templateUrl: "./docs-page.component.html"
+})
+export class DocsPageComponent {
+  private static readonly SHOTS_PREFIX: string = "/screenshots/";
+  private static readonly SHOT: RegExp = /\.png$/u;
+  private static readonly DARK_SHOT: string = "-dark.png";
+  private static readonly MISSING: string = "nol-docs-shot-missing";
+
+  public readonly page = input.required<DocsPage>();
+
+  protected darkSource(source: string): string | null {
+    if (!source.startsWith(DocsPageComponent.SHOTS_PREFIX) || !DocsPageComponent.SHOT.test(source) || source.endsWith(DocsPageComponent.DARK_SHOT))
+      return null;
+    return source.replace(DocsPageComponent.SHOT, DocsPageComponent.DARK_SHOT);
+  }
+
+  protected hide(image: HTMLImageElement): void {
+    image.classList.add(DocsPageComponent.MISSING);
+  }
+}

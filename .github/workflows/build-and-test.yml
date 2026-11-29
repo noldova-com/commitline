@@ -1,0 +1,223 @@
+# @license
+# Copyright (c) Noldova.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+name: Build and test
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  versions:
+    name: Versions
+    uses: noldova-com/.github/.github/workflows/versions.yml@43df1a5296a892a1ed162a02ca2af77902d19bb8 # v2.51.2
+    permissions: {}
+    with:
+      targets: linux-x64 linux-arm64 windows-x64 windows-arm64 macos-x64 macos-arm64
+
+  build-and-test:
+    name: Build and test
+    uses: noldova-com/.github/.github/workflows/build-and-test.yml@43df1a5296a892a1ed162a02ca2af77902d19bb8 # v2.51.2
+    permissions:
+      contents: read
+      packages: read
+    with:
+      targets: ${{ github.event_name == 'push' && 'linux-x64 linux-arm64 windows-x64 windows-arm64 macos-x64 macos-arm64' || 'linux-x64 windows-x64 macos-arm64' }}
+      separate-test: angular
+      separate-test-report: |
+        node_modules/.vite
+        _build/angular-tests.log
+        _build/angular-pre-bundle.json
+        _build/angular-spec-transforms
+        src/.vitest/attachments
+      timeout-minutes: 55
+
+  angular:
+    name: ${{ matrix.target }}, Angular tests and app
+    needs: versions
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(github.event_name == 'push' && '["Linux arm64", "Windows x64", "Windows arm64", "macOS x64", "macOS arm64"]' || '["Windows x64", "macOS arm64"]') }}
+    runs-on: ${{ fromJSON(matrix.target == 'Linux arm64' && needs.versions.outputs.runs-on-linux-arm64 || matrix.target == 'Windows x64' && needs.versions.outputs.runs-on-windows-x64 || matrix.target == 'Windows arm64' && needs.versions.outputs.runs-on-windows-arm64 || matrix.target == 'macOS x64' && needs.versions.outputs.runs-on-macos-x64 || needs.versions.outputs.runs-on-macos-arm64) }}
+    timeout-minutes: 55
+    env:
+      npm_config_ignore_scripts: 'true'
+    steps:
+      - name: Check out the revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+
+      - name: Move the checkout to a Dev Drive on Windows arm64
+        if: matrix.target == 'Windows arm64'
+        timeout-minutes: 5
+        env:
+          MSYS_NO_PATHCONV: '1'
+        run: |
+          vhd="$RUNNER_TEMP\dev-drive.vhdx"
+          script="$RUNNER_TEMP\dev-drive.txt"
+          printf '%s\r\n' "create vdisk file=\"$vhd\" maximum=40960 type=expandable" "select vdisk file=\"$vhd\"" 'attach vdisk' 'convert gpt' 'create partition primary' 'assign letter=R' > "$script"
+          diskpart /s "$script"
+          echo Y | format.com R: /DevDrv /Q /V:DevDrive /Y
+          fsutil devdrv query R:
+          cp -a "$GITHUB_WORKSPACE" /r/commitline
+          mkdir -p /r/tmp /r/npm-cache
+          printf '%s\n' 'APP_ROOT=R:\commitline' 'TEMP=R:\tmp' 'TMP=R:\tmp' 'npm_config_cache=R:\npm-cache' >> "$GITHUB_ENV"
+
+      - name: Verify the toolchain
+        run: |
+          node --version
+          npm --version
+          test "$(node --version)" = v26.13.1
+          test "$(npm --version)" = 11.20.0
+
+      - name: Install the dependencies
+        working-directory: ${{ env.APP_ROOT || github.workspace }}
+        timeout-minutes: 8
+        run: npm run install:root
+
+      - name: Build
+        working-directory: ${{ env.APP_ROOT || github.workspace }}
+        timeout-minutes: 6
+        run: npm run build
+
+      - name: Test
+        working-directory: ${{ env.APP_ROOT || github.workspace }}
+        id: test
+        timeout-minutes: 12
+        run: npm run test:angular
+
+      - name: Keep the Angular tests' log, pre-bundle and failure screenshots
+        if: failure() && steps.test.outcome == 'failure'
+        timeout-minutes: 5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: angular-pre-bundle-${{ matrix.target }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.APP_ROOT || github.workspace }}/node_modules/.vite
+            ${{ env.APP_ROOT || github.workspace }}/_build/angular-tests.log
+            ${{ env.APP_ROOT || github.workspace }}/_build/angular-pre-bundle.json
+            ${{ env.APP_ROOT || github.workspace }}/_build/angular-spec-transforms
+            ${{ env.APP_ROOT || github.workspace }}/src/.vitest/attachments
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Install the app
+        working-directory: ${{ env.APP_ROOT || github.workspace }}
+        timeout-minutes: 10
+        run: npm run install:app
+
+      - name: Build the app
+        working-directory: ${{ env.APP_ROOT || github.workspace }}
+        timeout-minutes: 10
+        run: npm run build:app
+
+  docs:
+    name: Docs site tests
+    needs: versions
+    runs-on: ${{ fromJSON(needs.versions.outputs.runs-on-linux-x64) }}
+    timeout-minutes: 30
+    env:
+      npm_config_ignore_scripts: 'true'
+    steps:
+      - name: Check out the revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+
+      - name: Verify the toolchain
+        run: |
+          node --version
+          npm --version
+          test "$(node --version)" = v26.13.1
+          test "$(npm --version)" = 11.20.0
+
+      - name: Install the dependencies
+        timeout-minutes: 8
+        run: npm run install:root
+
+      - name: Build
+        timeout-minutes: 6
+        run: npm run build
+
+      - name: Build and test the docs site
+        id: test
+        timeout-minutes: 15
+        run: npm run test:docs
+
+      - name: Keep the docs site's test report and failure screenshots
+        if: failure() && steps.test.outcome == 'failure'
+        timeout-minutes: 5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-tests-${{ github.run_attempt }}
+          path: |
+            _build/docs-tests.json
+            src/noldova.commitline.docs/.vitest/attachments
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+  package:
+    name: Package unsigned
+    needs: versions
+    uses: noldova-com/desktop/.github/workflows/package-app.yml@a77013c90ee6d8c2ebb0124c20f99178f739b1af # v0.0.19
+    with:
+      app-folder: app
+      prepare: npm run build && npm run install:app && npm run build:app
+      targets: ${{ format('[{{"target":"Linux x64","runner":{0},"architecture":"x64","platform":"linux","signed":"false"}}]', toJSON(needs.versions.outputs.runs-on-linux-x64)) }}
+      signed: false
+
+  all-targets:
+    name: All targets
+    needs: [build-and-test, angular, docs, package]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require the shared build and test, the Angular tests and app on every other target, the docs site's tests and the package to pass
+        env:
+          RESULT: ${{ needs.build-and-test.result }}
+          ANGULAR_RESULT: ${{ needs.angular.result }}
+          DOCS_RESULT: ${{ needs.docs.result }}
+          PACKAGE_RESULT: ${{ needs.package.result }}
+        run: |
+          echo "The shared build and test's result: $RESULT; the Angular tests and app's result: $ANGULAR_RESULT; the docs site's tests' result: $DOCS_RESULT; the package's result: $PACKAGE_RESULT"
+          if [ "$RESULT" = cancelled ] || [ "$ANGULAR_RESULT" = cancelled ] || [ "$DOCS_RESULT" = cancelled ] || [ "$PACKAGE_RESULT" = cancelled ]; then
+            echo "::error::A job was cancelled, not failed by a test: it ran out its time limit, or a newer push replaced the run."
+          fi
+          test "$RESULT" = success
+          test "$ANGULAR_RESULT" = success
+          test "$DOCS_RESULT" = success
+          test "$PACKAGE_RESULT" = success

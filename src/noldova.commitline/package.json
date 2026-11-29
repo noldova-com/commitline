@@ -1,0 +1,34 @@
+{
+  "name": "@noldova/commitline",
+  "version": "__VERSION__",
+  "private": true,
+  "description": "Commitline's module for apps on Noldova Desktop: its declaration, module.json, and its window part.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noldova-com/commitline.git",
+    "directory": "src/noldova.commitline"
+  },
+  "homepage": "https://github.com/noldova-com/commitline#readme",
+  "bugs": {
+    "url": "https://github.com/noldova-com/commitline/issues"
+  },
+  "exports": {
+    "./window": {
+      "types": "./api/index.d.ts",
+      "default": "./api/index.js"
+    },
+    "./module.json": "./module.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "**/*.js",
+    "**/*.js.map",
+    "api/index.d.ts",
+    "module.json"
+  ],
+  "dependencies": {
+    "@noldova/commitline.window": "__VERSION__"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@noldova/commitline.window",
+  "version": "__VERSION__",
+  "private": true,
+  "description": "Commitline's window part: its welcome page and its Open repository command, compiled as an Angular package in partial compilation mode.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noldova-com/commitline.git",
+    "directory": "src/noldova.commitline.window"
+  },
+  "homepage": "https://github.com/noldova-com/commitline#readme",
+  "bugs": {
+    "url": "https://github.com/noldova-com/commitline/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./api/index.d.ts",
+      "default": "./api/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "**/*.js",
+    "**/*.js.map",
+    "api/index.d.ts"
+  ],
+  "peerDependencies": {
+    "@angular/core": "22.3.0",
+    "@noldova/desktop.window": ">=0.0.19 <0.1.0",
+    "@noldova/git.window": "0.0.10",
+    "@noldova/ui.components.angular": ">=0.0.44 <0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/core": {
+      "optional": true
+    },
+    "@noldova/desktop.window": {
+      "optional": true
+    },
+    "@noldova/git.window": {
+      "optional": true
+    },
+    "@noldova/ui.components.angular": {
+      "optional": true
+    }
+  }
+}

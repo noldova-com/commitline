@@ -1,0 +1,34 @@
+<!--
+@license
+Copyright (c) Noldova.
+
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Noldova Commitline — Docs</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="brand/commitline-icon-128.png" type="image/png" sizes="128x128" />
+    <link rel="icon" href="brand/commitline-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="brand/commitline-icon-512.png" sizes="512x512" />
+    <meta name="description" content="A Git client for any repository, on Windows, macOS and Linux, with GitHub and Azure DevOps built in. Commit, merge and rebase, and take back what you just did with one key." />
+    <script>
+      try {
+        const theme = localStorage.getItem("noldova-theme");
+        if (theme === "light")
+          document.documentElement.setAttribute("data-nol-theme-mode", "Light");
+        if (theme === "dark")
+          document.documentElement.setAttribute("data-nol-theme-mode", "Dark");
+      }
+      catch {
+      }
+    </script>
+  </head>
+  <body>
+    <nol-docs-root></nol-docs-root>
+  </body>
+</html>

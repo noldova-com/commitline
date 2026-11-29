@@ -1,0 +1,79 @@
+/**
+ * @license
+ * Copyright (c) Noldova.
+ *
+ * This source code is licensed under the license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+:host {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--nol-text);
+  font-family: var(--nol-font-sans);
+  font-size: var(--nol-text-panel);
+}
+
+.welcome {
+  display: grid;
+  gap: var(--nol-space-2);
+  justify-items: start;
+  box-sizing: border-box;
+  width: min(30rem, 100%);
+  padding: var(--nol-space-4);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+h2 {
+  margin: var(--nol-space-3) 0 0;
+  color: var(--nol-text-muted);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.lead {
+  margin: 0 0 var(--nol-space-2);
+  color: var(--nol-text-muted);
+}
+
+ul {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent {
+  display: grid;
+  width: 100%;
+  padding: var(--nol-space-1) var(--nol-space-2);
+  border: none;
+  border-radius: var(--nol-radius-small);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.recent:hover {
+  background: var(--nol-hover);
+}
+
+.name {
+  color: var(--nol-link);
+}
+
+.path {
+  overflow: hidden;
+  color: var(--nol-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
