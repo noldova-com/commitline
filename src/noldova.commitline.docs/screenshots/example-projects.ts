@@ -8,7 +8,7 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rename, rm, rmdir, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
@@ -17,29 +17,37 @@ import { ExampleRepository } from "./example-repository.ts";
 
 export class ExampleProjects {
   public static readonly FOLDER: string = "/Users/Shared/Projects";
-  private static readonly REMOTES: string = path.join(ExampleProjects.FOLDER, ".remotes");
   private static readonly SERVER: string = "https://git.example.com/garden/";
   private static readonly OWN_FOLDERS: ReadonlySet<string> = new Set(["garden-planner", "garden-planner-seed-names", "seed-library", "compost-log", "plant-notes", ".remotes"]);
 
   public readonly home: string;
-  public readonly garden: string = path.join(ExampleProjects.FOLDER, "garden-planner");
-  public readonly seeds: string = path.join(ExampleProjects.FOLDER, "seed-library");
-  public readonly compost: string = path.join(ExampleProjects.FOLDER, "compost-log");
-  public readonly notes: string = path.join(ExampleProjects.FOLDER, "plant-notes");
-  public readonly trial: string = path.join(ExampleProjects.FOLDER, "garden-planner-seed-names");
+  public readonly garden: string;
+  public readonly seeds: string;
+  public readonly compost: string;
+  public readonly notes: string;
+  public readonly trial: string;
+  private readonly folder: string;
+  private readonly remotes: string;
   private readonly work: string;
 
-  public constructor(work: string) {
+  public constructor(work: string, folder: string) {
     this.work = work;
+    this.folder = folder;
     this.home = path.join(work, "home");
+    this.garden = path.join(folder, "garden-planner");
+    this.seeds = path.join(folder, "seed-library");
+    this.compost = path.join(folder, "compost-log");
+    this.notes = path.join(folder, "plant-notes");
+    this.trial = path.join(folder, "garden-planner-seed-names");
+    this.remotes = path.join(folder, ".remotes");
   }
 
   public async createAsync(): Promise<void> {
-    if (existsSync(ExampleProjects.FOLDER)) {
-      const entries = await readdir(ExampleProjects.FOLDER);
+    if (existsSync(this.folder)) {
+      const entries = await readdir(this.folder);
       if (entries.some(t => !ExampleProjects.OWN_FOLDERS.has(t)))
-        throw new Error(`${ExampleProjects.FOLDER} is already there, with ${entries.join(", ")}; the screenshots need it empty.`);
-      await rename(ExampleProjects.FOLDER, path.join(os.homedir(), ".Trash", `screenshots-projects-${Date.now()}`));
+        throw new Error(`${this.folder} is already there, with ${entries.join(", ")}; the screenshots need it empty.`);
+      await rename(this.folder, path.join(os.homedir(), ".Trash", `screenshots-projects-${Date.now()}`));
     }
     await mkdir(this.home, { recursive: true });
     await writeFile(path.join(this.home, ".zshrc"), "PROMPT='%1~ %# '\nzle-line-init() { print >> \"$HOME/.prompts\" }\nzle -N zle-line-init\n");
@@ -60,7 +68,12 @@ export class ExampleProjects {
   }
 
   public async removeAsync(): Promise<void> {
-    await rm(ExampleProjects.FOLDER, { recursive: true, force: true });
+    if (!existsSync(this.folder))
+      return;
+    for (const name of ExampleProjects.OWN_FOLDERS)
+      await rm(path.join(this.folder, name), { recursive: true, force: true });
+    if ((await readdir(this.folder)).length === 0)
+      await rmdir(this.folder);
   }
 
   public async changeReadmeAsync(): Promise<void> {
@@ -74,11 +87,11 @@ export class ExampleProjects {
 
   public async putBehindAsync(folder: string, file: string, text: string, message: string, who: ExamplePerson): Promise<void> {
     const name = path.basename(folder);
-    const bare = path.join(ExampleProjects.REMOTES, `${name}.git`);
-    await mkdir(ExampleProjects.REMOTES, { recursive: true });
+    const bare = path.join(this.remotes, `${name}.git`);
+    await mkdir(this.remotes, { recursive: true });
     execFileSync("git", ["init", "-q", "--bare", "-b", "main", bare]);
     const repository = new ExampleRepository(folder, this.home);
-    repository.git(["config", `url.${ExampleProjects.REMOTES}/.insteadOf`, ExampleProjects.SERVER]);
+    repository.git(["config", `url.${this.remotes}/.insteadOf`, ExampleProjects.SERVER]);
     repository.git(["remote", "add", "origin", `${ExampleProjects.SERVER}${name}.git`]);
     repository.git(["push", "-q", "-u", "origin", "main"]);
     const other = path.join(this.work, `${name}-other`);
@@ -97,13 +110,13 @@ export class ExampleProjects {
   }
 
   private async createGardenAsync(): Promise<void> {
-    const bare = path.join(ExampleProjects.REMOTES, "garden-planner.git");
+    const bare = path.join(this.remotes, "garden-planner.git");
     await mkdir(this.garden, { recursive: true });
-    await mkdir(ExampleProjects.REMOTES, { recursive: true });
+    await mkdir(this.remotes, { recursive: true });
     execFileSync("git", ["init", "-q", "--bare", "-b", "main", bare]);
     const repository = new ExampleRepository(this.garden, this.home);
     repository.git(["init", "-q", "-b", "main"]);
-    repository.git(["config", `url.${ExampleProjects.REMOTES}/.insteadOf`, ExampleProjects.SERVER]);
+    repository.git(["config", `url.${this.remotes}/.insteadOf`, ExampleProjects.SERVER]);
     repository.git(["remote", "add", "origin", `${ExampleProjects.SERVER}garden-planner.git`]);
     await repository.commitAsync("README.md", "# Garden planner\n\nPlans beds, seeds and watering for a small garden.\n", "Start the garden planner", ExamplePerson.AVERY);
     await repository.commitAsync("src/beds.ts", "export const beds = [\"north\", \"south\"];\n", "Add the north and south beds", ExamplePerson.ROBIN);

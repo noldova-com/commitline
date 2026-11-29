@@ -47,10 +47,10 @@ export class TakeScreenshots {
     await mkdir(records, { recursive: true });
     const executable = await this.prepareBinaryAsync();
     const appPackage = path.join(this.root, TakeScreenshots.APP, ...TakeScreenshots.PACKAGE);
-    const projects = new ExampleProjects(work);
+    const projects = new ExampleProjects(work, ExampleProjects.FOLDER);
     let missed: readonly string[] = [];
+    await projects.createAsync();
     try {
-      await projects.createAsync();
       const window = await ScreenshotWindow.launchAsync(executable, appPackage, path.join(work, "main"), projects.home, process.env, [pictures, records], this.only);
       const messages: string[] = [];
       window.page.on("console", message => messages.push(`${message.type()}: ${message.text()}`));

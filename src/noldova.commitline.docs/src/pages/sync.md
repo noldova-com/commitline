@@ -20,8 +20,8 @@ The status bar then says **Fetched just now**, and later **Fetched 5 minutes ago
 ## Pull
 
 **Pull**, on History's toolbar, fetches, then moves your branch forward to its upstream.
-Or run **Git: Pull** from **Search** or **Show all commands**, while the Git view is open.
 It only ever fast-forwards: it never makes a merge commit and never rebases.
+Or run **Git: Pull** from **Search** or **Show all commands**, while the Git view is open.
 Changes you haven't committed stay, unless the pull would overwrite one: then Git doesn't pull, and Commitline names the files.
 Commit or stash them first.
 

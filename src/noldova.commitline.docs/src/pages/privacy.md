@@ -54,5 +54,5 @@ These are in ~/.noldova/commitline and in Noldova/Commitline (noldova/commitline
 **Checkpoints.**
 Before each Discard, Commitline copies the working folder's files into a checkpoint, so that Undo can bring them back.
 Checkpoints stay in the data folder and are never added to your repository.
-Commitline doesn't delete them, and it can't delete them for you yet.
-For now the only way is to delete the folder ~/.noldova/commitline by hand, which also removes Commitline's settings and sign-ins.
+Commitline doesn't delete them, and it can't delete them for you.
+The only way is to delete the folder ~/.noldova/commitline by hand, which also removes Commitline's settings and sign-ins.

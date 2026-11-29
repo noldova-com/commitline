@@ -4,7 +4,7 @@ Signed in to GitHub, Commitline shows your branch's pull request and its checks,
 It does the same for a repository on a GitHub Enterprise server you connected an account to.
 To sign in, see [Accounts and hosts](accounts.md#sign-in-to-github); for GitHub Enterprise, see [Connect to GitHub Enterprise](accounts.md#connect-to-github-enterprise).
 
-Commitline has no pull request page for GitHub yet: a GitHub pull request opens on github.com, in your browser.
+Commitline has no pull request page for GitHub: a GitHub pull request opens on github.com, in your browser.
 
 ## Your branch's pull request
 
@@ -54,7 +54,7 @@ GitHub pull requests don't fill the **Waiting for review** view, and don't show 
 In commit messages, Commitline recognises GitHub issues and pull requests:
 - links to `github.com/…/issues/12` and `github.com/…/pull/34`;
 - `owner/repo#12`;
-- `#12`, in a repository on github.com.
+- `#12`, in a repository on github.com;
 - links to issues and pull requests on a GitHub Enterprise server you're connected to, and `#12` in a repository there.
 
 Signed in, each becomes a chip with its kind and state: open, draft, merged, closed, done or not planned.

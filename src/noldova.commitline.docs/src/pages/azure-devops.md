@@ -48,7 +48,7 @@ When you sign out of Azure DevOps, an open pull request says so, with **Sign in*
 - **Resolve** and **Reactivate** change a thread's state.
   Resolved threads fold up to their first comment.
 
-You can reply to threads, but not start a new one yet; do that on Azure DevOps.
+You can reply to threads, but not start a new one; do that on Azure DevOps.
 
 ### Vote
 
@@ -115,5 +115,5 @@ Point at a chip to see its card, with **Create a branch**; see [Work items](work
 
 ## Limits
 
-- You can't publish a draft, start a comment thread, or reactivate an abandoned pull request in Commitline yet; do that on Azure DevOps.
+- You can't publish a draft, start a comment thread, or reactivate an abandoned pull request in Commitline; do that on Azure DevOps.
 - When Azure DevOps limits your requests, Commitline says so: try again later.

@@ -32,7 +32,7 @@ On Windows, the first of PowerShell 7, Windows PowerShell, Command Prompt and Gi
 - **Restart**, in a tab's menu, starts its shell again.
 - Ctrl+Shift+W, on Windows and Linux, closes the tab and ends its shell.
 
-The right-click menu doesn't open over a terminal yet; use the keys above.
+The right-click menu doesn't open over a terminal; use the keys above.
 
 At a bash, zsh or PowerShell prompt, Commitline helps as you type:
 - it suggests an earlier command in grey; → or End takes it;
