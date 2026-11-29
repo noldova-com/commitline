@@ -4,6 +4,8 @@ Each release's changes, newest first; `npm run set-version` names a release over
 
 ## Unreleased
 
+## 0.0.1
+
 ### Added
 
 - **Commitline:** a desktop Git client on Noldova Desktop, for Windows, macOS and Linux.
