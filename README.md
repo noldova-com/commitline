@@ -5,7 +5,7 @@
 
 Commitline is a desktop Git client.
 It opens a Git repository and shows its history, changes and branches, keeps a list of recent repositories, and shows them side by side on its Dashboard: each one's branch, sync state and changes.
-It works with repositories hosted on GitHub and Azure DevOps, and has a terminal and checkpoints, which keep a folder's files at chosen moments, beside the repository.
+It works with repositories hosted on GitHub and Azure DevOps, and has a terminal and checkpoints, copies of a folder's files taken before a discard so it can be undone, beside the repository.
 
 Commitline runs on Windows and Linux, on x64 and ARM64, and on macOS, on both Apple Silicon and Intel.
 To report a bug or ask for a change, open an issue in this repository, as the organization's [contributing guide](https://github.com/noldova-com/.github/blob/main/CONTRIBUTING.md) says.
@@ -110,7 +110,7 @@ It includes third-party material under its own licenses:
 |---|---|---|---|
 | The en-US spelling dictionary, from SCOWL | `assets/dictionaries/` | The SCOWL license, in `assets/dictionaries/en-US-SCOWL.txt`, and the dictionaries' terms in `assets/dictionaries/HUNSPELL-DICTIONARIES-COPYING.txt` | Every copy keeps the copyright notices and the license text. |
 | The fonts and icons of the window | `@noldova/ui.components.angular`, bundled into the window | Their own licenses, which [its README](https://github.com/noldova-com/ui-components#license) lists | As their licenses say. |
-| Git, which the app ships to run Git commands | `@noldova/checkpoints.git.<platform>-<arch>`, the Git build for each platform, which `@noldova/checkpoints` installs | GNU General Public License, version 2 | Each release in [noldova-com/downloads](https://github.com/noldova-com/downloads/releases) carries, next to its installers, the exact source archive of each platform's Git build. |
+| Git, which the app ships for its checkpoints | `@noldova/checkpoints.git.<platform>-<arch>` | GPL-2.0 and other licenses; the app's license notice lists them | Each release's notes in [noldova-com/downloads](https://github.com/noldova-com/downloads/releases) link the upstream source. |
 | The app's npm packages | `package-lock.json` | Their own licenses, which their packages carry | As their licenses say. |
 
 Angular, Azure DevOps, Electron, Git, GitHub, Linux, macOS, Node.js, npm, Windows and the other product names used here are names of their owners.
