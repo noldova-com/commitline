@@ -40,8 +40,10 @@ Commitline follows changes you make anywhere, in your editor or a terminal, and 
 - **Stage** on a file stages all of its changes; **Stage all** on the **Changes** group stages every file.
 - **Unstage** and **Unstage all**, on **Staged**, take them back out.
 
+A file's buttons show when you point at it or move to it with the keyboard, and while its diff is open.
+
 To stage only part of a file:
-1. Choose **Show the diff** on the file.
+1. Choose the file, or **Show the diff** on it.
 2. Choose **Stage hunk** on a block of changes to stage that block.
 3. Or click the lines you want, added or removed: the button then reads **Stage 2 lines**, and stages only those.
 
@@ -61,6 +63,8 @@ The commit uses your own Git: your name and email, your hooks, and your signing.
 When Git signs your commits, the box says so, such as **Signed with SSH key**.
 
 **Commit** stays off until there's a message, something staged, and no conflict left.
+**Git: Stage all** and **Git: Commit** do the same from **Search** or **Show all commands**, while the Git view is open.
+You can give them keys in **Settings › Keyboard shortcuts**.
 
 ### Commit and push
 
@@ -86,7 +90,7 @@ It's off during a merge, rebase, cherry-pick or revert, too.
 
 ## The pull request and checks
 
-When your remote is on GitHub or Azure DevOps and you're signed in, a row in the Git view shows your branch's pull request and its checks.
+When your remote is on GitHub, a GitHub Enterprise server or Azure DevOps and you're signed in, a row in the Git view shows your branch's pull request and its checks.
 See [GitHub](github.md) and [Azure DevOps](azure-devops.md).
 
 On any other server, the row says it's a plain Git server, with no pull requests or checks to show.

@@ -21,6 +21,7 @@ In Settings, **Check for updates** decides when Commitline checks: **Automatical
   It's on by default; turn it off in Settings › Git › Show Gravatar pictures.
   Gravatar receives a SHA-256 hash of the author's email address, never the address itself, and sees your IP address under its own privacy policy.
 - **github.com, api.github.com and avatars.githubusercontent.com**, only when you sign in to GitHub or are signed in, for pull requests, checks, review requests and people's pictures.
+- **Your GitHub Enterprise server**, only when you connect an account to it, for your account, pull requests, checks and review requests.
 - **dev.azure.com**, only when you're signed in to Azure DevOps, for pull requests, work items and your account.
 - **vssps.dev.azure.com**, only when you're signed in to Azure DevOps, for people search and pictures.
 - **login.microsoftonline.com**, only when you sign in with Microsoft, for Microsoft's sign-in.
@@ -35,13 +36,15 @@ Your sign-ins are encrypted with your system's keyring (the Keychain on macOS, D
 Without a keyring, as on some Linux desktops, Commitline can't keep a sign-in.
 Signing out removes the token from this computer.
 It doesn't revoke it at GitHub or Microsoft; GitHub's sign-in links to the GitHub page where you can revoke it.
+For GitHub Enterprise, **Manage tokens on the server** opens the server's token page, where you can revoke it.
 Microsoft sign-in may need your organisation's admin to approve Commitline.
 A personal access token works without that.
+To choose a GitHub account, Commitline reads the user name in a remote's address; it keeps it only in memory while it runs, and never writes it to a log.
 
 ## On your computer
 
 Commitline keeps:
-- its settings, your encrypted sign-ins, the window's layout and size, recent commands and the permission answers you asked it to remember, in one database;
+- its settings, your encrypted sign-ins with the list of your accounts and which account you chose for each repository, the window's layout and size, recent commands and the permission answers you asked it to remember, in one database;
 - your 20 most recent repositories, your workspaces and a rebase plan you're working on;
 - logs of this run and the last, limited in size, with secrets removed;
 - update and tray settings.
@@ -51,5 +54,5 @@ These are in ~/.noldova/commitline and in Noldova/Commitline (noldova/commitline
 **Checkpoints.**
 Before each Discard, Commitline copies the working folder's files into a checkpoint, so that Undo can bring them back.
 Checkpoints stay in the data folder and are never added to your repository.
-Commitline doesn't delete them, and it can't delete them for you yet.
-For now the only way is to delete the folder ~/.noldova/commitline by hand, which also removes Commitline's settings and sign-ins.
+Commitline doesn't delete them, and it can't delete them for you.
+The only way is to delete the folder ~/.noldova/commitline by hand, which also removes Commitline's settings and sign-ins.

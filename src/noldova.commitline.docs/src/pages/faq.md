@@ -13,24 +13,26 @@ See [Install](install.md).
 
 ### Does it work with GitLab, Bitbucket or my own server?
 
-Sign-in and pull requests are for GitHub and Azure DevOps.
+Sign-in and pull requests are for GitHub, GitHub Enterprise and Azure DevOps.
 Fetch, pull and push work with any remote your own Git can reach.
 
 ### Does it work with GitHub Enterprise?
 
-Not yet: Commitline's GitHub sign-in is for github.com.
-Your Enterprise repositories still work as plain Git.
+Yes, with a personal access token.
+In **Settings › Accounts and hosts**, choose **Connect** on **GitHub Enterprise**, type your server's name, and paste a token with the `repo` scope.
+**Create a token on the server** opens the server's page for one.
+A repository on that server then shows its pull requests and checks.
 
 ### What can't Ctrl+Z undo?
 
-Pushes and fetches, because the remote already has them, and resolving a conflict or continuing or aborting a merge or rebase.
+Pushes and fetches, because the remote already has them, and resolving a conflict, continuing, skipping a commit or aborting, in a merge, rebase, cherry-pick or revert.
 They show in **Recent actions** with Undo turned off.
 Recent actions last while Commitline is open.
 [Undo](undo.md) has the whole list.
 
 ### Can I clone a repository?
 
-Not in Commitline yet.
+Not in Commitline.
 Run `git clone` in a terminal, such as **View › New Terminal**, then open the folder.
 See [Open a repository](open-repository.md#clone-or-start-a-repository).
 

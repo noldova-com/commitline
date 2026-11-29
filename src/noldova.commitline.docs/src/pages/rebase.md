@@ -58,12 +58,15 @@ Choose **Start rebase**.
 
 The rebase stops at an **Edit** step, and on a conflict.
 The Git view then says **Rebasing**, with:
-- **Continue**, which goes on to the next step.
+- **Continue the rebase**, which goes on to the next step.
   After an Edit stop, it first commits what you changed;
-- **Skip**, where Git allows it, which leaves out the step it stopped on;
+- **Skip this commit**, on a conflict, which leaves out the commit it stopped on, with any resolution you made for it;
 - **Abort rebase**, which puts your branch back as it was before the rebase.
 
-At an Edit stop, change your files, stage them, and choose **Continue**.
+When nothing is in conflict, it says **Nothing is in conflict**, and that you can continue the rebase when you're ready.
+At an Edit stop there's no **Skip this commit**: Git has already made that commit.
+
+At an Edit stop, change your files, stage them, and choose **Continue the rebase**.
 On a conflict, choose **Resolve conflicts**, resolve each file, then **Continue the rebase**; see [Resolve conflicts](conflicts.md).
 
 ## After the rebase

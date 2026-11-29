@@ -9,10 +9,10 @@ A workspace is the same page for a set of repositories you choose, such as the o
   Its number is how many repositories it lists.
 - Or, on the welcome page, choose **Dashboard** under **Recent**.
 
-The Dashboard lists the last 20 repositories you opened.
+The Dashboard lists the last 20 repositories you opened or added.
 A workspace lists the ones you added to it, in the order you set.
 
-![The Dashboard with three repositories, each on main and never fetched, beside Across repositories](/screenshots/dashboard-rows.png)
+![The Dashboard with three repositories, each on main and never fetched, and Across repositories in its toolbar](/screenshots/dashboard-rows.png)
 
 ## What each row shows
 
@@ -22,7 +22,7 @@ A workspace lists the ones you added to it, in the order you set.
 | **Branch** | The branch you're on. |
 | **Sync** | **Up to date**, or `↑2 ↓1` for 2 commits to push and 1 to pull; **No upstream** when the branch has no remote branch; **Upstream gone** when its remote branch was deleted. |
 | **Changes** | **Clean**, how many files have changed, or how many conflicts there are. |
-| **Pull request** | The branch's own pull request, such as **#214 open**, **draft**, **merged** or **closed**; **Review #533** while nobody has approved it or turned it down yet; **· on #214** when it's built on another open pull request. Choose it to open the pull request. |
+| **Pull request** | The branch's own pull request, such as **#214 open**, **draft**, **merged** or **closed**, or in Azure DevOps' own words, such as **!214 active** or **completed**; **Review #533** while nobody has approved it or turned it down yet; **· on #214** when it's built on another open pull request. Choose it to open the pull request. |
 | **Checks** | The worst of the branch's checks: **Failing**, **Running**, **Passing** or **None**. |
 | **Open** | How many pull requests are open in the repository, and how many of them fail their checks. |
 | **Fetched** | When the repository was last fetched, or **Never**. |
@@ -32,6 +32,7 @@ See [Accounts and hosts](accounts.md).
 
 Commitline reads every repository when the page opens, and again each time you come back to its window.
 As the page gets narrower, **Open** is the first column to go.
+A folder on the list that is no longer a repository shows **Not a Git repository** across its row, with **Remove** to take it off the page.
 
 ## Work on several at once
 
@@ -47,7 +48,7 @@ Tick the box at the start of the rows you want; the toolbar then says how many y
 Under the toolbar, Commitline then says what it did in each repository, what it skipped and why, and what failed.
 Each write checks the repository again just before it runs, and skips one that changed since you chose it.
 
-To push the same branch in several repositories, use **Push all** in [Across repositories](across-repositories.md).
+To push the same branch in several repositories, choose **Across repositories** in the toolbar, and use **Push all** there; see [Across repositories](across-repositories.md).
 
 ## Find a repository
 
@@ -57,9 +58,9 @@ Under **Views**, in the Workspaces view, choose one to show only those repositor
 - **Behind their upstream**;
 - **With uncommitted changes**, which counts conflicts too;
 - **Waiting for review**: repositories whose branch has an open pull request nobody has approved or turned down yet.
-  For now, only Azure DevOps fills it.
+  Only Azure DevOps fills it.
 
-Each view shows how many repositories it holds.
+Each view shows how many repositories it holds, when it holds any.
 Choose **Dashboard**, or the workspace, again to show them all.
 
 ## Workspaces
@@ -68,9 +69,9 @@ Choose **Dashboard**, or the workspace, again to show them all.
    It opens as **New workspace**.
 2. Choose **Rename workspace**, the pencil at the end of the toolbar, type its name and press Enter (Escape keeps the old one).
 3. Choose **Add repository…** and pick a repository's folder.
-   Do it again for each one.
+   Do it again for each one, or pick a folder that holds several and choose the ones to add; see [A folder of repositories](open-repository.md#a-folder-of-repositories).
 
-![A new workspace with two repositories, beside the Workspaces view with its views and hosts](/screenshots/dashboard-workspaces.png)
+![A new workspace with two repositories, each on main and never fetched, with Fetch all, Add repository… and Across repositories on its toolbar](/screenshots/dashboard-workspaces.png)
 
 In a workspace, tick repositories and choose **Move up** or **Move down** to put them in your order.
 **Remove workspace**, beside the pencil, removes the workspace at once, without asking; the repositories in it stay as they are.

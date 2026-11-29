@@ -8,7 +8,7 @@ When a merge, rebase, cherry-pick or revert stops on conflicts, the **Conflicts*
 - Or choose a file under **Conflicts** in the Git view, which opens it at that file.
 
 Across the top, the screen says what's in progress, such as **Merging feature into main**, and how many files are done.
-On the left, the list headed **Conflicts**, with how many there are, lists the files still in conflict, the ones you resolved, and the ones Git merged by itself.
+On the left, **Conflicts** lists the files still in conflict, **Resolved** the ones you resolved, and **Merged cleanly** the ones Git merged by itself, each with how many there are.
 
 ![The Conflicts screen for a merge: src/seeds.ts with Ours and Theirs side by side, the Result below, and the Conflict view on the right](/screenshots/conflicts-screen.png)
 
@@ -54,5 +54,6 @@ Once every file is resolved, choose, at the top of the screen or in the Git view
   See [Interactive rebase](rebase.md).
 
 Or choose **Abort merge** (or **Abort rebase**, **Abort cherry-pick**, **Abort revert**) to put everything back as it was before the operation, dropping the resolutions you made.
+For a rebase, cherry-pick or revert, the Git view also offers **Skip this commit**, which leaves out the commit it stopped on, with the resolutions you made for it.
 
-Resolving a file, continuing and aborting can't be undone with Ctrl+Z; see [Undo](undo.md).
+Resolving a file, continuing, skipping a commit and aborting can't be undone with Ctrl+Z; see [Undo](undo.md).

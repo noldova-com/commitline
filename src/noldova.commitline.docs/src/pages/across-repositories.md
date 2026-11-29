@@ -1,7 +1,12 @@
 # Across repositories
 
-When a change spans several repositories, the **Across repositories** view gathers what needs you in all of them.
-It opens on the right when you open the [Dashboard or a workspace](dashboard.md), and shows that page's repositories.
+When a change spans several repositories, the **Across repositories** page gathers what needs you in all of them.
+Open it with **Across repositories** in the toolbar of the [Dashboard or a workspace](dashboard.md), or with **View › Across repositories**.
+It opens as a tab of its own, and shows the repositories of the Dashboard or workspace you looked at last.
+With no Dashboard or workspace open, it says **Open a workspace to see its repositories together here.**
+To see both at once, right-click its tab, choose **Split › Split right**, then choose the Dashboard's or workspace's tab again.
+
+![A workspace of three repositories, split beside Across repositories, whose Needs you says two repositories are behind and can fast-forward, with Pull 2](/screenshots/across-repositories.png)
 
 ## One change in several repositories
 
@@ -34,6 +39,7 @@ Review requests come from GitHub and Azure DevOps, once you're signed in; see [A
 - **Azure DevOps** lists up to 100 requests to you, opening each one in Commitline.
   A request to a group you're in doesn't show.
 - When a host has more than it listed, the view says **More pull requests ask for your review than the host listed.**
+- With more than one account signed in to a host, each row also names the account it was listed for, such as **Review #533 · api · ada**.
 
 Pull requests built on each other show only within one repository; nothing orders them across repositories.
 
