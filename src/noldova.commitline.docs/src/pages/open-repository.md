@@ -1,6 +1,6 @@
 # Open a repository
 
-Commitline works on the repositories you open or add, and nothing else: it never searches your disk.
+Commitline works on the repositories you open or add, and nothing else: it looks only inside the folder you choose.
 This page shows the ways in, and what Commitline says when a folder isn't ready.
 
 ## Open one
@@ -14,6 +14,17 @@ A repository opens as its **History**, in a tab named after its folder.
 The Git view, the Repository view and the status bar then follow it; see [The window](window.md#the-parts).
 
 When Commitline starts again, the tabs you had open come back.
+
+## Open a folder of repositories
+
+If the folder you pick isn't a repository but holds repositories in its subfolders, Commitline lists them, all ticked, each with the folder it sits in.
+Untick the ones you don't want and choose **Open**: each ticked repository opens in a tab of its own, and joins Recent.
+
+Commitline looks only inside the folder you chose: four folders down at most, past folders such as `node_modules` and `.git`, and it stops after 1,000 repositories or 10,000 folders.
+If it stopped at a limit, the list says so; pick a folder further down for the rest.
+
+If you choose **Cancel**, the folder's tab says it isn't a Git repository and offers **Open the repositories found…**, which lists them again.
+A folder with no repository inside says it isn't a Git repository, as below.
 
 ## Recent repositories
 
