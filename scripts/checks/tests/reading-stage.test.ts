@@ -7,36 +7,19 @@
  */
 
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import path from "node:path";
-import { Writable } from "node:stream";
 import { afterEach, describe, it } from "node:test";
 
-import { ProcessRunner } from "../../processes/process-runner.ts";
-import { Test } from "../../test.ts";
+import { ReadingStageSample } from "./fixtures/reading-stage-sample.fixture.ts";
 
-const folders: string[] = [];
-
-const runWith = async (stage: string): Promise<{ exitCode: number; text: string }> => {
-  const root = mkdtempSync(path.join(tmpdir(), "reading-stage-"));
-  folders.push(root);
-  mkdirSync(path.join(root, "scripts"));
-  writeFileSync(path.join(root, "scripts", "reading-stage.ts"), stage);
-  let text = "";
-  const output = new Writable({ write: (chunk, _encoding, done): void => { text += String(chunk); done(); } });
-  const exitCode = await new Test(root, new ProcessRunner(), output, {}).runAsync([]);
-  return { exitCode, text };
-};
+const samples = new ReadingStageSample("reading-stage-");
 
 describe("npm test's checks that read", () => {
   afterEach(() => {
-    for (const folder of folders.splice(0))
-      rmSync(folder, { recursive: true, force: true });
+    samples.removeAll();
   });
 
   it("run in a process of their own, and when it fails the run fails with its output and stops before the checks that build", async () => {
-    const { exitCode, text } = await runWith("process.stderr.write(\"The API server stopped.\\n\");\nprocess.exitCode = 2;\n");
+    const { exitCode, text } = await samples.runStageAsync("process.stderr.write(\"The API server stopped.\\n\");\nprocess.exitCode = 2;\n", [], {});
 
     assert.equal(exitCode, 1);
     assert.match(text, /^The API server stopped\.\n/);

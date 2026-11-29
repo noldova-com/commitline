@@ -8,14 +8,16 @@
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, it } from "node:test";
 
+import { SampleFolders } from "../../checks/tests/fixtures/sample-folders.fixture.ts";
 import { PreBundleCheck } from "../pre-bundle-check.ts";
+import { ParseDiagnostic } from "./fixtures/parse-diagnostic.fixture.ts";
+import { PreBundleCache } from "./fixtures/pre-bundle-cache.fixture.ts";
 
-const folders: string[] = [];
+const folders = new SampleFolders("pre-bundle-");
 
 const FILES: Readonly<Record<string, string>> = {
   "@angular_core.js": "export const created = 1;\n",
@@ -24,45 +26,26 @@ const FILES: Readonly<Record<string, string>> = {
   "_metadata.json": "{\"browserHash\":\"b1\"}\n"
 };
 
-const cacheFolder = (files: Readonly<Record<string, string>>): { cache: string; deps: string; record: string } => {
-  const cache = mkdtempSync(path.join(tmpdir(), "pre-bundle-"));
-  folders.push(cache);
-  const deps = path.join(cache, "deps");
-  mkdirSync(path.join(deps, "nested"), { recursive: true });
-  for (const [name, text] of Object.entries(files))
-    writeFileSync(path.join(deps, name), text);
-  return { cache, deps, record: path.join(cache, "_build", "angular-pre-bundle.json") };
-};
-
-const idOf = (folder: string, name: string, version: string): string => `${path.join(folder, name).split(path.sep).join(path.posix.sep)}?v=${version}`;
-
-const logTo = (check: PreBundleCheck): string[] => {
-  const lines: string[] = [];
-  check.configureVitest({ vitest: { logger: { log: line => lines.push(line) }, onClose: () => undefined } });
-  return lines;
-};
-
 describe("PreBundleCheck", () => {
   afterEach(() => {
-    for (const folder of folders.splice(0))
-      rmSync(folder, { recursive: true, force: true });
+    folders.removeAll();
   });
 
   it("records each pre-bundled file's size and SHA-256 at the first request for one, parses each script once for each version, and says so for each", async () => {
-    const { cache, deps, record } = cacheFolder(FILES);
+    const { cache, deps, record } = PreBundleCache.createIn(folders, FILES);
     const parsed: string[] = [];
     const check = new PreBundleCheck((file, code) => {
       parsed.push(`${file}:${code.length}`);
-      return [{ severity: "Warning", message: "A warning isn't a parse error" }];
+      return [new ParseDiagnostic("Warning", "A warning isn't a parse error")];
     }, record);
-    const lines = logTo(check);
+    const lines = PreBundleCache.logTo(check);
     check.configResolved({ cacheDir: path.join(cache, "other") });
     check.configResolved({ cacheDir: cache });
 
-    const results = await Promise.all([check.transform("", idOf(deps, "@angular_core.js", "b1")), check.transform("", idOf(deps, "chunk-A1.js", "b1"))]);
-    await check.transform("", idOf(deps, "chunk-A1.js", "b1"));
+    const results = await Promise.all([check.transform("", PreBundleCache.idOf(deps, "@angular_core.js", "b1")), check.transform("", PreBundleCache.idOf(deps, "chunk-A1.js", "b1"))]);
+    await check.transform("", PreBundleCache.idOf(deps, "chunk-A1.js", "b1"));
     const first = parsed.splice(0);
-    await check.transform("", idOf(deps, "@angular_core.js", "b2"));
+    await check.transform("", PreBundleCache.idOf(deps, "@angular_core.js", "b2"));
 
     assert.deepEqual(results, [null, null]);
     assert.deepEqual(first, ["@angular_core.js", "chunk-A1.js"].map(t => `${t}:${FILES[t]?.length}`));
@@ -75,29 +58,29 @@ describe("PreBundleCheck", () => {
   });
 
   it("fails every request for a pre-bundled file at once, naming a script that doesn't parse and the record", async () => {
-    const { cache, deps, record } = cacheFolder({ ...FILES, "chunk-B2.js": "export { a, b wasLastNodeCreated };\n" });
-    const check = new PreBundleCheck(file => file === "chunk-B2.js" ? [{ severity: "Advice", message: "Advice isn't a parse error" },
-      { severity: "Error", message: "Expected `,` but found `wasLastNodeCreated`" }] : [], record);
+    const { cache, deps, record } = PreBundleCache.createIn(folders, { ...FILES, "chunk-B2.js": "export { a, b wasLastNodeCreated };\n" });
+    const check = new PreBundleCheck(file => file === "chunk-B2.js" ? [new ParseDiagnostic("Advice", "Advice isn't a parse error"),
+      new ParseDiagnostic("Error", "Expected `,` but found `wasLastNodeCreated`")] : [], record);
     check.configResolved({ cacheDir: cache });
-    const refusal = (error: unknown): boolean => error instanceof Error && error.message === `Vite's pre-bundled ${path.join(deps, "chunk-B2.js")} doesn't parse: `
+    const refused = `Vite's pre-bundled ${path.join(deps, "chunk-B2.js")} doesn't parse: `
       + `Expected \`,\` but found \`wasLastNodeCreated\`. Each pre-bundled file's size and SHA-256, as the browser's first request for one found them, are in ${record}.`;
 
-    await assert.rejects(check.transform("", idOf(deps, "@angular_core.js", "b1")), refusal);
-    await assert.rejects(check.transform("", idOf(deps, "chunk-A1.js", "b1")), refusal);
+    await assert.rejects(check.transform("", PreBundleCache.idOf(deps, "@angular_core.js", "b1")), (error: unknown) => error instanceof Error && error.message === refused);
+    await assert.rejects(check.transform("", PreBundleCache.idOf(deps, "chunk-A1.js", "b1")), (error: unknown) => error instanceof Error && error.message === refused);
     assert.equal(existsSync(record), true);
   });
 
   it("leaves alone every module outside a server's pre-bundle folder, and every module before a server names its cache", async () => {
-    const { cache, deps, record } = cacheFolder(FILES);
+    const { cache, deps, record } = PreBundleCache.createIn(folders, FILES);
     const parsed: string[] = [];
     const check = new PreBundleCheck(file => {
       parsed.push(file);
       return [];
     }, record);
 
-    const before = await check.transform("", idOf(deps, "@angular_core.js", "b1"));
+    const before = await check.transform("", PreBundleCache.idOf(deps, "@angular_core.js", "b1"));
     check.configResolved({ cacheDir: cache });
-    const outside = await Promise.all([idOf(path.join(deps, "nested"), "chunk-C3.js", "b1"), idOf(cache, "init-testbed.js", "b1"), "\0virtual:builder",
+    const outside = await Promise.all([PreBundleCache.idOf(path.join(deps, "nested"), "chunk-C3.js", "b1"), PreBundleCache.idOf(cache, "init-testbed.js", "b1"), "\0virtual:builder",
       `${path.join(cache, "deps_temp_1a2b", "chunk-A1.js").split(path.sep).join(path.posix.sep)}`].map(t => check.transform("", t)));
 
     assert.deepEqual([before, ...outside], [null, null, null, null, null]);
@@ -105,17 +88,17 @@ describe("PreBundleCheck", () => {
   });
 
   it("lets every request through, saying why, when it can't read the pre-bundle folder", async () => {
-    const { cache, record } = cacheFolder(FILES);
+    const { cache, record } = PreBundleCache.createIn(folders, FILES);
     const parsed: string[] = [];
     const check = new PreBundleCheck(file => {
       parsed.push(file);
-      return [{ severity: "Error", message: "Unexpected token" }];
+      return [new ParseDiagnostic("Error", "Unexpected token")];
     }, record);
-    const lines = logTo(check);
+    const lines = PreBundleCache.logTo(check);
     check.configResolved({ cacheDir: path.join(cache, "swapped") });
 
-    const results = await Promise.all([check.transform("", idOf(path.join(cache, "swapped", "deps"), "@angular_core.js", "b1")),
-      check.transform("", idOf(path.join(cache, "swapped", "deps"), "chunk-A1.js", "b1"))]);
+    const results = await Promise.all([check.transform("", PreBundleCache.idOf(path.join(cache, "swapped", "deps"), "@angular_core.js", "b1")),
+      check.transform("", PreBundleCache.idOf(path.join(cache, "swapped", "deps"), "chunk-A1.js", "b1"))]);
 
     assert.deepEqual(results, [null, null]);
     assert.deepEqual([parsed, existsSync(record), lines.length], [[], false, 1]);
@@ -123,17 +106,17 @@ describe("PreBundleCheck", () => {
   });
 
   it("still parses each script, and lets requests through when each parses, saying why when it can't keep its record", async () => {
-    const { cache, deps } = cacheFolder(FILES);
+    const { cache, deps } = PreBundleCache.createIn(folders, FILES);
     const record = path.join(deps, "_metadata.json", "angular-pre-bundle.json");
     const parsed: string[] = [];
     const check = new PreBundleCheck(file => {
       parsed.push(file);
       return [];
     }, record);
-    const lines = logTo(check);
+    const lines = PreBundleCache.logTo(check);
     check.configResolved({ cacheDir: cache });
 
-    const result = await check.transform("", idOf(deps, "chunk-A1.js", "b1"));
+    const result = await check.transform("", PreBundleCache.idOf(deps, "chunk-A1.js", "b1"));
 
     assert.deepEqual([result, parsed], [null, ["@angular_core.js", "chunk-A1.js"]]);
     assert.equal(lines.length, 2);
