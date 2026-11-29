@@ -93,9 +93,9 @@ export class TakeScreenshots {
     const window = await ScreenshotWindow.launchAsync(executable, appPackage, path.join(work, "no-git"), home, { ...process.env, PATH: TakeScreenshots.NO_GIT_PATH }, folders, this.only);
     try {
       const page = window.page;
-      await page.getByRole("button", { name: "Open repository…" }).waitFor();
+      await page.getByRole("button", { name: "Open repository…", exact: true }).waitFor();
       await window.chooseFolderAsync(projects.seeds);
-      await page.getByRole("button", { name: "Open repository…" }).click();
+      await page.getByRole("button", { name: "Open repository…", exact: true }).click();
       await page.getByRole("heading", { name: "Git isn't installed" }).waitFor();
       await page.getByRole("alert").filter({ hasText: "git isn't found or can't be started" }).nth(1).waitFor();
       await window.takeAsync("git-missing");

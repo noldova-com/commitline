@@ -1,7 +1,8 @@
 # GitHub
 
 Signed in to GitHub, Commitline shows your branch's pull request and its checks, the repository's open pull requests, and the reviews that wait for you.
-To sign in, see [Accounts and hosts](accounts.md#sign-in-to-github).
+It does the same for a repository on a GitHub Enterprise server you connected an account to.
+To sign in, see [Accounts and hosts](accounts.md#sign-in-to-github); for GitHub Enterprise, see [Connect to GitHub Enterprise](accounts.md#connect-to-github-enterprise).
 
 Commitline has no pull request page for GitHub yet: a GitHub pull request opens on github.com, in your browser.
 
@@ -14,7 +15,14 @@ In the Git view, the GitHub row shows your branch's pull request:
   Each check opens its run.
 
 With no pull request, it says **No pull request for this branch**.
-Signed out, the row offers **Sign in** right there.
+Signed out, the row offers **Sign in to GitHub** right there.
+With two or more GitHub accounts signed in, the row also shows which account reads the repository, with **Switch account**; see [Several accounts](accounts.md#several-accounts).
+
+## A commit's pull request
+
+In a GitHub repository, a commit's details show the pull request that brought the commit in.
+The card shows its number, title and state, its approvals, and how many of its checks passed, failed or are running.
+Choose it to open the pull request in your browser.
 
 ## The repository's pull requests
 
@@ -36,9 +44,10 @@ Push your branch first.
 
 On the [Dashboard](dashboard.md), the **Pull request**, **Checks** and **Open** columns show each repository's pull requests.
 **Needs you**, in [Across repositories](across-repositories.md), lists up to 100 pull requests that ask for your review, or your team's.
+With more than one GitHub account signed in, each request names the account it was listed for.
 Each opens in your browser.
 
-For now, GitHub pull requests don't fill the **Waiting for review** view, and don't show as **Review #533**; that's Azure DevOps only.
+GitHub pull requests don't fill the **Waiting for review** view, and don't show as **Review #533**; that's Azure DevOps only.
 
 ## Links and chips
 
@@ -46,6 +55,7 @@ In commit messages, Commitline recognises GitHub issues and pull requests:
 - links to `github.com/…/issues/12` and `github.com/…/pull/34`;
 - `owner/repo#12`;
 - `#12`, in a repository on github.com.
+- links to issues and pull requests on a GitHub Enterprise server you're connected to, and `#12` in a repository there.
 
 Signed in, each becomes a chip with its kind and state: open, draft, merged, closed, done or not planned.
 Point at a chip to see its card: the title, who opened it and when, and for a pull request its lines and files changed.
@@ -58,6 +68,6 @@ Otherwise Commitline shows a Gravatar picture, or initials; see [Settings](setti
 
 ## Limits
 
-- Only `github.com`; GitHub Enterprise isn't supported yet.
+- GitHub Enterprise connects with a personal access token only.
 - Commitline doesn't merge, review or comment on GitHub pull requests; do that on github.com.
-- When GitHub's rate limit is used up, Commitline says until when.
+- When an account's rate limit on GitHub is used up, Commitline says until when.

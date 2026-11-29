@@ -50,12 +50,13 @@ Each one has its switch in **Settings › Terminal**.
 
 ## The command log
 
-Each repository has a **Command log** in the bottom dock: the Git commands your actions ran in it, newest first.
+Each repository has a **Command log** in the bottom dock: the Git commands your actions ran in it, oldest first, with the newest at the bottom.
 Open it by choosing the last command in the status bar, or with the command **Open the command log** (see [Search and commands](window.md#search-and-commands)).
 
 Each row shows when it ran, the command, how it ended (**Done**, **Exit code 1** or **Didn't finish**) and how long it took.
+The log keeps the newest command in sight as new ones arrive, unless you've scrolled up.
 
-![The command log: git add and git commit, each with its time, Done and how long it took](/screenshots/terminal-command-log.png)
+![The command log: git add, then git commit, each with its time, Done and how long it took](/screenshots/terminal-command-log.png)
 
 - It keeps the last 200 commands while Commitline runs.
 - Reading your status and diffs isn't logged; only what changes something.

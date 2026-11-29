@@ -13,6 +13,8 @@ A setting you changed says **Modified**, with **Reset** to put it back.
 | **Time format** | How times show, with a preview | `h:mm a` |
 | **Date and time format** | How dates show, with a preview | `MMM d, yyyy, h:mm a` |
 
+Every date and time in Commitline follows these formats, as soon as you change them.
+
 ## Appearance
 
 | Setting | Choices | At first |
@@ -28,7 +30,7 @@ A setting you changed says **Modified**, with **Reset** to put it back.
 | **Recent commands**, in Search | 0 to 20 | 5 |
 | **Check spelling** | On or off; code is never checked | On |
 
-Spelling uses US English.
+Spelling uses US English; on a Mac, the system chooses the languages.
 
 ![Settings on its Appearance page: Theme, Mode with Light, Dark and System, and the interface and code fonts](/screenshots/settings-appearance.png)
 
@@ -38,7 +40,7 @@ Spelling uses US English.
 |---|---|---|
 | **Do not disturb** | Holds notifications back; they still go in the bell's list. | Off |
 | **Notifications from modules** | Mutes the modules you choose. | |
-| **Show Commitline in the notification area** | Keeps Commitline's icon in the notification area on Windows, the tray on Linux, or the menu bar on a Mac. | On, off on a Mac |
+| **Show Commitline in the notification area** (**in the tray** on Linux, **in the menu bar** on a Mac) | Keeps Commitline's icon there. | On, off on a Mac |
 
 ## Keyboard shortcuts
 
@@ -48,7 +50,7 @@ See [Keyboard shortcuts](shortcuts.md).
 
 ## Accounts and hosts
 
-Your GitHub and Azure DevOps sign-ins, and what each host can do.
+Your GitHub, GitHub Enterprise and Azure DevOps accounts, and what each host can do.
 See [Accounts and hosts](accounts.md).
 
 ## Git

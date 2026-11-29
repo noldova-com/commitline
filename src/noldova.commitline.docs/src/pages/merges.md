@@ -14,7 +14,7 @@ Under the button, Commitline says beforehand what will happen: **Merge applies c
 ## Drag a branch onto another
 
 In History, drag a branch's chip onto another branch's chip.
-Commitline checks for conflicts without touching your files, says **No conflicts predicted**, **Already merged**, or **Conflicts predicted in 2 files**, and offers:
+Commitline checks for conflicts without touching your files, says **No conflicts predicted**, **Already merged**, or, for example, **Conflicts predicted in two files** with their names, and offers:
 
 | Choice | When | What it does |
 |---|---|---|
@@ -43,11 +43,14 @@ Git makes a new commit on your branch that undoes that commit's change, and hist
 
 A merge, cherry-pick or revert that conflicts stops, and the Git view says so, such as **Merging feature into main**, with:
 - **Resolve conflicts**, which opens the Conflicts screen; see [Resolve conflicts](conflicts.md);
+- **Commit the merge** (or **Commit the cherry-pick**, **Commit the revert**), which finishes it once no file is in conflict;
+- **Skip this commit**, for a cherry-pick or revert, which leaves that commit out, with any resolution you made for it;
 - **Abort merge** (or **Abort cherry-pick**, **Abort revert**), which puts everything back as it was before you started.
 
-![The Git view during a merge that stopped: Resolve conflicts and Abort merge, and src/seeds.ts under Conflicts](/screenshots/merges-conflict.png)
+![The Git view during a merge that stopped: Resolve conflicts, Commit the merge and Abort merge, and src/seeds.ts under Conflicts](/screenshots/merges-conflict.png)
 
-Once every conflict is resolved, choose **Commit the merge** (or **Commit the cherry-pick**, **Commit the revert**) to finish.
+Once every conflict is resolved, the Git view says **Nothing is in conflict**, and that you can commit the merge when you're ready.
+Choose **Commit the merge** (or **Commit the cherry-pick**, **Commit the revert**) to finish.
 Commitline doesn't start another merge, cherry-pick, revert or rebase while one is in progress.
 
 ## Take it back

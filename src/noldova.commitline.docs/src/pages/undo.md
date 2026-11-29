@@ -26,8 +26,8 @@ Once undone, an action leaves the list, so nothing is undone twice.
 | Stage, unstage, or stage or unstage lines | Puts back what was staged. Your files don't change. |
 | Commit or amend | Moves your branch back. The commit's changes stay, staged. |
 | Undo commit, on History's toolbar | Brings the commit back. |
-| Make or switch a branch | Switches you back. |
-| Rename a branch, or make one at a commit | Renames it back, or removes it. |
+| Make or switch a branch | Switches you back. A branch it made is removed, with the settings Git kept for it, such as its upstream. |
+| Rename a branch, or make one at a commit | Renames it back, or removes it with its settings. |
 | Delete a branch | Brings it back at its commit, but not its upstream or other settings. |
 | Make or delete a tag | Removes it, or brings it back. |
 | Pull, merge, cherry-pick, revert, or rebase | Moves your branch back where it was. A rebase also puts back the branches that moved with it. |
@@ -39,7 +39,7 @@ Undo never throws away a change you made since: when something it would put back
 ## What can't be undone
 
 - **Fetch, push and force push**: they change the remote, not just your computer.
-- **Resolving a conflict, Continue and Abort**, in a merge, rebase, cherry-pick or revert.
+- **Resolving a conflict, continuing, skipping a commit and aborting**, in a merge, rebase, cherry-pick or revert.
 - **A discard** when checkpoints are turned off.
 
 ## How long it remembers

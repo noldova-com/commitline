@@ -55,7 +55,7 @@ export class ScreenshotWindow {
   public async takeAsync(name: string, part: Locator | null = null, keepFocus: boolean = false, restore: () => Promise<void> = async () => undefined): Promise<void> {
     if (!this.wants(name))
       return;
-    await this.page.getByText(/^Reading /).first().waitFor({ state: "detached", timeout: ScreenshotWindow.LOAD_TIMEOUT });
+    await this.page.waitForFunction(() => ![...document.querySelectorAll("body *")].some(t => t.childElementCount === 0 && (t.textContent ?? "").trim().startsWith("Reading ") && t.checkVisibility({ visibilityProperty: true }) && t.getBoundingClientRect().width > 0), null, { timeout: ScreenshotWindow.LOAD_TIMEOUT });
     await restore();
     await this.settleAsync(keepFocus);
     await this.checkTabStripsAsync(name);
@@ -65,7 +65,7 @@ export class ScreenshotWindow {
       await restore();
       await this.settleAsync(keepFocus);
       const file = path.join(this.pictures, `${name}${mode === "Dark" ? "-dark" : ""}.png`);
-      const still = await this.waitStillAsync(part);
+      const still = await this.waitStillAsync(part, `${name}${mode === "Dark" ? "-dark" : ""}`);
       await writeFile(file, still);
     }
     await this.modeAsync("Light");
@@ -79,28 +79,29 @@ export class ScreenshotWindow {
 
   public async resetAsync(): Promise<void> {
     await this.runCommandAsync("Reset the layout", "desktop.resetLayout");
-    const welcome = this.page.getByRole("button", { name: "Open repository…" });
+    await this.page.getByRole("separator", { name: "Resize the left dock" }).waitFor();
+    await this.page.getByRole("separator", { name: "Resize the right dock" }).waitFor();
+    const welcome = this.page.getByRole("button", { name: "Open repository…", exact: true });
     for (let group = 0; group < ScreenshotWindow.STILL_TRIES && !await welcome.isVisible(); group++) {
       if (!await this.markDocumentTabAsync())
         break;
       const tab = this.page.locator("[data-screenshot-document]");
-      await tab.click();
-      await this.runCommandAsync("Close all", "desktop.closeAllTabs");
+      await tab.click({ button: "right" });
+      await this.page.getByRole("menuitem", { name: "Close all", exact: true }).click();
       await tab.waitFor({ state: "detached" });
     }
     await welcome.waitFor();
+    await this.page.getByRole("tab", { name: "Workspaces", exact: true }).click();
+    await this.page.getByRole("button", { name: "New workspace", exact: true }).waitFor();
   }
 
   private async runCommandAsync(text: string, command: string): Promise<void> {
     const search = this.page.getByRole("listbox", { name: "Search commands and settings" });
     await this.page.keyboard.press("ControlOrMeta+Shift+KeyP");
     const field = this.page.getByRole("combobox", { name: /^Search / });
-    await field.waitFor();
-    await this.page.waitForFunction(t => t instanceof HTMLInputElement && t.value === ">" && document.activeElement === t, await field.elementHandle());
-    await this.page.keyboard.press("End");
-    await this.page.keyboard.type(text);
-    await search.getByRole("option").first().and(search.locator(`[data-item='desktop.commands/${command}']`)).waitFor();
-    await this.page.keyboard.press("Enter");
+    await field.fill(`>${text}`);
+    const option = search.getByRole("option").first().and(search.locator(`[data-item='desktop.commands/${command}']`));
+    await option.click();
     await search.waitFor({ state: "detached" });
   }
 
@@ -177,13 +178,17 @@ export class ScreenshotWindow {
     });
   }
 
-  private async waitStillAsync(part: Locator | null): Promise<Buffer> {
+  private async waitStillAsync(part: Locator | null, name: string): Promise<Buffer> {
     const shoot = async (): Promise<Buffer> => Object.isNull(part) ? await this.page.screenshot({ animations: "disabled" }) : await part.screenshot({ animations: "disabled" });
     let last = await shoot();
     for (let tried = 0; tried < ScreenshotWindow.STILL_TRIES; tried++) {
       const next = await shoot();
       if (next.equals(last))
         return next;
+      if (tried === ScreenshotWindow.STILL_TRIES - 1) {
+        await writeFile(path.join(this.records, `${name}-changing-1.png`), last);
+        await writeFile(path.join(this.records, `${name}-changing-2.png`), next);
+      }
       last = next;
     }
     throw new Error(`The window kept changing over ${ScreenshotWindow.STILL_TRIES} screenshots.`);

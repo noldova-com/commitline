@@ -40,7 +40,7 @@ export class ScreenshotScenes {
   }
 
   public async runAsync(): Promise<void> {
-    await this.page.getByRole("button", { name: "Open repository…" }).waitFor();
+    await this.page.getByRole("button", { name: "Open repository…", exact: true }).waitFor();
     await this.window.takeAsync("getting-started-open");
     await this.sceneAsync("committing", async () => await this.commitAsync());
     await this.sceneAsync("undo-recent-actions", async () => await this.recentActionsAsync());
@@ -178,7 +178,7 @@ export class ScreenshotScenes {
 
   private async commitAsync(): Promise<void> {
     await this.window.chooseFolderAsync(this.projects.garden);
-    await this.page.getByRole("button", { name: "Open repository…" }).click();
+    await this.page.getByRole("button", { name: "Open repository…", exact: true }).click();
     await this.page.getByRole("button", { name: /Changes \d/ }).waitFor();
     await this.page.getByText("src/harvest.ts").or(this.page.getByText("harvest.ts")).first().waitFor();
     await this.window.takeAsync("committing-changes");
@@ -279,38 +279,80 @@ export class ScreenshotScenes {
   private async dropAsync(): Promise<void> {
     const history = await this.startAsync(this.projects.garden);
     await history.getByText("fix/seed-names").first().waitFor();
-    const chip = (name: string): Locator => history.locator(".chip").filter({ has: this.page.locator(".ellipsis", { hasText: new RegExp(`^${name}$`) }) }).first();
-    const box = await chip("main").boundingBox();
-    if (Object.isNull(box))
-      throw new Error("The main chip has no box.");
-    const dataTransfer = await this.page.evaluateHandle(() => new DataTransfer());
-    const at = { dataTransfer, clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 };
-    await chip("fix/seed-names").dispatchEvent("dragstart", { dataTransfer });
-    await chip("main").dispatchEvent("dragover", at);
-    await chip("main").dispatchEvent("drop", at);
-    await chip("fix/seed-names").dispatchEvent("dragend", { dataTransfer });
-    await this.page.getByText(/^Conflicts predicted in/).first().waitFor();
+    await history.getByRole("button", { name: /^Push/, disabled: false }).waitFor();
+    const handled = await history.evaluate((panel, names) => {
+      const chip = (name: string): Element | undefined => [...panel.querySelectorAll(".chip")].find(t => (t.querySelector(".ellipsis")?.textContent ?? "").trim() === name);
+      const from = chip(names.source);
+      const to = chip(names.target);
+      if (from === undefined || to === undefined)
+        return "a chip is missing";
+      const dataTransfer = new DataTransfer();
+      const box = to.getBoundingClientRect();
+      const at = { bubbles: true, cancelable: true, composed: true, dataTransfer, clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 };
+      from.dispatchEvent(new DragEvent("dragstart", at));
+      const over = new DragEvent("dragover", at);
+      to.dispatchEvent(over);
+      const drop = new DragEvent("drop", at);
+      to.dispatchEvent(drop);
+      from.dispatchEvent(new DragEvent("dragend", at));
+      return `dragover handled: ${String(over.defaultPrevented)}, drop handled: ${String(drop.defaultPrevented)}`;
+    }, { source: "fix/seed-names", target: "main" });
+    try {
+      await this.page.getByText(/^Conflicts predicted in/).first().waitFor();
+    }
+    catch (error) {
+      throw new Error(`The drop showed no menu (${handled}).`, { cause: error });
+    }
     await this.window.takeAsync("merges-drop", null, true);
     await this.page.keyboard.press("Escape");
   }
 
   private async rebaseAsync(): Promise<void> {
-    const history = await this.startAsync(this.projects.garden);
-    await history.getByRole("option", { name: ScreenshotScenes.TRIAL_COMMIT }).click();
-    await this.page.getByRole("tabpanel", { name: "Commit" }).getByRole("button", { name: "Rebase onto here" }).click();
+    const commit = await this.selectTrialCommitAsync();
+    await commit.getByRole("button", { name: "Rebase onto here" }).click();
     const rebase = this.page.getByRole("main", { name: "Interactive rebase" });
     await rebase.getByRole("heading", { name: /^Rebase .+ of main onto fix\/seed-names/ }).waitFor();
-    await this.page.getByText(/src\/seeds\.ts changed on fix\/seed-names/).nth(1).waitFor();
+    await this.page.getByText(/src\/seeds\.ts changed on fix\/seed-names/).first().waitFor();
     await this.page.getByText(/^Step 1 will stop on a conflict/).first().waitFor();
+    await this.page.getByRole("tab", { name: "Commit", exact: true }).click();
+    await this.page.getByRole("button", { name: "Close Commit", exact: true }).click();
+    await this.page.getByRole("tab", { name: "Commit", exact: true }).waitFor({ state: "detached" });
+    await this.page.getByRole("tab", { name: "Rebase preview" }).click();
+    await this.page.getByText(/^Step 1 will stop on a conflict/).first().waitFor();
+    await this.window.hideLeftDockAsync();
     await this.window.takeAsync("rebase-editor");
     await rebase.getByRole("button", { name: "Cancel", exact: true }).click();
     await rebase.waitFor({ state: "detached" });
   }
 
   private async conflictAsync(): Promise<void> {
+    const commit = await this.selectTrialCommitAsync();
+    await commit.getByRole("button", { name: "Merge", exact: true }).click();
+    await this.page.getByRole("button", { name: /^git merge --no-edit / }).waitFor();
+    try {
+      await this.showConflictAsync();
+    }
+    finally {
+      await this.page.getByRole("button", { name: "Abort merge" }).first().click();
+      const confirm = this.page.getByRole("dialog").getByRole("button", { name: /^Abort/ });
+      const aborted = this.page.getByRole("button", { name: "git merge --abort" });
+      await confirm.or(aborted).first().waitFor();
+      if (await confirm.isVisible())
+        await confirm.click();
+      await aborted.waitFor();
+    }
+  }
+
+  private async selectTrialCommitAsync(): Promise<Locator> {
     const history = await this.startAsync(this.projects.garden);
     await history.getByRole("option", { name: ScreenshotScenes.TRIAL_COMMIT }).click();
-    await this.page.getByRole("tabpanel", { name: "Commit" }).getByRole("button", { name: "Merge", exact: true }).click();
+    const commit = this.page.getByRole("tabpanel", { name: "Commit" });
+    await commit.getByText(ScreenshotScenes.TRIAL_COMMIT).first().waitFor();
+    await commit.getByText(/^Merge would conflict/).waitFor();
+    return commit;
+  }
+
+  private async showConflictAsync(): Promise<void> {
     await this.page.getByRole("tab", { name: "Git", exact: true }).click();
     const git = this.page.getByRole("tabpanel", { name: "Git" });
     await git.getByRole("button", { name: "Resolve conflicts" }).waitFor();
@@ -327,9 +369,6 @@ export class ScreenshotScenes {
       await this.page.getByText("No conflict markers left in resolved files").waitFor();
       await this.window.takeAsync("conflicts-screen");
     });
-    await this.page.getByRole("button", { name: "Abort merge" }).first().click();
-    await this.page.getByRole("dialog").getByRole("button", { name: /^Abort/ }).click();
-    await git.getByRole("button", { name: "Resolve conflicts" }).waitFor({ state: "hidden" });
   }
 
   private async workspaceAsync(): Promise<void> {
@@ -339,9 +378,11 @@ export class ScreenshotScenes {
     await workspace.waitFor();
     for (const folder of [this.projects.garden, this.projects.seeds]) {
       await this.window.chooseFolderAsync(folder);
-      await workspace.getByRole("button", { name: /^Add repository/ }).click();
+      await workspace.getByRole("button", { name: "Add repository…", exact: true }).first().click();
       await workspace.getByRole("row", { name: new RegExp(`^${path.basename(folder)} .*main Never$`) }).waitFor();
     }
+    await this.page.getByRole("button", { name: "Hide the right dock" }).click();
+    await this.page.getByRole("toolbar", { name: "Right dock views" }).waitFor();
     await this.window.hideLeftDockAsync();
     await this.window.takeAsync("dashboard-workspaces");
   }
@@ -352,7 +393,7 @@ export class ScreenshotScenes {
     const workspace = this.page.getByRole("main", { name: "New workspace" });
     await workspace.getByRole("row", { name: /^seed-library / }).waitFor();
     await this.window.chooseFolderAsync(this.projects.compost);
-    await workspace.getByRole("button", { name: /^Add repository/ }).click();
+    await workspace.getByRole("button", { name: "Add repository…", exact: true }).first().click();
     await workspace.getByRole("row", { name: /^compost-log / }).waitFor();
     await this.projects.putBehindAsync(this.projects.seeds, "seasons.md", "- Spring: peas, radish\n- Summer: beans, squash\n- Autumn: garlic\n", "Add garlic for autumn", ExamplePerson.QUINN);
     await this.projects.putBehindAsync(this.projects.compost, "log.md", "- Turned the north bin\n- Added leaves\n- Turned the south bin\n", "Turn the south bin", ExamplePerson.ROBIN);
@@ -363,12 +404,12 @@ export class ScreenshotScenes {
     await this.page.getByRole("menuitem", { name: "Split", exact: true }).click();
     await this.page.getByRole("menuitem", { name: "Split right" }).click();
     await this.page.getByRole("tab", { name: "New workspace" }).click();
-    await this.page.getByText(/behind and can fast-forward/).first().waitFor({ timeout: ScreenshotScenes.FETCH_TIMEOUT });
-    for (const name of ["seed-library", "compost-log"])
-      await workspace.getByRole("row", { name: new RegExp(`^${name} .*just now`) }).waitFor();
     await this.page.getByRole("button", { name: "Hide the right dock" }).click();
     await this.page.getByRole("toolbar", { name: "Right dock views" }).waitFor();
     await this.window.hideLeftDockAsync();
+    await this.page.getByText(/behind and can fast-forward/).first().waitFor({ timeout: ScreenshotScenes.FETCH_TIMEOUT });
+    for (const name of ["seed-library", "compost-log"])
+      await workspace.getByRole("row", { name: new RegExp(`^${name} .* now$`) }).waitFor();
     await this.window.takeAsync("across-repositories");
   }
 

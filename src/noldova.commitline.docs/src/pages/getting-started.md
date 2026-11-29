@@ -17,7 +17,7 @@ If Commitline can't find Git, it says **Git isn't installed**; if your Git is ol
 
 When no repository is open, Commitline shows its welcome page.
 
-![The welcome page with Open repository…, between the Workspaces view with the Dashboard and the Git view waiting for a folder](/screenshots/getting-started-open.png)
+![The welcome page with Open repository…, the Workspaces view on the left and the Git view on the right saying No folder](/screenshots/getting-started-open.png)
 
 1. Choose **Open repository…**, or press Ctrl+O (⌘O on a Mac).
 2. Pick the folder of a Git repository.
@@ -25,12 +25,12 @@ When no repository is open, Commitline shows its welcome page.
 Commitline opens the repository's **History**, and its changes show in the **Git** view on the right.
 
 **A repository that's only on a server?**
-Commitline has no Clone yet.
+Commitline has no Clone.
 Open a terminal with **View › New Terminal**, run `git clone` there, then open the folder.
 
-**A folder that isn't a repository yet** shows **Not a Git repository**, and Commitline looks in the folders under it.
-If some of them are repositories, it lists them, and the ones you choose go on the [Dashboard](dashboard.md).
-If none of them holds one, it says so: run `git init` in the folder, and Commitline picks it up the next time you come back to its window.
+**A folder that isn't a repository** shows **Not a Git repository**, and Commitline looks for repositories in the folders under it.
+If it finds some, it lists them, all ticked; choose **Open** to put them on the [Dashboard](dashboard.md).
+If it finds none, run `git init` in the folder, and Commitline picks it up the next time you come back to its window.
 
 Next time, the welcome page lists your recent repositories under **Recent**.
 More ways to open one are on [Open a repository](open-repository.md).
@@ -39,9 +39,9 @@ More ways to open one are on [Open a repository](open-repository.md).
 
 | Part | Where | What it shows |
 |---|---|---|
-| **Repository** | Left | **Changes** and **History**, then your **Branches**, **Remotes**, **Tags**, **Stashes**, **Worktrees** and **Submodules**, and **Pull requests** when the remote is on GitHub or Azure DevOps. |
-| **Workspaces** | Left | The **Dashboard** and your workspaces. |
-| **History** | Middle | The repository's commits as a graph, with a toolbar for **Fetch**, **Pull**, **Push**, **Branch**, **Stash** and **Terminal**. |
+| **Workspaces** | Left, in front at first | The **Dashboard** and your workspaces. |
+| **Repository** | Left, beside Workspaces | **Changes** and **History**, then your **Branches**, **Remotes**, **Tags**, **Stashes**, **Worktrees** and **Submodules**, and **Pull requests** when the remote is on GitHub or Azure DevOps. |
+| **History** | Middle | The repository's commits as a graph, with a toolbar for **Undo commit**, **Fetch**, **Pull**, **Push**, **Branch**, **Stash** and **Terminal**. |
 | **Git** | Right | **Changes · on main**: your changed files in **Conflicts**, **Staged** and **Changes**, and the box to commit them. |
 | **Status bar** | Bottom edge | Your branch with how far it is ahead (↑) or behind (↓), when you last fetched, and the last Git command Commitline ran. |
 
