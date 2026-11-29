@@ -11,10 +11,9 @@ import path from "node:path";
 import { describe, it } from "node:test";
 
 import { PreBundleRun } from "../pre-bundle-run.ts";
+import { PreBundleRunCache } from "./fixtures/pre-bundle-run-cache.fixture.ts";
 
 const directory = path.join(path.sep, "work", "src");
-
-const cacheOf = (environment: NodeJS.ProcessEnv): string | undefined => new PreBundleRun(directory, environment).config()?.cacheDir;
 
 describe("PreBundleRun", () => {
   it("gives each run a key of its own and keeps the other variables", () => {
@@ -28,8 +27,8 @@ describe("PreBundleRun", () => {
   });
 
   it("puts each run's cache in its own folder inside the one cleared before every run", () => {
-    const first = cacheOf(PreBundleRun.environment({}));
-    const second = cacheOf(PreBundleRun.environment({}));
+    const first = PreBundleRunCache.folderOf(directory, PreBundleRun.environment({}));
+    const second = PreBundleRunCache.folderOf(directory, PreBundleRun.environment({}));
     assert.notEqual(first, undefined);
     assert.notEqual(first, second);
     for (const folder of [first, second])

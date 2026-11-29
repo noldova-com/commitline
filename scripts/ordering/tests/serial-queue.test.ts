@@ -10,21 +10,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { SerialQueue } from "../serial-queue.ts";
-
-class Gate {
-  public readonly promise: Promise<void>;
-  private release: () => void = () => undefined;
-
-  public constructor() {
-    this.promise = new Promise<void>(resolve => {
-      this.release = resolve;
-    });
-  }
-
-  public open(): void {
-    this.release();
-  }
-}
+import { Gate } from "./fixtures/gate.fixture.ts";
 
 describe("SerialQueue", () => {
   it("starts each piece of work only after the one before it settles, and returns its result", async () => {

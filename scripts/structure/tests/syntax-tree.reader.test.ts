@@ -7,13 +7,11 @@
  */
 
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import path from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
 import ts from "typescript";
 
+import { SampleFolders } from "../../checks/tests/fixtures/sample-folders.fixture.ts";
 import { SyntaxTreeReader } from "../syntax-tree.reader.ts";
 
 const SOURCES: Readonly<Record<string, string>> = {
@@ -23,19 +21,17 @@ const SOURCES: Readonly<Record<string, string>> = {
   "src/app.ts": "export const app = 1;\n"
 };
 
+const folders = new SampleFolders("syntax-tree-");
+
 describe("SyntaxTreeReader", () => {
   let root = "";
 
-  beforeEach(async () => {
-    root = await mkdtemp(path.join(tmpdir(), "syntax-tree-"));
-    for (const [file, text] of Object.entries(SOURCES)) {
-      await mkdir(path.dirname(path.join(root, file)), { recursive: true });
-      await writeFile(path.join(root, file), text);
-    }
+  beforeEach(() => {
+    root = folders.createWith(SOURCES);
   });
 
-  afterEach(async () => {
-    await rm(root, { recursive: true, force: true });
+  afterEach(() => {
+    folders.removeAll();
   });
 
   it("reads nothing from no files", async () => {

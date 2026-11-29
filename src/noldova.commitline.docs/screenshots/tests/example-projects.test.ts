@@ -7,33 +7,21 @@
  */
 
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, it } from "node:test";
 
-import { ExampleProjects } from "../example-projects.ts";
+import { ProjectsRoots } from "./fixtures/projects-roots.fixture.ts";
 
-const roots: string[] = [];
-
-const projectsIn = (names: readonly string[]): { readonly folder: string; readonly projects: ExampleProjects } => {
-  const root = mkdtempSync(path.join(tmpdir(), "example-projects-"));
-  roots.push(root);
-  const folder = path.join(root, "Projects");
-  mkdirSync(folder);
-  for (const name of names)
-    mkdirSync(path.join(folder, name));
-  return { folder, projects: new ExampleProjects(path.join(root, "work"), folder) };
-};
+const roots = new ProjectsRoots();
 
 describe("ExampleProjects", () => {
   afterEach(() => {
-    for (const root of roots.splice(0))
-      rmSync(root, { recursive: true, force: true });
+    roots.removeAll();
   });
 
   it("refuses a projects folder that holds a file of its own, and leaves the folder as it was", async () => {
-    const { folder, projects } = projectsIn(["garden-planner"]);
+    const { folder, projects } = roots.projectsIn(["garden-planner"]);
     writeFileSync(path.join(folder, "mine.txt"), "my own work\n");
 
     await assert.rejects(projects.createAsync(), /is already there, with .*mine\.txt; the screenshots need it empty\./u);
@@ -43,7 +31,7 @@ describe("ExampleProjects", () => {
   });
 
   it("removes only the folders it makes, and keeps a file of its own", async () => {
-    const { folder, projects } = projectsIn(["garden-planner", "seed-library", ".remotes"]);
+    const { folder, projects } = roots.projectsIn(["garden-planner", "seed-library", ".remotes"]);
     writeFileSync(path.join(folder, "mine.txt"), "my own work\n");
 
     await projects.removeAsync();
@@ -53,7 +41,7 @@ describe("ExampleProjects", () => {
   });
 
   it("removes the projects folder once only its own folders were in it", async () => {
-    const { folder, projects } = projectsIn(["garden-planner", "garden-planner-seed-names", "seed-library", "compost-log", "plant-notes", ".remotes"]);
+    const { folder, projects } = roots.projectsIn(["garden-planner", "garden-planner-seed-names", "seed-library", "compost-log", "plant-notes", ".remotes"]);
 
     await projects.removeAsync();
 
