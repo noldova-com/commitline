@@ -11,11 +11,13 @@ It uses your own Git settings, your name and email, your credentials and your ho
 If Commitline can't find Git, it says **Git isn't installed**; if your Git is older, it says **Git 2.34.1 is too old**, naming your version.
 **Get Git** opens git-scm.com/downloads; once you've installed it, choose **Check again**.
 
+![The Git view saying Git isn't installed, with Get Git and Check again, while the Repository view and History say git isn't found or can't be started](/screenshots/git-missing.png)
+
 ## 2. Open a repository
 
 When no repository is open, Commitline shows its welcome page.
 
-![The welcome page with Open repository…, and the Repository and Git views waiting for a folder](/screenshots/getting-started-open.png)
+![The welcome page with Open repository…, between the Workspaces view with the Dashboard and the Git view waiting for a folder](/screenshots/getting-started-open.png)
 
 1. Choose **Open repository…**, or press Ctrl+O (⌘O on a Mac).
 2. Pick the folder of a Git repository.
@@ -26,8 +28,9 @@ Commitline opens the repository's **History**, and its changes show in the **Git
 Commitline has no Clone yet.
 Open a terminal with **View › New Terminal**, run `git clone` there, then open the folder.
 
-**A folder that isn't a repository yet** shows that it **isn't inside a git repository with a working tree**.
-Run `git init` in it, and Commitline picks it up the next time you come back to its window.
+**A folder that isn't a repository yet** shows **Not a Git repository**, and Commitline looks in the folders under it.
+If some of them are repositories, it lists them, and the ones you choose go on the [Dashboard](dashboard.md).
+If none of them holds one, it says so: run `git init` in the folder, and Commitline picks it up the next time you come back to its window.
 
 Next time, the welcome page lists your recent repositories under **Recent**.
 More ways to open one are on [Open a repository](open-repository.md).

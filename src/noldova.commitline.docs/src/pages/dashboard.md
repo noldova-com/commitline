@@ -12,7 +12,7 @@ A workspace is the same page for a set of repositories you choose, such as the o
 The Dashboard lists the last 20 repositories you opened.
 A workspace lists the ones you added to it, in the order you set.
 
-![The Dashboard with three repositories, each on main and never fetched, beside Across repositories](/screenshots/dashboard-rows.png)
+![The Dashboard with three repositories, each on main and never fetched, with Across repositories on its toolbar](/screenshots/dashboard-rows.png)
 
 ## What each row shows
 
@@ -70,7 +70,7 @@ Choose **Dashboard**, or the workspace, again to show them all.
 3. Choose **Add repository…** and pick a repository's folder.
    Do it again for each one.
 
-![A new workspace with two repositories, beside the Workspaces view with its views and hosts](/screenshots/dashboard-workspaces.png)
+![A new workspace with two repositories, each on main and never fetched, with Fetch all, Add repository… and Across repositories on its toolbar](/screenshots/dashboard-workspaces.png)
 
 In a workspace, tick repositories and choose **Move up** or **Move down** to put them in your order.
 **Remove workspace**, beside the pencil, removes the workspace at once, without asking; the repositories in it stay as they are.

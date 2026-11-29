@@ -1,6 +1,7 @@
 # Open a repository
 
-Commitline works on the repositories you open or add, and nothing else: it never searches your disk.
+Commitline works on the repositories you open or add.
+It looks for repositories only in the folders under one you open that isn't a repository, and nowhere else on your disk.
 This page shows the ways in, and what Commitline says when a folder isn't ready.
 
 ## Open one
@@ -38,13 +39,17 @@ The terminal is on [Terminal and command log](terminal.md).
 
 | Commitline says | What it means | What to do |
 |---|---|---|
-| ***folder* isn't inside a git repository with a working tree.** | The folder isn't inside a Git repository. | Run `git init` in it, or open another folder. Commitline looks again each time you come back to its window. |
+| **Not a Git repository**, looking for repositories under it | The folder isn't inside a Git repository, and Commitline is looking in the folders under it. | Wait for it to finish. |
+| **Not a Git repository**, with the repositories under it to choose from | The folder isn't inside a Git repository, but folders under it are. | Choose the ones to put on the [Dashboard](dashboard.md). |
+| **Not a Git repository**, and no folder under it holds one | The folder isn't inside a Git repository, and neither is any folder under it. | Run `git init` in it, or open a folder inside a repository. Commitline looks again each time you come back to its window. |
+| **Not a Git repository**, and none of the first 10,000 folders under it holds one | Commitline stopped looking after 10,000 folders. | Open a folder further down, or one inside a repository. |
+| **Not a Git repository**, and Git can't read the folders under it | Git doesn't have permission to look in the folders under it. | Open a folder inside a repository. |
 | **Git isn't installed** | Commitline can't find Git. | Install Git 2.39 or later: **Get Git** opens its download page. Then choose **Check again**. |
 | **Git 2.34.1 is too old** | Your Git is older than 2.39. | Update Git, then choose **Check again**. |
 | **Can't read this folder** | Your account doesn't have permission to open it. | Open it as a user who can, or change its permissions. |
 | **Git couldn't read this folder** | Git failed, and Commitline shows Git's own message. | Check the message; see [Troubleshooting](troubleshooting.md). |
 
-![A folder that isn't a repository: the Repository view and History both say the folder plant-notes isn't inside a git repository with a working tree](/screenshots/not-a-repository.png)
+![A folder that isn't a repository: History and the Git view both say Not a Git repository, naming the folder plant-notes and suggesting git init](/screenshots/not-a-repository.png)
 
 If Commitline can't watch a folder for changes, the Git view says **Changes made outside the Git view aren't followed** with the reason, and offers **Check again**.
 

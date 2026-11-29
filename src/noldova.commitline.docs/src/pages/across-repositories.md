@@ -1,7 +1,10 @@
 # Across repositories
 
 When a change spans several repositories, the **Across repositories** view gathers what needs you in all of them.
-It opens on the right when you open the [Dashboard or a workspace](dashboard.md), and shows that page's repositories.
+Choose **Across repositories** on the toolbar of the [Dashboard or a workspace](dashboard.md): it opens in the middle, as its own tab, and shows the repositories of the Dashboard or workspace in front.
+To see both at once, right-click its tab, choose **Split › Split right**, then choose the Dashboard's or workspace's tab again.
+
+![A workspace of three repositories, split beside Across repositories, whose Needs you says two repositories are behind and can fast-forward, with Pull 2](/screenshots/across-repositories.png)
 
 ## One change in several repositories
 

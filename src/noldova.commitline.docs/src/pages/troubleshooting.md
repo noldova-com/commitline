@@ -9,7 +9,7 @@ This page gathers the messages you're most likely to meet.
 |---|---|
 | **Git isn't installed** | Install Git 2.39 or later; **Get Git** opens its download page. Then choose **Check again**. |
 | **Git 2.34.1 is too old** | Update Git to 2.39 or later, then choose **Check again**. |
-| ***folder* isn't inside a git repository with a working tree.** | Run `git init` in the folder, or open another one. |
+| **Not a Git repository** | Choose from the repositories Commitline finds under the folder, run `git init` in it, or open a folder inside a repository. |
 | **Can't read this folder** | Your account can't open the folder: change its permissions, or open it as a user who can. |
 | **Changes made outside the Git view aren't followed** | Commitline couldn't watch the folder, and says why. Choose **Check again**; until then, changes show when you come back to the window. |
 | **Git listed only part of this folder's changes.** | The folder has more than 10,000 changes; commit or ignore some of them. |

@@ -8,8 +8,8 @@ This page shows the parts of Commitline's window, and where to find each thing.
 |---|---|---|
 | **The window row** | Top | The menus (on Windows and Linux), a button for the left dock, **Back** and **Forward**, the **Layout** menu, **Settings**, and the search field in the middle. |
 | **Left dock** | Left | **Repository** and **Workspaces**, as tabs. |
-| **The middle** | Middle | What you open: a repository's **History**, the **Dashboard**, a workspace, **Conflicts**, an **Interactive rebase**, **Settings**. With nothing open, the welcome page. |
-| **Right dock** | Right | **Git**, and the views that open beside what you're working on: **Commit**, **Conflict**, **Rebase preview** and **Across repositories**. |
+| **The middle** | Middle | What you open: a repository's **History**, the **Dashboard**, a workspace, **Across repositories**, **Conflicts**, an **Interactive rebase**, **Settings**. With nothing open, the welcome page. |
+| **Right dock** | Right | **Git**, and the views that open beside what you're working on: **Commit**, **Conflict** and **Rebase preview**. |
 | **Bottom dock** | Bottom | The **Command log** of each repository, and your terminals. It stays hidden until you open one. |
 | **Status bar** | Bottom edge | Your branch, when you last fetched, and the last Git command; on the right, an update when one is ready, and the notifications bell. |
 
@@ -28,7 +28,7 @@ The Git view, the Repository view and the status bar all show that repository.
 | **Commit** | The commit you chose in History: its message, author, files and buttons. | [History](history.md#a-commits-details) |
 | **Conflict** | The conflict you're on, its base, and what to check before you commit. | [Resolve conflicts](conflicts.md) |
 | **Rebase preview** | Your branch now, and after the rebase. | [Interactive rebase](rebase.md) |
-| **Across repositories** | What needs you across the Dashboard's repositories. | [Across repositories](across-repositories.md) |
+| **Across repositories** | What needs you across the repositories of the Dashboard or workspace in front. It opens in the middle, as its own tab; split it right to see it beside them. | [Across repositories](across-repositories.md) |
 | **Command log** | The Git commands your actions ran in a repository. | [Terminal and command log](terminal.md) |
 
 A view that has nothing to show says what would fill it, such as **Choose a commit in History to see it here**.
