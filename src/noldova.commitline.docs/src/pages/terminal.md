@@ -32,7 +32,7 @@ On Windows, the first of PowerShell 7, Windows PowerShell, Command Prompt and Gi
 - **Restart**, in a tab's menu, starts its shell again.
 - Ctrl+Shift+W, on Windows and Linux, closes the tab and ends its shell.
 
-The right-click menu doesn't open over a terminal yet; use the keys above.
+The right-click menu doesn't open over a terminal; use the keys above.
 
 At a bash, zsh or PowerShell prompt, Commitline helps as you type:
 - it suggests an earlier command in grey; → or End takes it;
@@ -50,12 +50,13 @@ Each one has its switch in **Settings › Terminal**.
 
 ## The command log
 
-Each repository has a **Command log** in the bottom dock: the Git commands your actions ran in it, newest first.
+Each repository has a **Command log** in the bottom dock: the Git commands your actions ran in it, oldest first, with the newest at the bottom.
 Open it by choosing the last command in the status bar, or with the command **Open the command log** (see [Search and commands](window.md#search-and-commands)).
 
 Each row shows when it ran, the command, how it ended (**Done**, **Exit code 1** or **Didn't finish**) and how long it took.
+The log keeps the newest command in sight as new ones arrive, unless you've scrolled up.
 
-![The command log: git commit and git add, each with its time, Done and how long it took](/screenshots/terminal-command-log.png)
+![The command log: git add, then git commit, each with its time, Done and how long it took](/screenshots/terminal-command-log.png)
 
 - It keeps the last 200 commands while Commitline runs.
 - Reading your status and diffs isn't logged; only what changes something.

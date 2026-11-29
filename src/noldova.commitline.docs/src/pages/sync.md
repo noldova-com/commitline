@@ -11,6 +11,8 @@ Fetching brings in what's new on the remote without changing your files or your 
 - **Fetch all**, at the top of the Repository view, fetches every remote of the repository.
 - **Fetch all**, on the [Dashboard](dashboard.md), fetches every repository it lists, four at a time.
 
+Or run **Git: Fetch** from **Search** or **Show all commands**, while the Git view is open.
+
 ![History's toolbar: Undo commit, Fetch, Pull, Push, Branch, Stash and Terminal](/screenshots/sync-toolbar.png)
 
 The status bar then says **Fetched just now**, and later **Fetched 5 minutes ago**.
@@ -19,10 +21,9 @@ The status bar then says **Fetched just now**, and later **Fetched 5 minutes ago
 
 **Pull**, on History's toolbar, fetches, then moves your branch forward to its upstream.
 It only ever fast-forwards: it never makes a merge commit and never rebases.
+Or run **Git: Pull** from **Search** or **Show all commands**, while the Git view is open.
 Changes you haven't committed stay, unless the pull would overwrite one: then Git doesn't pull, and Commitline names the files.
 Commit or stash them first.
-
-Its tooltip names the repository's hooks a pull will run.
 
 **When your branch and its upstream have both moved**, a pull can't fast-forward, and Commitline says so.
 Merge or rebase your branch: in History, drag the upstream's chip onto your branch's chip.
@@ -32,6 +33,8 @@ See [Merge, cherry-pick and revert](merges.md#drag-a-branch-onto-another).
 
 **Push**, on History's toolbar, sends your branch to the branch of the same name on its remote.
 It reads **Push 2** when you have 2 commits to push.
+Or press Ctrl+P (⌘P on a Mac) while the Git view is open and there's something to push.
+You can change the key in **Settings › Keyboard shortcuts**.
 
 - A branch with no upstream yet is published: Commitline pushes it and sets the new remote branch as its upstream.
 - A push is never forced, and sends no tags.

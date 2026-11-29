@@ -7,13 +7,14 @@ Your branches, remotes and tags are in the **Repository** view, on the left.
 **Branches** lists your local branches, in folders for names such as `feature/login`.
 - The branch you're on is in bold, with a tick.
 - ↑ and ↓ beside a branch count its commits to push and to pull.
-- Choose a branch to show its newest commit in History.
+- Choose a branch to show its newest commit in History; the **Commit** view comes to the front with it.
 
 ![The Repository view with Branches, Remotes and Tags open: main ahead by two, origin, and the tags v0.2.0 and v0.1.0](/screenshots/branches-panel.png)
 
 ### Make a branch
 
 - **New branch** (+), on the **Branches** heading, or **Branch** on History's toolbar, asks for a name, makes the branch at the commit you're on, and switches to it.
+- Or press Ctrl+Shift+N (⌘⇧N on a Mac) while the Git view is open; it asks for a name the same way.
 - **Branch here**, in a commit's details, makes a branch at that commit without switching to it.
   See [History](history.md#a-commits-details).
 
@@ -28,7 +29,10 @@ Your uncommitted changes come along when Git can carry them.
 When a change is in the way, Git doesn't switch, and Commitline names the files: commit or stash them first.
 Commitline doesn't switch during a merge, rebase, cherry-pick or revert, or to a branch another worktree has out.
 
-To work on a branch that's only on the remote, such as a colleague's, choose **Switch to branch** on its pull request under **Pull requests**, or run `git switch` with its name in a terminal.
+To work on a branch that's only on the remote, such as a colleague's, find it under **Remotes** and double-click it, or right-click it and choose **Switch to branch**.
+Or point at it and choose the switch button at its end.
+Commitline makes your own branch of the same name, following the remote one, and switches to it; if you already have a branch of that name, it switches to that one.
+**Switch to branch** on a pull request, under **Pull requests**, does the same.
 
 ### Rename and delete
 

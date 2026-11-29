@@ -10,6 +10,7 @@ It's the tab a repository opens in.
   Past two chips, **+3** says how many more.
 - With uncommitted changes, the first row reads **3 changed files**; choose it to bring the Git view forward.
 - The columns are **Branch or tag**, **Graph**, **Message**, **Author** and **Date**.
+  Older dates follow **Date and time format** in **Settings › General**.
 
 History reads 2,000 commits at a time, and more as you scroll.
 ↑ and ↓ move from commit to commit.
@@ -22,6 +23,7 @@ To jump to a branch or tag, choose it under **Branches** or **Tags** in the Repo
 
 Type in **Filter: author, path, message** at the top of History.
 It finds commits by their message, their author's name or email, their commit id, the branches and tags at them, and the paths of the files they change.
+Commits that don't match stay in the list, dimmed.
 
 ## The toolbar
 
@@ -34,6 +36,7 @@ It finds commits by their message, their author's name or email, their commit id
 | **Terminal** | Opens a terminal in the repository's folder. See [Terminal and command log](terminal.md). |
 
 When the window is narrow, the buttons that don't fit move into **More actions**.
+**Push**, **Stash** and **Branch** also have keys while the Git view is open: Ctrl+P, Ctrl+Shift+S and Ctrl+Shift+N (⌘P, ⌘⇧S and ⌘⇧N on a Mac).
 
 ## A commit's details
 
@@ -59,14 +62,14 @@ Choose a commit, and the **Commit** view on the right shows it:
 | **Branch here** | Makes a branch at this commit, without switching to it. |
 | **Tag** | Makes a tag at this commit. |
 
-Under the buttons, Commitline says what a merge, cherry-pick or revert would do, before you choose it and without touching your files: **Merge applies cleanly.**, **Revert would conflict in 2 files**, naming them, or **Merge: already on this branch.** when your branch has the commit.
+Under the buttons, Commitline says what a merge, cherry-pick or revert would do, before you choose it and without touching your files: **Merge applies cleanly.**, **Revert would conflict in two files**, naming them, or **Merge: already on this branch.** when your branch has the commit.
 More on these is on [Merge, cherry-pick and revert](merges.md).
 
 ### From GitHub and Azure DevOps
 
 When you're signed in to the repository's host:
 - **3 review comments on this commit** opens them on the host, in your browser.
-- On Azure DevOps, a card shows the pull request that brought the commit in, with its state, approvals and checks.
+- A card shows the pull request that brought the commit in, with its state, approvals and checks.
 
 See [GitHub](github.md) and [Azure DevOps](azure-devops.md).
 

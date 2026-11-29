@@ -7,7 +7,7 @@ The `commitline` command starts Commitline, quits it, and tells you how it's doi
 | System | How |
 |---|---|
 | Windows | The installer adds it to your PATH. Open a new terminal to use it. |
-| macOS | Choose **Commitline › Install command in PATH**. It links the command into `/usr/local/bin`, and asks for an administrator's permission. |
+| macOS | Choose **Commitline › Install command in PATH**. It links the command into `/usr/local/bin`, and asks for an administrator's password when that folder can't be written to. |
 | Linux, .deb | It's installed as `/usr/bin/commitline`. |
 | Linux, AppImage | Run the AppImage with `--command-line` first, such as `./Commitline-0.0.1-linux-x64.AppImage --command-line status`. |
 

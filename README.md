@@ -5,7 +5,7 @@
 
 Commitline is a desktop Git client.
 It opens a Git repository and shows its history, changes and branches, keeps a list of recent repositories, and shows them side by side on its Dashboard: each one's branch, sync state and changes.
-It works with repositories hosted on GitHub and Azure DevOps, and has a terminal and checkpoints, which keep a folder's files at chosen moments, beside the repository.
+It works with repositories hosted on GitHub and Azure DevOps, and has a terminal and checkpoints, copies of a folder's files taken before a discard so it can be undone, beside the repository.
 
 Commitline runs on Windows and Linux, on x64 and ARM64, and on macOS, on both Apple Silicon and Intel.
 To report a bug or ask for a change, open an issue in this repository, as the organization's [contributing guide](https://github.com/noldova-com/.github/blob/main/CONTRIBUTING.md) says.
@@ -41,8 +41,7 @@ npm test
 `npm ci` installs the exact versions the root's `package-lock.json` records, for the root, for the Angular project in `src/`, where the window part compiles and its specs run, and for the documentation site; `npm run build` builds every package under `src/` into an archive in `_packages/`, and runs that `npm ci` itself first when the root has no `node_modules`, and `npm test` runs every check.
 
 The scripts in `scripts/` check a value's type or absence with the checks `@noldova/context.core` adds to `Object`, such as `Object.isNull`, `Object.isUndefined` and `Object.isString`, and each script that calls them imports `@noldova/context.core`.
-The one exception is `scripts/installs/root-install.ts`.
-`npm run build` runs it before that install, so it writes its checks out and imports only Node's own modules.
+The exceptions are `scripts/installs/root-install.ts`, which `npm run build` runs before that install, and `scripts/set-version.ts` with the files it imports, which a release runs before `npm ci`, so they write their checks out and import only Node's own modules, as the Pre-install imports check makes sure.
 
 ## Starting the app
 
@@ -72,6 +71,7 @@ Each page is a Markdown file in `src/noldova.commitline.docs/src/pages/`, and `s
 A page shows the app with a screenshot, `![<what it shows>](/screenshots/<name>.png)`, from `src/noldova.commitline.docs/public/screenshots/`: each is taken at twice its size, in the light mode, beside its twin in the dark mode, `<name>-dark.png`, which the page shows instead in the dark mode, and hides when it doesn't load.
 The documents check fails when a page names a screenshot that isn't there, or one without its dark twin.
 The screenshots show the app on macOS with made-up repositories and people, and no account signed in, so the pages for GitHub, Azure DevOps, Work items and a signed-in Accounts and hosts have none.
+`npm run screenshots:docs` takes them all again, on a Mac after `npm run build`, `npm run install:app` and `npm run build:app`: it builds the made-up repositories in `/Users/Shared/Projects`, which must be missing or hold only an earlier run's repositories, starts the app, sets each scene up from the default layout, and writes the screenshots over the old ones, with what each window said in `_build/screenshots`; names after `--` take only the screenshots that start with them.
 Until [CHANGELOG.md](CHANGELOG.md) names a release, the build adds a line to the Changelog saying no version is out yet, with a link to Download; the first release's notes replace it with no change to the code.
 For local work, once `npm run build:docs` has written the pages the site reads, `npx ng serve` in `src/noldova.commitline.docs` serves it at http://127.0.0.1:4303/ and serves each code change again; a page's Markdown needs `npm run build:docs` again.
 A page kept off the site until it is ready waits in `src/noldova.commitline.docs/drafts/`, outside the menu, the search and the build.
@@ -91,7 +91,7 @@ gh workflow run deploy.yml -f environment=staging -f tag=commitline-<version>
 ## Checks
 
 Every pull request runs "Check / Linked issue", which needs the pull request to name the issue it resolves, and "Build and test", which calls the organization's shared workflow: the build and `npm test` on Linux x64, Windows x64 and macOS arm64, and on all six targets for every push to `main`, with the Angular tests and the app's install and build in jobs of their own on the other targets; the documentation site's tests in a Linux x64 job; and, through Noldova Desktop's packaging workflow, a package of the app for Linux x64, unsigned, which it installs, starts and quits.
-`npm test` reads the repository first: its documents, license headers, comments, test waits, mocks, field order, names, GitHub configuration, dependency pins, OnPush strategies and version file; then it builds the packages and runs their tests with coverage, the Angular specs, the type check and the scripts' tests.
+`npm test` reads the repository first: its documents, license headers, comments, test waits, mocks, field order, names, GitHub configuration, dependency pins, OnPush strategies, pre-install imports and version file; then it builds the packages and runs their tests with coverage, the Angular specs, the type check and the scripts' tests.
 
 ## Versions and releases
 
@@ -111,7 +111,7 @@ It includes third-party material under its own licenses:
 |---|---|---|---|
 | The en-US spelling dictionary, from SCOWL | `assets/dictionaries/` | The SCOWL license, in `assets/dictionaries/en-US-SCOWL.txt`, and the dictionaries' terms in `assets/dictionaries/HUNSPELL-DICTIONARIES-COPYING.txt` | Every copy keeps the copyright notices and the license text. |
 | The fonts and icons of the window | `@noldova/ui.components.angular`, bundled into the window | Their own licenses, which [its README](https://github.com/noldova-com/ui-components#license) lists | As their licenses say. |
-| Git, which the app ships to run Git commands | `@noldova/checkpoints.git.<platform>-<arch>`, the Git build for each platform, which `@noldova/checkpoints` installs | GNU General Public License, version 2 | Each release in [noldova-com/downloads](https://github.com/noldova-com/downloads/releases) carries, next to its installers, the exact source archive of each platform's Git build. |
+| Git, which the app ships for its checkpoints | `@noldova/checkpoints.git.<platform>-<arch>` | GPL-2.0 and other licenses; the app's license notice lists them | Each release's notes in [noldova-com/downloads](https://github.com/noldova-com/downloads/releases) link the upstream source. |
 | The app's npm packages | `package-lock.json` | Their own licenses, which their packages carry | As their licenses say. |
 
 Angular, Azure DevOps, Electron, Git, GitHub, Linux, macOS, Node.js, npm, Windows and the other product names used here are names of their owners.

@@ -1,6 +1,6 @@
 {
   "name": "@noldova/commitline",
-  "version": "0.0.1",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -24,6 +24,7 @@
     "package:app": "node scripts/app.ts package",
     "package:smoke": "node scripts/app.ts package-smoke",
     "relock:app": "npm run install:root && npm run build && npm run lock:app",
+    "screenshots:docs": "node src/noldova.commitline.docs/screenshots/take-screenshots.ts",
     "set-version": "node scripts/set-version.ts",
     "start": "node scripts/app.ts start",
     "test": "node scripts/test.ts",

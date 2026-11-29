@@ -1,6 +1,7 @@
 # Keyboard shortcuts
 
-Every command's key shows in its tooltip, and **Settings › Keyboard shortcuts** lists them all; Ctrl+/ (⌘/ on a Mac) opens that list.
+Most buttons show their command's key in their tooltip, but History's toolbar buttons show only their name.
+**Settings › Keyboard shortcuts** lists every key; Ctrl+/ (⌘/ on a Mac) opens that list.
 You can change any of them there.
 
 ![Settings on its Keyboard shortcuts page, listing each command with its key](/screenshots/shortcuts-settings.png)
@@ -27,6 +28,18 @@ You can change any of them there.
 
 In a tab row, ← and →, Home and End move between tabs, and F2 renames a tab that can be renamed.
 On Windows and Linux, Alt or F10 reaches the menu bar.
+
+## Git
+
+| Command | Windows and Linux | Mac |
+|---|---|---|
+| Git: Push | Ctrl+P | ⌘P |
+| Git: Stash | Ctrl+Shift+S | ⌘⇧S |
+| Git: New branch | Ctrl+Shift+N | ⌘⇧N |
+
+Each one acts on the open Git view, while its button there can be used.
+**Git: Fetch**, **Git: Pull**, **Git: Stage all** and **Git: Commit** have no key at first.
+Search and Show all commands find all seven, and **Settings › Keyboard shortcuts** gives any of them a key.
 
 ## History and branches
 
@@ -56,10 +69,11 @@ On Windows and Linux, Alt or F10 reaches the menu bar.
 | Open a link | Ctrl+click | ⌘-click |
 
 In a terminal on Windows and Linux, Ctrl+Shift with a key runs the command that Ctrl with that key runs elsewhere, so the shell keeps Ctrl for itself.
+A Ctrl+Shift key with a command of its own keeps it: Ctrl+Shift+P still shows all commands, so Push has no key inside a terminal.
 
 ## Keys you can't take
 
 Some keys stay with editing or with your system, and can't be given to a command:
 - Ctrl+A, C, V, X, Z and Y, and Ctrl+Shift+Z (⌘ on a Mac);
-- on a Mac, ⌘Q, ⌘H, ⌘M and ⌘Tab;
-- on Windows and Linux, Alt+F4 and Alt+Tab.
+- on a Mac, ⌘Q, ⌘W, ⌘H, ⌘M, ⌘, (comma), ⌘Tab, ⌘Space and ⌘⌥Esc;
+- on Windows and Linux, Alt+F4, Alt+Tab and Ctrl+Esc.

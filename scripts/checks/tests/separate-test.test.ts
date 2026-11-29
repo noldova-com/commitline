@@ -7,52 +7,33 @@
  */
 
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { Writable } from "node:stream";
 import { afterEach, describe, it } from "node:test";
 
-import { ProcessRunner } from "../../processes/process-runner.ts";
-import { Test } from "../../test.ts";
+import { ReadingStageSample } from "./fixtures/reading-stage-sample.fixture.ts";
 
-const folders: string[] = [];
-
-const runWith = async (args: readonly string[], environment: NodeJS.ProcessEnv): Promise<{ exitCode: number; text: string }> => {
-  const root = mkdtempSync(path.join(tmpdir(), "separate-test-"));
-  folders.push(root);
-  mkdirSync(path.join(root, "scripts"));
-  writeFileSync(path.join(root, "scripts", "reading-stage.ts"), "process.exitCode = 2;\n");
-  let text = "";
-  const output = new Writable({ write: (chunk, _encoding, done): void => { text += String(chunk); done(); } });
-  const exitCode = await new Test(root, new ProcessRunner(), output, environment).runAsync(args);
-  return { exitCode, text };
-};
-
-const stoppedOf = (text: string): string => /\nStopped before the \d+ checks that build, compile or run tests, because a check above failed: (.+)\.\n/.exec(text)?.[1] ?? "";
+const samples = new ReadingStageSample("separate-test-");
+const FAILING_STAGE = "process.exitCode = 2;\n";
 
 describe("npm test's Angular tests in a job of their own", () => {
   afterEach(() => {
-    for (const folder of folders.splice(0))
-      rmSync(folder, { recursive: true, force: true });
+    samples.removeAll();
   });
 
   it("are left out of the run when NOLDOVA_SEPARATE_TEST is angular, and kept in it otherwise", async () => {
-    const separate = await runWith([], { NOLDOVA_SEPARATE_TEST: "angular" });
-    const whole = await runWith([], { NOLDOVA_SEPARATE_TEST: "" });
+    const separate = await samples.runStageAsync(FAILING_STAGE, [], { NOLDOVA_SEPARATE_TEST: "angular" });
+    const whole = await samples.runStageAsync(FAILING_STAGE, [], { NOLDOVA_SEPARATE_TEST: "" });
 
-    assert.equal(stoppedOf(separate.text), "Angular cdk copy rules, Packages, Same archives, Copy list, Package tests and coverage, Script types, Script tests");
-    assert.equal(stoppedOf(whole.text), "Angular cdk copy rules, Packages, Same archives, Copy list, Package tests and coverage, Failure screenshots, Angular tests and coverage, Script types, Script tests");
+    assert.equal(ReadingStageSample.stoppedOf(separate.text), "Angular cdk copy rules, Packages, Same archives, Copy list, Package tests and coverage, Script types, Script tests");
+    assert.equal(ReadingStageSample.stoppedOf(whole.text), "Angular cdk copy rules, Packages, Same archives, Copy list, Package tests and coverage, Failure screenshots, Angular tests and coverage, Script types, Script tests");
   });
 
   it("runs the Failure screenshots check before the Angular tests in npm test -- angular, so its fixture's browser starts before the Angular tests load the machine", async () => {
-    const root = mkdtempSync(path.join(tmpdir(), "separate-test-"));
-    folders.push(root);
+    const root = samples.create();
     mkdirSync(path.join(root, "src", "noldova.commitline.window", "tests", "fixtures", "failure-screenshot"), { recursive: true });
-    let text = "";
-    const output = new Writable({ write: (chunk, _encoding, done): void => { text += String(chunk); done(); } });
 
-    const exitCode = await new Test(root, new ProcessRunner(), output, {}).runAsync(["angular"]);
+    const { exitCode, text } = await samples.runInAsync(root, ["angular"], {});
 
     const screenshots = text.indexOf("\nFailure screenshots\n");
     const angular = text.indexOf("\nAngular tests and coverage\n");
@@ -61,15 +42,15 @@ describe("npm test's Angular tests in a job of their own", () => {
   });
 
   it("takes the skip options the shared build-and-test workflow passes, and runs the same checks", async () => {
-    const { exitCode, text } = await runWith(["--skip-test-details", "--skip-coverage-details"], { NOLDOVA_SEPARATE_TEST: "angular" });
+    const { exitCode, text } = await samples.runStageAsync(FAILING_STAGE, ["--skip-test-details", "--skip-coverage-details"], { NOLDOVA_SEPARATE_TEST: "angular" });
 
     assert.equal(exitCode, 1);
     assert.doesNotMatch(text, /Usage: npm test/u);
-    assert.equal(stoppedOf(text), "Angular cdk copy rules, Packages, Same archives, Copy list, Package tests and coverage, Script types, Script tests");
+    assert.equal(ReadingStageSample.stoppedOf(text), "Angular cdk copy rules, Packages, Same archives, Copy list, Package tests and coverage, Script types, Script tests");
   });
 
   it("refuses a NOLDOVA_SEPARATE_TEST other than angular before any check runs", async () => {
-    const { exitCode, text } = await runWith([], { NOLDOVA_SEPARATE_TEST: "docs" });
+    const { exitCode, text } = await samples.runStageAsync(FAILING_STAGE, [], { NOLDOVA_SEPARATE_TEST: "docs" });
 
     assert.equal(exitCode, 2);
     assert.equal(text, "NOLDOVA_SEPARATE_TEST names the tests that run in a job of their own, which npm test leaves out; it takes only angular, not \"docs\".\n"
@@ -77,7 +58,7 @@ describe("npm test's Angular tests in a job of their own", () => {
   });
 
   it("refuses angular with another option", async () => {
-    const { exitCode, text } = await runWith(["angular", "--rerun-failed"], {});
+    const { exitCode, text } = await samples.runStageAsync(FAILING_STAGE, ["angular", "--rerun-failed"], {});
 
     assert.equal(exitCode, 2);
     assert.match(text, /^angular takes no other option\.\nUsage: npm test /);

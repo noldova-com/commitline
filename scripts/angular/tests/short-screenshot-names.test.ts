@@ -10,27 +10,13 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { describe, it } from "node:test";
 
-import type { IScreenshotCommandContext } from "../interfaces/i-screenshot-command-context.ts";
-import type { IScreenshotOptions } from "../interfaces/i-screenshot-options.ts";
 import { ShortScreenshotNames } from "../short-screenshot-names.ts";
+import { FakeScreenshotContext } from "./fixtures/fake-screenshot-context.fixture.ts";
+import { SentCommand } from "./fixtures/sent-command.fixture.ts";
 
 const folder = path.join(path.sep, "work", "failure-screenshots", "spec.ts");
 const longName = `${"fails-with-a-title-past-what-a-file-name-may-hold-".repeat(6)}1.png`;
 const image = Buffer.from("image");
-
-const fakeContext = (): IScreenshotCommandContext & { readonly sent: (readonly [string, string, IScreenshotOptions])[]; readonly logged: string[] } => {
-  const sent: (readonly [string, string, IScreenshotOptions])[] = [];
-  const logged: string[] = [];
-  return {
-    sent,
-    logged,
-    project: { vitest: { logger: { log: message => void logged.push(message) }, onClose: () => undefined } },
-    triggerCommand: (command, name, options) => {
-      sent.push([command, name, options]);
-      return Promise.resolve({ buffer: image, path: options.path ?? name });
-    }
-  };
-};
 
 describe("ShortScreenshotNames", () => {
   it("keeps a path whose file name is no longer than its cut form, 121 bytes for a .png", () => {
@@ -81,11 +67,11 @@ describe("ShortScreenshotNames", () => {
   });
 
   it("sends Vitest's failure screenshot, which has no path, to the provider under the cut name and logs the long one beside the saved path", async () => {
-    const context = fakeContext();
+    const context = new FakeScreenshotContext(image);
 
     const saved = await new ShortScreenshotNames().screenshot(context, path.join(folder, longName), { save: true });
 
-    const [[command, name, options] = ["", "", {}]] = context.sent;
+    const { command, name, options } = context.sent[0] ?? new SentCommand("", "", {});
     assert.equal(command, "__vitest_takeScreenshot");
     assert.equal(name, ShortScreenshotNames.shorten(path.join(folder, longName)));
     assert.deepEqual(options, { save: true, base64: undefined });
@@ -94,18 +80,18 @@ describe("ShortScreenshotNames", () => {
   });
 
   it("cuts a long path a test gives and keeps the name Vitest gave", async () => {
-    const context = fakeContext();
+    const context = new FakeScreenshotContext(image);
 
     const saved = await new ShortScreenshotNames().screenshot(context, "test-name", { path: path.join(folder, longName) });
 
-    const [[, name, options] = ["", "", {}]] = context.sent;
+    const { name, options } = context.sent[0] ?? new SentCommand("", "", {});
     assert.equal(name, "test-name");
     assert.deepEqual(options, { path: ShortScreenshotNames.shorten(path.join(folder, longName)), save: true, base64: undefined });
     assert.equal(saved, options.path);
   });
 
   it("gives the image beside the path when asked for base64, gives the image alone when not saving, and logs nothing for a name that fits", async () => {
-    const context = fakeContext();
+    const context = new FakeScreenshotContext(image);
     const command = new ShortScreenshotNames();
 
     const saved = await command.screenshot(context, "short.png", { base64: true });
@@ -113,7 +99,7 @@ describe("ShortScreenshotNames", () => {
 
     assert.deepEqual(saved, { path: "short.png", base64: image.toString("base64") });
     assert.equal(unsaved, image.toString("base64"));
-    assert.deepEqual(context.sent.map(t => t[2]), [{ base64: true, save: true }, { save: false, base64: true }]);
+    assert.deepEqual(context.sent.map(t => t.options), [{ base64: true, save: true }, { save: false, base64: true }]);
     assert.deepEqual(context.logged, []);
   });
 });

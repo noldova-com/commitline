@@ -9,7 +9,9 @@ This page gathers the messages you're most likely to meet.
 |---|---|
 | **Git isn't installed** | Install Git 2.39 or later; **Get Git** opens its download page. Then choose **Check again**. |
 | **Git 2.34.1 is too old** | Update Git to 2.39 or later, then choose **Check again**. |
-| ***folder* isn't inside a git repository with a working tree.** | Run `git init` in the folder, or open another one. |
+| **Not a Git repository** | The folder isn't inside a repository. Choose from the repositories Commitline finds under it, open a folder inside a repository, or run `git init` in the folder. |
+| **No repository in** *folder* **or the folders under it.** | Nothing under the folder you picked is a repository. Pick another folder, or run `git init` in it. |
+| **The look stopped after 10,000 folders.** | The folder holds too many folders to search. Pick a folder further down. |
 | **Can't read this folder** | Your account can't open the folder: change its permissions, or open it as a user who can. |
 | **Changes made outside the Git view aren't followed** | Commitline couldn't watch the folder, and says why. Choose **Check again**; until then, changes show when you come back to the window. |
 | **Git listed only part of this folder's changes.** | The folder has more than 10,000 changes; commit or ignore some of them. |
@@ -45,6 +47,7 @@ A Git LFS file may show as changed when it isn't, and Commitline says so.
 | **GitHub no longer accepts this computer's sign-in.** | Sign in again. |
 | **Azure DevOps didn't accept the sign-in.** | Check that the account belongs to the organization, or that the token was copied whole and hasn't expired. |
 | A token can't do something, and names a scope | Make a new token with that scope; see [Accounts and hosts](accounts.md#sign-in-to-azure-devops). |
+| *server* **didn't accept the token.** | For GitHub Enterprise: check that the token was copied whole, hasn't expired and has the `repo` scope. |
 | **This computer couldn't keep the sign-in.** | On Linux, Commitline needs the Secret Service or KWallet to keep a sign-in; start your desktop's keyring, then sign in again. |
 | **GitHub's rate limit for this account is used up** | Wait until the time it names. |
 

@@ -11,7 +11,8 @@ In the Git view, the Azure DevOps row shows your branch's pull request:
 - its builds and policies, worst first: failed, running, queued, passed, neutral.
 
 Under it, **My work items** opens your work items; see [Work items](work-items.md).
-Signed out, the row says to sign in in **Settings › Accounts and hosts**.
+Signed out of the remote's organization, the row names that organization and says to sign in to it in **Settings › Accounts and hosts**.
+With two or more accounts signed in to the organization, the row also shows which account reads the repository, with **Switch account**; see [Several accounts](accounts.md#several-accounts).
 
 ## The repository's pull requests
 
@@ -21,7 +22,7 @@ Each one notes its failing checks, its reviews, or that it's a draft.
 - Choose one to open it in Commitline.
 - Right-click it for **Switch to branch**, **Open in browser** and **Copy link**.
 
-A pull request also opens from **Needs you** on the Dashboard, from a commit's pull request card, and from a `!12` chip.
+A pull request also opens from **Needs you** in [Across repositories](across-repositories.md), from a commit's pull request card, and from a `!12` chip.
 
 ## A pull request in Commitline
 
@@ -37,6 +38,7 @@ It has five tabs:
 | **Conflicts** | The files that conflict with the target branch. |
 
 When a commit the Files tab needs isn't on your computer yet, it offers **Fetch**.
+When you sign out of Azure DevOps, an open pull request says so, with **Sign in**; signing in again reads it anew.
 
 ### Comments
 
@@ -46,12 +48,12 @@ When a commit the Files tab needs isn't on your computer yet, it offers **Fetch*
 - **Resolve** and **Reactivate** change a thread's state.
   Resolved threads fold up to their first comment.
 
-You can reply to threads, but not start a new one yet; do that on Azure DevOps.
+You can reply to threads, but not start a new one; do that on Azure DevOps.
 
 ### Vote
 
 At the foot of the page, **Approve** votes, and **More votes** offers **Approve with suggestions**, **Wait for author**, **Reject** and **Reset vote**.
-Votes and comments go to Azure DevOps as you.
+Votes and comments go to Azure DevOps as the account that shows the pull request: the one the repository uses, or, from **Needs you**, the one the request was listed for.
 Voting adds you as a reviewer when you aren't one yet.
 
 On a pull request set to complete by itself, Commitline asks before an approval or a last resolved thread that could merge it at once.
@@ -64,6 +66,8 @@ On the right, the **Pull request** view shows:
 - **Policies**, with each one's state, and how many of the required ones passed.
 - **Builds**, with their time and number.
 - **Work items** linked to the pull request.
+
+When you sign out of Azure DevOps, the Pull request view clears.
 
 ## Complete a pull request
 
@@ -91,6 +95,7 @@ Instead of completing now:
 On the [Dashboard](dashboard.md), each repository's **Pull request**, **Checks** and **Open** columns show its pull requests.
 A pull request nobody has approved or turned down yet shows as **Review !12**, and its repository joins **Waiting for review**.
 **Needs you**, in [Across repositories](across-repositories.md), lists up to 100 pull requests that ask you for a review.
+With more than one account signed in to the organization, it lists each account's requests, and each names the account it was listed for.
 A request to a group you're in doesn't show there.
 
 ## Open a pull request
@@ -110,6 +115,5 @@ Point at a chip to see its card, with **Create a branch**; see [Work items](work
 
 ## Limits
 
-- One organization at a time.
-- You can't publish a draft, start a comment thread, or reactivate an abandoned pull request in Commitline yet; do that on Azure DevOps.
+- You can't publish a draft, start a comment thread, or reactivate an abandoned pull request in Commitline; do that on Azure DevOps.
 - When Azure DevOps limits your requests, Commitline says so: try again later.

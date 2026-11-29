@@ -5,7 +5,7 @@ Before it does, Commitline keeps a checkpoint, a copy of the folder, so you can 
 
 ## Discard a file's changes
 
-1. In the Git view, under **Changes**, choose the discard button on the file; its tooltip reads **Discard changes to** and the file's name.
+1. In the Git view, under **Changes**, point at the file and choose its discard button; its tooltip reads **Discard changes to** and the file's name.
 2. Commitline asks **Discard changes?** and says what will happen:
    - for a file Git tracks, its changes are lost, and it goes back to what's staged;
    - for a new file Git doesn't track yet, discarding deletes it.
@@ -38,7 +38,6 @@ A checkpoint is a copy of the repository's working folder, taken just before a d
 It's off by default, so a checkpoint keeps them too.
 
 Checkpoints stay until they're deleted.
-Deleting them from Commitline is planned for a later version.
 
 Only a discard takes a checkpoint.
 Commitline's other actions take back their changes with Git itself; see [Undo](undo.md).

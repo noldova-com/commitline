@@ -7,9 +7,9 @@ This page shows the parts of Commitline's window, and where to find each thing.
 | Part | Where | What's in it |
 |---|---|---|
 | **The window row** | Top | The menus (on Windows and Linux), a button for the left dock, **Back** and **Forward**, the **Layout** menu, **Settings**, and the search field in the middle. |
-| **Left dock** | Left | **Repository** and **Workspaces**, as tabs. |
-| **The middle** | Middle | What you open: a repository's **History**, the **Dashboard**, a workspace, **Conflicts**, an **Interactive rebase**, **Settings**. With nothing open, the welcome page. |
-| **Right dock** | Right | **Git**, and the views that open beside what you're working on: **Commit**, **Conflict**, **Rebase preview** and **Across repositories**. |
+| **Left dock** | Left | **Workspaces** and **Repository**, as tabs; **Workspaces** is in front at first. |
+| **The middle** | Middle | What you open: a repository's **History**, the **Dashboard**, a workspace, **Across repositories**, **Conflicts**, an **Interactive rebase**, **Settings**. With nothing open, the welcome page. |
+| **Right dock** | Right | **Git** and **Commit**, as tabs, with **Git** in front at first; then the views that open beside what you're working on: **Conflict** and **Rebase preview**. |
 | **Bottom dock** | Bottom | The **Command log** of each repository, and your terminals. It stays hidden until you open one. |
 | **Status bar** | Bottom edge | Your branch, when you last fetched, and the last Git command; on the right, an update when one is ready, and the notifications bell. |
 
@@ -28,10 +28,9 @@ The Git view, the Repository view and the status bar all show that repository.
 | **Commit** | The commit you chose in History: its message, author, files and buttons. | [History](history.md#a-commits-details) |
 | **Conflict** | The conflict you're on, its base, and what to check before you commit. | [Resolve conflicts](conflicts.md) |
 | **Rebase preview** | Your branch now, and after the rebase. | [Interactive rebase](rebase.md) |
-| **Across repositories** | What needs you across the Dashboard's repositories. | [Across repositories](across-repositories.md) |
 | **Command log** | The Git commands your actions ran in a repository. | [Terminal and command log](terminal.md) |
 
-A view that has nothing to show says what would fill it, such as **Choose a commit in History to see it here**.
+A view that has nothing to show says what would fill it, such as **Choose a commit to see its details**.
 
 ## The status bar
 
@@ -46,18 +45,20 @@ A view that has nothing to show says what would fill it, such as **Choose a comm
 - **Search** (Ctrl+K, ⌘K on a Mac) finds commands, settings and more from one field.
 - **Show all commands** (Ctrl+Shift+P, ⌘⇧P) lists the commands.
   In Search, type `>` first to list only commands.
+- Git's buttons are commands too, such as **Git: Push** (Ctrl+P, ⌘P on a Mac), **Git: Stash** and **Git: New branch**, so Search finds them; they act on the open Git view.
 - ↑ and ↓ move, Enter opens, Tab moves to the next filter.
 
 ![Search with theme typed: the filters All, Commands and Settings, and Appearance: Theme as the best match](/screenshots/window-commands.png)
 
-Every command's key shows in its tooltip; see [Keyboard shortcuts](shortcuts.md).
+Most buttons show their command's key in their tooltip, and Settings › Keyboard shortcuts lists every key; see [Keyboard shortcuts](shortcuts.md).
 
 ## Tabs
 
 - Something you open with one click shows in a **preview** tab, which the next preview replaces.
   Double-click the tab, or choose **Keep open**, to keep it.
 - Tabs keep their width.
-  When they don't all fit, **Show all tabs**, at the end of the row, lists them.
+  When they don't all fit, the tab row scrolls sideways: turn the mouse wheel over it, or drag the thin bar that shows at its bottom edge.
+  **Show all tabs**, at the end of the row, lists every tab.
 - **Back** and **Forward** (Alt+← and Alt+→, ⌘[ and ⌘] on a Mac) step through the last 50 places you looked.
 
 Right-click a tab for:
@@ -86,7 +87,7 @@ On Windows and Linux the menus are in the window row; on a Mac, in the menu bar.
 |---|---|
 | **File** | **Close the tab** (Ctrl+W, ⌘W) |
 | **Edit** | **Undo**, **Redo**, **Cut**, **Copy**, **Paste**, **Select all**. **Undo** takes back your last Git action when you aren't typing; see [Undo](undo.md). |
-| **View** | **Search**, **Show all commands**, **New Terminal**, **Modules…**, the docks, splitting and moving between groups, **Toolbars ›**, **Reset the layout** |
+| **View** | **Search**, **Show all commands**, **Modules…**, the docks, splitting and moving between groups, **Toolbars ›**, **Reset the layout**, then the modules' **New Terminal** and **Across repositories** |
 | **Help** | **Check for updates**, **Open log folder**, **Copy details** (on a Mac, **Check for updates** is in the **Commitline** menu) |
 | **Commitline** (Mac) | **Check for updates**, **Settings…**, **Install command in PATH** |
 
