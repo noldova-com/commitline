@@ -12,8 +12,8 @@ import type { DocsPage } from "./docs-page";
 
 export class DocsSearchSection {
   public static readonly TITLE_RANK: number = 0;
-  private static readonly HEADING_RANK: number = 1;
   public static readonly TEXT_RANK: number = 2;
+  private static readonly HEADING_RANK: number = 1;
 
   private static readonly LOCALE: string = "en";
 
