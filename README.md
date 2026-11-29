@@ -5,7 +5,7 @@
 
 Commitline is a desktop Git client.
 It opens a Git repository and shows its history, changes and branches, keeps a list of recent repositories, and shows them side by side on its Dashboard: each one's branch, sync state and changes.
-It works with repositories hosted on GitHub and Azure DevOps, and has a terminal and checkpoints, which keep a folder's files at chosen moments, beside the repository.
+It works with repositories hosted on GitHub and Azure DevOps, and has a terminal and checkpoints, copies of a folder's files taken before a discard so it can be undone, beside the repository.
 
 Commitline runs on Windows and Linux, on x64 and ARM64, and on macOS, on both Apple Silicon and Intel.
 To report a bug or ask for a change, open an issue in this repository, as the organization's [contributing guide](https://github.com/noldova-com/.github/blob/main/CONTRIBUTING.md) says.
