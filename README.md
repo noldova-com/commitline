@@ -41,8 +41,7 @@ npm test
 `npm ci` installs the exact versions the root's `package-lock.json` records, for the root, for the Angular project in `src/`, where the window part compiles and its specs run, and for the documentation site; `npm run build` builds every package under `src/` into an archive in `_packages/`, and runs that `npm ci` itself first when the root has no `node_modules`, and `npm test` runs every check.
 
 The scripts in `scripts/` check a value's type or absence with the checks `@noldova/context.core` adds to `Object`, such as `Object.isNull`, `Object.isUndefined` and `Object.isString`, and each script that calls them imports `@noldova/context.core`.
-The one exception is `scripts/installs/root-install.ts`.
-`npm run build` runs it before that install, so it writes its checks out and imports only Node's own modules.
+The exceptions are `scripts/installs/root-install.ts`, which `npm run build` runs before that install, and `scripts/set-version.ts` with the files it imports, which a release runs before `npm ci`, so they write their checks out and import only Node's own modules, as the Pre-install imports check makes sure.
 
 ## Starting the app
 
@@ -90,7 +89,7 @@ gh workflow run deploy.yml -f environment=staging -f tag=commitline-<version>
 ## Checks
 
 Every pull request runs "Check / Linked issue", which needs the pull request to name the issue it resolves, and "Build and test", which calls the organization's shared workflow: the build and `npm test` on Linux x64, Windows x64 and macOS arm64, and on all six targets for every push to `main`, with the Angular tests and the app's install and build in jobs of their own on the other targets; the documentation site's tests in a Linux x64 job; and, through Noldova Desktop's packaging workflow, a package of the app for Linux x64, unsigned, which it installs, starts and quits.
-`npm test` reads the repository first: its documents, license headers, comments, test waits, mocks, field order, names, GitHub configuration, dependency pins, OnPush strategies and version file; then it builds the packages and runs their tests with coverage, the Angular specs, the type check and the scripts' tests.
+`npm test` reads the repository first: its documents, license headers, comments, test waits, mocks, field order, names, GitHub configuration, dependency pins, OnPush strategies, pre-install imports and version file; then it builds the packages and runs their tests with coverage, the Angular specs, the type check and the scripts' tests.
 
 ## Versions and releases
 
