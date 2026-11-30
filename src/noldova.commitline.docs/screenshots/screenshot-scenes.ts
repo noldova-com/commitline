@@ -392,7 +392,7 @@ export class ScreenshotScenes {
     await workspace.waitFor();
     for (const folder of [this.projects.garden, this.projects.seeds]) {
       await this.window.chooseFolderAsync(folder);
-      await workspace.getByRole("button", { name: "Add repository…", exact: true }).first().click();
+      await this.addLocalAsync(workspace);
       await workspace.getByRole("row", { name: new RegExp(`^${path.basename(folder)} .*main Never$`) }).waitFor();
     }
     await this.page.getByRole("button", { name: "Hide the right dock" }).click();
@@ -401,13 +401,18 @@ export class ScreenshotScenes {
     await this.window.takeAsync("dashboard-workspaces");
   }
 
+  private async addLocalAsync(workspace: Locator): Promise<void> {
+    await workspace.getByRole("button", { name: "Add repository", exact: true }).click();
+    await this.page.getByRole("menuitem", { name: "Add a local repository…" }).click();
+  }
+
   private async acrossAsync(): Promise<void> {
     await this.window.resetAsync();
     await this.page.getByRole("button", { name: /^New workspace \d/ }).click();
     const workspace = this.page.getByRole("main", { name: "New workspace" });
     await workspace.getByRole("row", { name: /^seed-library / }).waitFor();
     await this.window.chooseFolderAsync(this.projects.compost);
-    await workspace.getByRole("button", { name: "Add repository…", exact: true }).first().click();
+    await this.addLocalAsync(workspace);
     await workspace.getByRole("row", { name: /^compost-log / }).waitFor();
     await this.projects.putBehindAsync(this.projects.seeds, "seasons.md", "- Spring: peas, radish\n- Summer: beans, squash\n- Autumn: garlic\n", "Add garlic for autumn", ExamplePerson.QUINN);
     await this.projects.putBehindAsync(this.projects.compost, "log.md", "- Turned the north bin\n- Added leaves\n- Turned the south bin\n", "Turn the south bin", ExamplePerson.ROBIN);
