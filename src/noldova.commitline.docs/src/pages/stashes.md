@@ -17,7 +17,7 @@ See [Undo](undo.md).
 Right-click a stash in **Stashes** to choose what to do with it:
 
 - **Apply** brings its changes back into your working folder and keeps the stash in the list.
-- **Pop** brings its changes back, then removes the stash from the list. If they conflict, the stash stays in the list.
+- **Pop** brings its changes back, then removes the stash from the list, unless they conflict.
 - **Drop** removes the stash from the list without bringing its changes back.
 
 ![The menu of a stash in the Repository view, with Apply, Pop and Drop](/screenshots/stash-menu.png)
