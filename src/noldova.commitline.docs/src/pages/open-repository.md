@@ -7,7 +7,7 @@ This page shows the ways in, and what Commitline says when a folder isn't ready.
 ## Open one
 
 - **From the welcome page:** choose **Open repository…**, or press Ctrl+O (⌘O on a Mac), and pick the folder.
-- **From the Dashboard or a workspace:** choose **Add repository…** in its toolbar and pick the folder; then choose the repository's name to open it.
+- **From the Dashboard or a workspace:** choose **Add repository › Add a local repository…** in its toolbar and pick the folder; then choose the repository's name to open it.
   A folder that holds several repositories adds them all at once; see [A folder of repositories](#a-folder-of-repositories).
   See [Dashboard and workspaces](dashboard.md).
 - **From Recent:** the welcome page lists the repositories you opened last; choose one to open it again.
@@ -25,7 +25,7 @@ It then lists what it found, such as **Three repositories in projects**, all tic
 Untick the ones you don't want, or use **All**, and choose **Open**.
 
 - From **Open repository…**, the ticked repositories go onto the Dashboard, and the Dashboard opens.
-- From **Add repository…**, they go onto the page you added from: the Dashboard or the workspace.
+- From **Add a local repository…**, they go onto the page you added from: the Dashboard or the workspace.
 
 The list stops at 1,000 repositories, and the search at 10,000 folders; Commitline says so, and you can pick a folder further down.
 When it finds none, it says so: **No repository in projects or the folders under it.**
@@ -42,14 +42,27 @@ A listed folder that is no longer a repository shows **Not a Git repository** on
 
 ## Clone or start a repository
 
-Commitline has no Clone or Init.
-Use Git in a terminal, then open the folder:
+To clone a repository:
 
-1. Choose **View › New Terminal**.
-2. Run `git clone` with your repository's address, or `git init` in a folder of your own.
-3. Open the folder with **Open repository…**.
+1. On the Dashboard, choose **Add repository › Clone a repository…**, or run **Git: Clone repository…** from Search.
+2. Pick where the repository comes from:
+   - **URL:** enter its https or ssh address.
+   - **An account you're signed in to on GitHub or Azure DevOps:** pick one of its repositories from the list.
+     Type in the filter to narrow the list, and use the arrow keys to move through it.
+3. Under **In**, choose the folder to clone into.
+   **Name** is the new folder's name, filled from the address; change it if you like.
+4. Choose **Clone**.
+   Commitline shows Git's progress, and **Cancel** stops the clone.
 
-The terminal is on [Terminal and command log](terminal.md).
+When the clone finishes, the repository goes onto the Dashboard and opens.
+If the clone fails, the dialog stays open and says why; see [Troubleshooting](troubleshooting.md#cloning).
+
+To start a repository in a folder:
+
+- On the Dashboard, choose **Add repository › Initialize a repository…**, or run **Git: Initialize repository…** from Search, and pick the folder.
+- Or, when a folder shows **Not a Git repository**, choose **Initialize repository** under the message.
+
+Commitline runs `git init` in the folder and opens it as a repository.
 
 ## When a folder isn't ready
 
@@ -57,7 +70,7 @@ The terminal is on [Terminal and command log](terminal.md).
 |---|---|---|
 | **Not a Git repository**, looking for repositories under it | The folder isn't inside a Git repository, and Commitline is looking in the folders under it. | Wait for it to finish. |
 | **Not a Git repository**, with the repositories under it to choose from | The folder isn't inside a Git repository, but folders under it are. | Choose the ones to put on the [Dashboard](dashboard.md). |
-| **Not a Git repository**, and no folder under it holds one | The folder isn't inside a Git repository, and neither is any folder under it. | Run `git init` in it, or open a folder inside a repository. The Git view looks again each time you come back to Commitline's window. |
+| **Not a Git repository**, and no folder under it holds one | The folder isn't inside a Git repository, and neither is any folder under it. | Choose **Initialize repository** to start one there, or open a folder inside a repository. |
 | **Not a Git repository**, and none of the first 10,000 folders under it holds one | Commitline stopped looking after 10,000 folders. | Open a folder further down, or one inside a repository. |
 | **Not a Git repository**, and Git can't read the folders under it | Git doesn't have permission to look in the folders under it. | Open a folder inside a repository. |
 | **Git isn't installed** | Commitline can't find Git. | Install Git 2.39 or later: **Get Git** opens its download page. Then choose **Check again**. |

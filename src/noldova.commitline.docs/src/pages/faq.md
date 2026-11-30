@@ -32,8 +32,7 @@ Recent actions last while Commitline is open.
 
 ### Can I clone a repository?
 
-Not in Commitline.
-Run `git clone` in a terminal, such as **View › New Terminal**, then open the folder.
+Yes. On the Dashboard, choose **Add repository › Clone a repository…**.
 See [Open a repository](open-repository.md#clone-or-start-a-repository).
 
 ### Can I keep using the command line, or another Git tool?

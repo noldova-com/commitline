@@ -13,7 +13,7 @@ import path from "node:path";
 import type { Locator, Page } from "playwright";
 
 import { ExamplePerson } from "./example-person.ts";
-import type { ExampleProjects } from "./example-projects.ts";
+import { ExampleProjects } from "./example-projects.ts";
 import type { ScreenshotWindow } from "./screenshot-window.ts";
 
 export class ScreenshotScenes {
@@ -138,7 +138,21 @@ export class ScreenshotScenes {
       await this.window.openAsync(this.projects.notes);
       await this.page.getByRole("heading", { name: "Not a Git repository" }).nth(1).waitFor();
       await this.page.getByText(/no folder under it holds one/).nth(1).waitFor();
+      await this.page.getByRole("button", { name: "Initialize repository" }).nth(1).waitFor();
       await this.window.takeAsync("not-a-repository");
+    });
+    await this.sceneAsync("clone-repository", async () => {
+      await this.window.resetAsync();
+      await this.page.getByRole("button", { name: /^Dashboard/ }).first().click();
+      await this.page.getByRole("button", { name: "Add repository", exact: true }).click();
+      await this.page.getByRole("menuitem", { name: "Clone a repository…" }).click();
+      const dialog = this.page.getByRole("dialog", { name: "Clone a repository" });
+      await dialog.getByRole("textbox", { name: "Repository URL" }).fill("https://github.com/greenhouse-club/herb-garden.git");
+      await this.window.chooseFolderAsync(ExampleProjects.FOLDER);
+      await dialog.getByRole("button", { name: "Choose…" }).click();
+      await dialog.getByText(ExampleProjects.FOLDER, { exact: true }).waitFor();
+      await this.window.takeAsync("clone-repository");
+      await this.page.keyboard.press("Escape");
     });
   }
 

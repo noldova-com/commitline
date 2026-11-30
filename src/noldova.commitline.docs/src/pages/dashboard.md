@@ -68,10 +68,11 @@ Choose **Dashboard**, or the workspace, again to show them all.
 1. In the **Workspaces** view, choose **New workspace** (+).
    It opens as **New workspace**.
 2. Choose **Rename workspace**, the pencil at the end of the toolbar, type its name and press Enter (Escape keeps the old one).
-3. Choose **Add repository…** and pick a repository's folder.
+3. Choose **Add repository › Add a local repository…** and pick a repository's folder.
    Do it again for each one, or pick a folder that holds several and choose the ones to add; see [A folder of repositories](open-repository.md#a-folder-of-repositories).
+   The same menu clones a repository or starts one in a folder; see [Clone or start a repository](open-repository.md#clone-or-start-a-repository).
 
-![A new workspace with two repositories, each on main and never fetched, with Fetch all, Add repository… and Across repositories on its toolbar](/screenshots/dashboard-workspaces.png)
+![A new workspace with two repositories, each on main and never fetched, with Fetch all, Add repository and Across repositories on its toolbar](/screenshots/dashboard-workspaces.png)
 
 In a workspace, tick repositories and choose **Move up** or **Move down** to put them in your order.
 **Remove workspace**, beside the pencil, removes the workspace at once, without asking; the repositories in it stay as they are.

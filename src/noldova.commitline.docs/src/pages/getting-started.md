@@ -25,12 +25,11 @@ When no repository is open, Commitline shows its welcome page.
 Commitline opens the repository's **History**, and its changes show in the **Git** view on the right.
 
 **A repository that's only on a server?**
-Commitline has no Clone.
-Open a terminal with **View › New Terminal**, run `git clone` there, then open the folder.
+On the Dashboard, choose **Add repository › Clone a repository…**, enter its address or pick it from an account you're signed in to, and choose **Clone**.
 
 **A folder that isn't a repository** shows **Not a Git repository**, and Commitline looks for repositories in the folders under it.
 If it finds some, it lists them, all ticked; choose **Open** to put them on the [Dashboard](dashboard.md).
-If it finds none, run `git init` in the folder, and Commitline picks it up the next time you come back to its window.
+If it finds none, choose **Initialize repository** to start one there.
 
 Next time, the welcome page lists your recent repositories under **Recent**.
 More ways to open one are on [Open a repository](open-repository.md).
