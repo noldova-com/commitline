@@ -115,10 +115,10 @@
     "@noldova/code.editor.angular": "0.0.2",
     "@noldova/code.editor.merge.angular": "0.0.2",
     "@noldova/code.editor.textmate": "0.0.2",
-    "@noldova/git": "0.0.10",
-    "@noldova/git.azure-devops": "0.0.10",
-    "@noldova/git.github": "0.0.10",
-    "@noldova/terminal": "0.0.8"
+    "@noldova/git": "0.0.11",
+    "@noldova/git.azure-devops": "0.0.11",
+    "@noldova/git.github": "0.0.11",
+    "@noldova/terminal": "0.0.9"
   },
   "devDependencies": {
     "@noldova/desktop.build": "0.0.19",
