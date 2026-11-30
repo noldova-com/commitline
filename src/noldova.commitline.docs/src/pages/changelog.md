@@ -18,6 +18,8 @@ Discard and apply stashes in large repositories again.
 - **Clone from your accounts.**
   In **Clone a repository…**, an account's repositories are grouped by owner with forks marked, and you can refresh the list or search for one it didn't load.
   A password or token typed into a clone's address is never passed to Git or kept in the new repository.
+  When the host then asks you to sign in, Commitline says the secret in the address wasn't used.
+  Clone works with the Git you have installed, and no longer asks for Git 2.45.1 or later.
 - **Pictures on GitHub Enterprise.**
   Commit authors on a GitHub Enterprise server get their picture from that server.
   See [Pictures](github.md#pictures).

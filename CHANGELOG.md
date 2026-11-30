@@ -11,7 +11,8 @@ Each release's changes, newest first; `npm run set-version` names a release over
 - **About:** Settings › About says what Commitline is and links to its releases, beside its website.
 - **Discard and stash apply in large repositories:** a discard, or a stash apply or pop, takes its checkpoint of only the files it changes, so large untracked files elsewhere in the folder no longer stop it; when the checkpoint can't be taken, the message says nothing was changed and what to do.
 - **Clone dialog:** an account's repositories are grouped by owner with forks marked, the list can be refreshed, a filter finds repositories the first read didn't load, and the destination is one path you can edit.
-- **Clone addresses:** a password or token typed into a clone's address is dropped, so it never reaches Git or the new repository's remote.
+- **Clone addresses:** a password or token typed into a clone's address is dropped, so it never reaches Git or the new repository's remote; when the host then asks for a sign-in, the message says the secret typed into the address wasn't used.
+- **Clone with any Git:** Clone works with the Git you have installed, so it no longer asks for Git 2.45.1 or later.
 - **Pictures on GitHub Enterprise:** a commit author on a GitHub Enterprise server gets their picture from that server.
 - **Narrow Changes panel:** a hunk's header ends in an ellipsis before its Stage or Unstage action, with the whole header in a tooltip.
 - **Versions:** Commitline runs on Noldova Desktop 0.0.21, with git 0.0.13, checkpoints 0.0.5 and terminal 0.0.9.
