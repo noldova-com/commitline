@@ -32,6 +32,7 @@ Once undone, an action leaves the list, so nothing is undone twice.
 | Make or delete a tag | Removes it, or brings it back. |
 | Pull, merge, cherry-pick, revert, or rebase | Moves your branch back where it was. A rebase also puts back the branches that moved with it. |
 | Stash | Brings the changes back, while it's still your newest stash. |
+| Apply, pop or drop a stash | An apply or pop puts the files it changed back as they were, and your staged changes too, even while it left conflicts. A pop or drop brings the stash back into the list. |
 | Discard | Puts back the discarded files from their checkpoint. See [Discard and checkpoints](discard.md). |
 
 Undo never throws away a change you made since: when something it would put back has moved, Commitline says so and leaves everything as it is.

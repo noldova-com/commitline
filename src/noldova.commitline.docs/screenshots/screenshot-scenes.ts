@@ -288,6 +288,16 @@ export class ScreenshotScenes {
     await repository.getByText(/WIP on main/).waitFor();
     await repository.getByText(/garden-planner-seed-names/).first().waitFor();
     await this.window.takeAsync("stashes-list", repository);
+    const pop = this.page.getByRole("menuitem", { name: "Pop", exact: true });
+    const openMenuAsync = async (): Promise<void> => {
+      if (await pop.isVisible())
+        return;
+      await repository.getByRole("button", { name: /WIP on main/ }).click({ button: "right" });
+      await pop.waitFor();
+    };
+    await openMenuAsync();
+    await this.window.takeAsync("stash-menu", null, true, openMenuAsync);
+    await this.page.keyboard.press("Escape");
   }
 
   private async dropAsync(): Promise<void> {
