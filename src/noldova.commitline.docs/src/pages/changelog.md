@@ -5,6 +5,23 @@ To get the newest, see [Download Commitline](https://commitline.noldova.com/down
 
 Each version's files and their SHA-256 hashes are on [Commitline's releases on GitHub](https://github.com/noldova-com/downloads/releases); to check one, see [Check your download](install.md#check-your-download).
 
+## 0.0.3
+
+*November 30, 2026*
+
+Discard and apply stashes in large repositories again.
+
+- **Discard in large repositories.**
+  A discard, and a stash's **Apply** and **Pop**, now copy only the files they change into their checkpoint, so large files elsewhere in the repository no longer stop them.
+  When a checkpoint can't be taken, Commitline says nothing was changed and what to do.
+  See [Discard and checkpoints](discard.md#checkpoints).
+- **Clone from your accounts.**
+  In **Clone a repository…**, an account's repositories are grouped by owner with forks marked, and you can refresh the list or search for one it didn't load.
+  A password or token typed into a clone's address is never passed to Git or kept in the new repository.
+- **Pictures on GitHub Enterprise.**
+  Commit authors on a GitHub Enterprise server get their picture from that server.
+  See [Pictures](github.md#pictures).
+
 ## 0.0.2
 
 *November 30, 2026*

@@ -1,7 +1,7 @@
 # Discard and checkpoints
 
 Discarding throws away a file's changes in your working folder.
-Before it does, Commitline keeps a checkpoint, a copy of the folder, so you can take the discard back.
+Before it does, Commitline keeps a checkpoint, a copy of the files it discards, so you can take the discard back.
 
 ## Discard a file's changes
 
@@ -27,10 +27,10 @@ You can also take it back later with Ctrl+Z (⌘Z on a Mac), or from **Recent ac
 
 ## Checkpoints
 
-A checkpoint is a copy of the repository's working folder, taken just before a discard.
+A checkpoint is a copy of the files a discard changes, taken just before it; the rest of the working folder isn't copied, so large files elsewhere in it don't stop a discard.
 - It's kept in Commitline's own data folder, never in your repository, and never touches your branches, commits, stashes or Git settings.
 - Each `.git` folder is left out, and so are files over 10 MiB.
-- When new and changed files add up to more than 1 GiB, no checkpoint is taken, and then nothing is discarded.
+- When the files you discard add up to more than 1 GiB, no checkpoint is taken, and then nothing is discarded; Commitline says so and suggests discarding fewer files.
 - Commitline needs 2 GiB of free disk space beyond what a checkpoint adds.
   With less, it says **Checkpoints paused**, and nothing is discarded.
 
@@ -39,7 +39,7 @@ It's off by default, so a checkpoint keeps them too.
 
 Checkpoints stay until they're deleted.
 
-Only a discard takes a checkpoint.
+A stash's **Apply** and **Pop** take a checkpoint of the files the stash changes the same way.
 Commitline's other actions take back their changes with Git itself; see [Undo](undo.md).
 
 ## Without checkpoints
