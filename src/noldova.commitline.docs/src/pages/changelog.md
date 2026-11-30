@@ -5,6 +5,25 @@ To get the newest, see [Download Commitline](https://commitline.noldova.com/down
 
 Each version's files and their SHA-256 hashes are on [Commitline's releases on GitHub](https://github.com/noldova-com/downloads/releases); to check one, see [Check your download](install.md#check-your-download).
 
+## 0.0.2
+
+*November 30, 2026*
+
+Clone and start repositories from Commitline, and apply, pop and drop your stashes.
+
+- **Clone a repository.**
+  Choose **Add repository** › **Clone a repository…** on the Dashboard or a workspace, or search for it.
+  Type an address, or pick a repository from a GitHub or Azure DevOps account you're signed in to, choose where it goes, and Commitline clones it and opens it.
+  See [Clone or start a repository](open-repository.md#clone-or-start-a-repository).
+- **Start a repository.**
+  **Initialize a repository…** starts one in a folder you choose, and a folder that isn't a repository offers **Initialize repository** right where it says so.
+- **Apply, pop and drop stashes.**
+  Each stash in the Repository panel has **Apply**, **Pop** and **Drop**, and Ctrl+Z (⌘Z on a Mac) takes each one back.
+  A stash that conflicts opens the Conflicts screen.
+  See [Apply, pop or drop a stash](stashes.md#apply-pop-or-drop-a-stash).
+- **One tab per repository.**
+  The repositories found under a folder each open in a tab of their own, and opening a repository you already have open shows its tab.
+
 ## 0.0.1
 
 *November 29, 2026*

@@ -1,6 +1,6 @@
 {
   "id": "commitline",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "displayName": "Commitline",
   "description": "Opens Git repositories and shows each one's history, beside the Git module's changes and branches.",
   "parts": ["window"],
