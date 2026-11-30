@@ -98,7 +98,7 @@
     "start": "noldova-desktop-build start"
   },
   "dependencies": {
-    "@noldova/checkpoints": "0.0.4",
+    "@noldova/checkpoints": "0.0.5",
     "@noldova/commitline": "0.0.2",
     "@noldova/context.collections": "0.0.18",
     "@noldova/context.core": "0.0.18",
@@ -109,21 +109,21 @@
     "@noldova/context.json": "0.0.18",
     "@noldova/context.text": "0.0.18",
     "@noldova/context.threading": "0.0.18",
-    "@noldova/desktop.cli": "0.0.20",
-    "@noldova/desktop.electron": "0.0.20",
-    "@noldova/desktop.protocol": "0.0.20",
-    "@noldova/desktop.runtime": "0.0.20",
+    "@noldova/desktop.cli": "0.0.21",
+    "@noldova/desktop.electron": "0.0.21",
+    "@noldova/desktop.protocol": "0.0.21",
+    "@noldova/desktop.runtime": "0.0.21",
     "@noldova/code.editor": "0.0.2",
     "@noldova/code.editor.angular": "0.0.2",
     "@noldova/code.editor.merge.angular": "0.0.2",
     "@noldova/code.editor.textmate": "0.0.2",
-    "@noldova/git": "0.0.12",
-    "@noldova/git.azure-devops": "0.0.12",
-    "@noldova/git.github": "0.0.12",
+    "@noldova/git": "0.0.13",
+    "@noldova/git.azure-devops": "0.0.13",
+    "@noldova/git.github": "0.0.13",
     "@noldova/terminal": "0.0.9"
   },
   "devDependencies": {
-    "@noldova/desktop.build": "0.0.20",
+    "@noldova/desktop.build": "0.0.21",
     "electron": "44.9.1"
   },
   "allowScripts": {

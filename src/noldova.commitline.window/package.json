@@ -28,8 +28,8 @@
   ],
   "peerDependencies": {
     "@angular/core": "22.3.0",
-    "@noldova/desktop.window": ">=0.0.20 <0.1.0",
-    "@noldova/git.window": "0.0.12",
+    "@noldova/desktop.window": ">=0.0.21 <0.1.0",
+    "@noldova/git.window": "0.0.13",
     "@noldova/ui.components.angular": ">=0.0.47 <0.1.0"
   },
   "peerDependenciesMeta": {
