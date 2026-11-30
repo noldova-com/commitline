@@ -24,7 +24,8 @@ It skips folders such as `node_modules`, `dist` and `target`.
 It then lists what it found, such as **Three repositories in projects**, all ticked.
 Untick the ones you don't want, or use **All**, and choose **Open**.
 
-- From **Open repository…**, the ticked repositories go onto the Dashboard, and the Dashboard opens.
+- From **Open repository…**, each ticked repository opens in a tab of its own, and joins your recent repositories.
+  **Open the repositories found…**, under the message, shows the list again.
 - From **Add a local repository…**, they go onto the page you added from: the Dashboard or the workspace.
 
 The list stops at 1,000 repositories, and the search at 10,000 folders; Commitline says so, and you can pick a folder further down.
@@ -44,9 +45,9 @@ A listed folder that is no longer a repository shows **Not a Git repository** on
 
 To clone a repository:
 
-1. On the Dashboard, choose **Add repository › Clone a repository…**, or run **Git: Clone repository…** from Search.
+1. On the Dashboard or a workspace, choose **Add repository › Clone a repository…**, or run **Git: Clone repository…** from Search.
 2. Pick where the repository comes from:
-   - **URL:** enter its https or ssh address.
+   - **URL:** enter its address, such as `https://github.com/team/repository.git` or an ssh address.
    - **An account you're signed in to on GitHub or Azure DevOps:** pick one of its repositories from the list.
      Type in the filter to narrow the list, and use the arrow keys to move through it.
 3. Under **In**, choose the folder to clone into.
@@ -54,15 +55,18 @@ To clone a repository:
 4. Choose **Clone**.
    Commitline shows Git's progress, and **Cancel** stops the clone.
 
-When the clone finishes, the repository goes onto the Dashboard and opens.
+When the clone finishes, the repository goes onto the page you added it from, the Dashboard or a workspace, and opens.
+**Git: Clone repository…** from Search clones onto the Dashboard.
 If the clone fails, the dialog stays open and says why; see [Troubleshooting](troubleshooting.md#cloning).
 
 To start a repository in a folder:
 
-- On the Dashboard, choose **Add repository › Initialize a repository…**, or run **Git: Initialize repository…** from Search, and pick the folder.
+- On the Dashboard or a workspace, choose **Add repository › Initialize a repository…**, or run **Git: Initialize repository…** from Search, and pick the folder.
 - Or, when a folder shows **Not a Git repository**, choose **Initialize repository** under the message.
 
-Commitline runs `git init` in the folder and opens it as a repository.
+Commitline runs `git init` in the folder, puts it on that page, and opens it.
+**Git: Initialize repository…** from Search puts it on the Dashboard.
+**Initialize repository** under the message starts it in the folder you have open, which then joins your recent repositories.
 
 ## When a folder isn't ready
 

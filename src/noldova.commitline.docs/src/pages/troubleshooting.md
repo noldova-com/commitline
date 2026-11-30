@@ -25,8 +25,6 @@ A Git LFS file may show as changed when it isn't, and Commitline says so.
 | **The host answered that the repository doesn't exist…** | Check the address. The host gives the same answer when your Git credentials can't read the repository: sign in to it with Git, or pick it from an account you're signed in to. |
 | **Git couldn't reach the repository's host.** | Check the address and your connection. |
 | **The folder to clone into already exists and isn't empty.** | Change **Name**, or choose another folder under **In**. |
-| **Sign in to the host to clone this repository.** | Sign in to the host with Git, or pick the repository from an account you're signed in to. |
-| **Git 2.39.3 has a flaw that lets a cloned repository run code.** | Install Git 2.45.1 or later, then clone again. |
 
 ## Fetch, pull and push
 

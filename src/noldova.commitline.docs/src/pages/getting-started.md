@@ -28,7 +28,7 @@ Commitline opens the repository's **History**, and its changes show in the **Git
 On the Dashboard, choose **Add repository › Clone a repository…**, enter its address or pick it from an account you're signed in to, and choose **Clone**.
 
 **A folder that isn't a repository** shows **Not a Git repository**, and Commitline looks for repositories in the folders under it.
-If it finds some, it lists them, all ticked; choose **Open** to put them on the [Dashboard](dashboard.md).
+If it finds some, it lists them, all ticked; choose **Open** to open each one in a tab.
 If it finds none, choose **Initialize repository** to start one there.
 
 Next time, the welcome page lists your recent repositories under **Recent**.
