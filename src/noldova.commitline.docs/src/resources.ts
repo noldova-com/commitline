@@ -94,6 +94,11 @@ export class Resources {
     return `${Resources.tabTitle} — ${title === Resources.siteTitle ? Resources.docsTitle : title}`;
   }
 
+  public static formatPageAddress(url: string): string {
+    const path = url.replace(/[?#].*$/u, String.empty).replace(/^\/+|\/+$/gu, String.empty);
+    return path === String.empty ? Resources.siteLink : `${Resources.siteLink}${path}/`;
+  }
+
   public static formatVersion(version: string): string | null {
     return version === String.empty ? null : `${Resources.versionPrefix}${version}`;
   }

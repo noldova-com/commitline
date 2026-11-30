@@ -8,16 +8,19 @@
 
 import { LocationStrategy, TrailingSlashPathLocationStrategy } from "@angular/common";
 import { TestBed } from "@angular/core/testing";
+import { TitleStrategy } from "@angular/router";
 import { ClipboardWriter, CodeBlockComponent } from "@noldova/ui.components.angular";
 
 import { appConfig } from "../../src/app/app.config";
 import { BrowserClipboardWriter } from "../../src/app/services/browser-clipboard-writer";
+import { DocsTitleStrategy } from "../../src/app/services/docs-title-strategy";
 import { DocsFixture } from "../fixtures/docs.fixture";
 
 describe("appConfig", () => {
-  it("gives the kit the browser's clipboard, and the site its trailing-slash links", () => {
+  it("gives the kit the browser's clipboard, and the site its trailing-slash links and each page's share tags", () => {
     expect(appConfig.providers).toContainEqual({ provide: ClipboardWriter, useClass: BrowserClipboardWriter });
     expect(appConfig.providers).toContainEqual({ provide: LocationStrategy, useClass: TrailingSlashPathLocationStrategy });
+    expect(appConfig.providers).toContainEqual({ provide: TitleStrategy, useClass: DocsTitleStrategy });
   });
 
   it("colors a code block with the kit's highlighter", async () => {
