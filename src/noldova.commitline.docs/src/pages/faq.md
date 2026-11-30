@@ -32,7 +32,7 @@ Recent actions last while Commitline is open.
 
 ### Can I clone a repository?
 
-Yes. On the Dashboard, choose **Add repository › Clone a repository…**.
+Yes. On the Dashboard or a workspace, choose **Add repository › Clone a repository…**, or run **Git: Clone repository…** from Search.
 See [Open a repository](open-repository.md#clone-or-start-a-repository).
 
 ### Can I keep using the command line, or another Git tool?

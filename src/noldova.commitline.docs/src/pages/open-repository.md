@@ -56,7 +56,7 @@ To clone a repository:
    Commitline shows Git's progress, and **Cancel** stops the clone.
 
 When the clone finishes, the repository goes onto the page you added it from, the Dashboard or a workspace, and opens.
-**Git: Clone repository…** from Search clones onto the Dashboard.
+From Search, **Git: Clone repository…** puts it on the Dashboard.
 If the clone fails, the dialog stays open and says why; see [Troubleshooting](troubleshooting.md#cloning).
 
 To start a repository in a folder:
@@ -73,7 +73,7 @@ Commitline runs `git init` in the folder, puts it on that page, and opens it.
 | Commitline says | What it means | What to do |
 |---|---|---|
 | **Not a Git repository**, looking for repositories under it | The folder isn't inside a Git repository, and Commitline is looking in the folders under it. | Wait for it to finish. |
-| **Not a Git repository**, with the repositories under it to choose from | The folder isn't inside a Git repository, but folders under it are. | Choose the ones to put on the [Dashboard](dashboard.md). |
+| **Not a Git repository**, with the repositories under it to choose from | The folder isn't inside a Git repository, but folders under it are. | Choose the ones to open, each in a tab of its own. |
 | **Not a Git repository**, and no folder under it holds one | The folder isn't inside a Git repository, and neither is any folder under it. | Choose **Initialize repository** to start one there, or open a folder inside a repository. |
 | **Not a Git repository**, and none of the first 10,000 folders under it holds one | Commitline stopped looking after 10,000 folders. | Open a folder further down, or one inside a repository. |
 | **Not a Git repository**, and Git can't read the folders under it | Git doesn't have permission to look in the folders under it. | Open a folder inside a repository. |
