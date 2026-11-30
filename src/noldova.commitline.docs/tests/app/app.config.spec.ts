@@ -7,6 +7,7 @@
  */
 
 import { LocationStrategy, TrailingSlashPathLocationStrategy } from "@angular/common";
+import { ApplicationInitStatus } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { TitleStrategy } from "@angular/router";
 import { ClipboardWriter, CodeBlockComponent } from "@noldova/ui.components.angular";
@@ -14,6 +15,7 @@ import { ClipboardWriter, CodeBlockComponent } from "@noldova/ui.components.angu
 import { appConfig } from "../../src/app/app.config";
 import { BrowserClipboardWriter } from "../../src/app/services/browser-clipboard-writer";
 import { DocsTitleStrategy } from "../../src/app/services/docs-title-strategy";
+import { VisitCounter } from "../../src/app/services/visit-counter";
 import { DocsFixture } from "../fixtures/docs.fixture";
 
 describe("appConfig", () => {
@@ -21,6 +23,19 @@ describe("appConfig", () => {
     expect(appConfig.providers).toContainEqual({ provide: ClipboardWriter, useClass: BrowserClipboardWriter });
     expect(appConfig.providers).toContainEqual({ provide: LocationStrategy, useClass: TrailingSlashPathLocationStrategy });
     expect(appConfig.providers).toContainEqual({ provide: TitleStrategy, useClass: DocsTitleStrategy });
+  });
+
+  it("starts counting visits once as the app starts", async () => {
+    const start = vi.spyOn(VisitCounter.prototype, "start");
+    try {
+      TestBed.configureTestingModule({ providers: appConfig.providers });
+      await TestBed.inject(ApplicationInitStatus).donePromise;
+
+      expect(start).toHaveBeenCalledTimes(1);
+    }
+    finally {
+      vi.restoreAllMocks();
+    }
   });
 
   it("colors a code block with the kit's highlighter", async () => {
