@@ -9,14 +9,22 @@ This page gathers the messages you're most likely to meet.
 |---|---|
 | **Git isn't installed** | Install Git 2.39 or later; **Get Git** opens its download page. Then choose **Check again**. |
 | **Git 2.34.1 is too old** | Update Git to 2.39 or later, then choose **Check again**. |
-| **Not a Git repository** | The folder isn't inside a repository. Choose from the repositories Commitline finds under it, open a folder inside a repository, or run `git init` in the folder. |
-| **No repository in** *folder* **or the folders under it.** | Nothing under the folder you picked is a repository. Pick another folder, or run `git init` in it. |
+| **Not a Git repository** | The folder isn't inside a repository. Choose from the repositories Commitline finds under it, open a folder inside a repository, or choose **Initialize repository**. |
+| **No repository in** *folder* **or the folders under it.** | Nothing under the folder you picked is a repository. Pick another folder, or start one with **Add repository › Initialize a repository…**. |
 | **The look stopped after 10,000 folders.** | The folder holds too many folders to search. Pick a folder further down. |
 | **Can't read this folder** | Your account can't open the folder: change its permissions, or open it as a user who can. |
 | **Changes made outside the Git view aren't followed** | Commitline couldn't watch the folder, and says why. Choose **Check again**; until then, changes show when you come back to the window. |
 | **Git listed only part of this folder's changes.** | The folder has more than 10,000 changes; commit or ignore some of them. |
 
 A Git LFS file may show as changed when it isn't, and Commitline says so.
+
+## Cloning
+
+| Commitline says | What to do |
+|---|---|
+| **The host answered that the repository doesn't exist…** | Check the address. The host gives the same answer when your Git credentials can't read the repository: sign in to it with Git, or pick it from an account you're signed in to. |
+| **Git couldn't reach the repository's host.** | Check the address and your connection. |
+| **The folder to clone into already exists and isn't empty.** | Change **Name**, or choose another folder under **In**. |
 
 ## Fetch, pull and push
 

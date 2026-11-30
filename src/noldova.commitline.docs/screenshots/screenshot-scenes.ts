@@ -13,7 +13,7 @@ import path from "node:path";
 import type { Locator, Page } from "playwright";
 
 import { ExamplePerson } from "./example-person.ts";
-import type { ExampleProjects } from "./example-projects.ts";
+import { ExampleProjects } from "./example-projects.ts";
 import type { ScreenshotWindow } from "./screenshot-window.ts";
 
 export class ScreenshotScenes {
@@ -138,7 +138,21 @@ export class ScreenshotScenes {
       await this.window.openAsync(this.projects.notes);
       await this.page.getByRole("heading", { name: "Not a Git repository" }).nth(1).waitFor();
       await this.page.getByText(/no folder under it holds one/).nth(1).waitFor();
+      await this.page.getByRole("button", { name: "Initialize repository" }).nth(1).waitFor();
       await this.window.takeAsync("not-a-repository");
+    });
+    await this.sceneAsync("clone-repository", async () => {
+      await this.window.resetAsync();
+      await this.page.getByRole("button", { name: /^Dashboard/ }).first().click();
+      await this.page.getByRole("button", { name: "Add repository", exact: true }).click();
+      await this.page.getByRole("menuitem", { name: "Clone a repository…" }).click();
+      const dialog = this.page.getByRole("dialog", { name: "Clone a repository" });
+      await dialog.getByRole("textbox", { name: "Repository URL" }).fill("https://github.com/greenhouse-club/herb-garden.git");
+      await this.window.chooseFolderAsync(ExampleProjects.FOLDER);
+      await dialog.getByRole("button", { name: "Choose…" }).click();
+      await dialog.getByText(ExampleProjects.FOLDER, { exact: true }).waitFor();
+      await this.window.takeAsync("clone-repository");
+      await this.page.keyboard.press("Escape");
     });
   }
 
@@ -274,6 +288,16 @@ export class ScreenshotScenes {
     await repository.getByText(/WIP on main/).waitFor();
     await repository.getByText(/garden-planner-seed-names/).first().waitFor();
     await this.window.takeAsync("stashes-list", repository);
+    const pop = this.page.getByRole("menuitem", { name: "Pop", exact: true });
+    const openMenuAsync = async (): Promise<void> => {
+      if (await pop.isVisible())
+        return;
+      await repository.getByRole("button", { name: /WIP on main/ }).click({ button: "right" });
+      await pop.waitFor();
+    };
+    await openMenuAsync();
+    await this.window.takeAsync("stash-menu", null, true, openMenuAsync);
+    await this.page.keyboard.press("Escape");
   }
 
   private async dropAsync(): Promise<void> {
@@ -378,7 +402,7 @@ export class ScreenshotScenes {
     await workspace.waitFor();
     for (const folder of [this.projects.garden, this.projects.seeds]) {
       await this.window.chooseFolderAsync(folder);
-      await workspace.getByRole("button", { name: "Add repository…", exact: true }).first().click();
+      await this.addLocalAsync(workspace);
       await workspace.getByRole("row", { name: new RegExp(`^${path.basename(folder)} .*main Never$`) }).waitFor();
     }
     await this.page.getByRole("button", { name: "Hide the right dock" }).click();
@@ -387,13 +411,18 @@ export class ScreenshotScenes {
     await this.window.takeAsync("dashboard-workspaces");
   }
 
+  private async addLocalAsync(workspace: Locator): Promise<void> {
+    await workspace.getByRole("button", { name: "Add repository", exact: true }).click();
+    await this.page.getByRole("menuitem", { name: "Add a local repository…" }).click();
+  }
+
   private async acrossAsync(): Promise<void> {
     await this.window.resetAsync();
     await this.page.getByRole("button", { name: /^New workspace \d/ }).click();
     const workspace = this.page.getByRole("main", { name: "New workspace" });
     await workspace.getByRole("row", { name: /^seed-library / }).waitFor();
     await this.window.chooseFolderAsync(this.projects.compost);
-    await workspace.getByRole("button", { name: "Add repository…", exact: true }).first().click();
+    await this.addLocalAsync(workspace);
     await workspace.getByRole("row", { name: /^compost-log / }).waitFor();
     await this.projects.putBehindAsync(this.projects.seeds, "seasons.md", "- Spring: peas, radish\n- Summer: beans, squash\n- Autumn: garlic\n", "Add garlic for autumn", ExamplePerson.QUINN);
     await this.projects.putBehindAsync(this.projects.compost, "log.md", "- Turned the north bin\n- Added leaves\n- Turned the south bin\n", "Turn the south bin", ExamplePerson.ROBIN);
