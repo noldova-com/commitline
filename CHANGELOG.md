@@ -4,6 +4,10 @@ Each release's changes, newest first; `npm run set-version` names a release over
 
 ## Unreleased
 
+### Changed
+
+- **About:** Settings › About says what Commitline is and links to its releases, beside its website.
+
 ## 0.0.2
 
 ### Added

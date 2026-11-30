@@ -50,7 +50,9 @@
       "releaseRepository": "noldova-com/downloads",
       "updateFeed": "https://updates.commitline.noldova.com/",
       "about": {
-        "website": "https://commitline.noldova.com/"
+        "description": "A Git client for any repository, with GitHub and Azure DevOps built in.",
+        "website": "https://commitline.noldova.com/",
+        "releases": "https://github.com/noldova-com/downloads/releases?q=commitline"
       },
       "windowsSigning": {
         "endpoint": "https://wus3.codesigning.azure.net/",
