@@ -11,8 +11,22 @@ That works while the stash is still your newest one, you're on the same commit, 
 See [Undo](undo.md).
 
 **Stashes**, in the Repository view, lists your stashes with how many there are.
-Commitline can't apply, pop or drop a stash from that list.
-To do it yourself, open a terminal with **View › New Terminal** and use `git stash apply`, `git stash pop` or `git stash drop`; Commitline shows the result.
+
+## Apply, pop or drop a stash
+
+Right-click a stash in **Stashes** to choose what to do with it:
+
+- **Apply** brings its changes back into your working folder and keeps the stash in the list.
+- **Pop** brings its changes back, then removes the stash from the list, unless they conflict.
+- **Drop** removes the stash from the list without bringing its changes back.
+
+![The menu of a stash in the Repository view, with Apply, Pop and Drop](/screenshots/stash-menu.png)
+
+Commitline refuses Apply and Pop while a file is in conflict or a merge, rebase, cherry-pick or revert is in progress.
+When a stash's changes conflict with yours, the files stay in conflict and the Conflicts screen opens, so you can resolve each one.
+
+Each of the three can be taken back with Ctrl+Z (⌘Z on a Mac), or from **Recent actions**: an apply or pop puts your files back as they were, and a pop or drop brings the stash back into the list.
+See [Undo](undo.md).
 
 A stash Commitline makes has Git's own message, naming the branch and commit.
 
