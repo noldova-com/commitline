@@ -86,7 +86,7 @@ See [Terminal and command log](terminal.md).
 
 ## About
 
-Commitline's version, your system and processor, a link to commitline.noldova.com, and where its update stands.
+Commitline's version and what it is, your system and processor, links to commitline.noldova.com and to Commitline's releases, and where its update stands.
 
 **Check for updates** sets when Commitline looks for a new version: **Automatically**, **Only at start** or **Only when I ask**.
 See [Install](install.md#updates).
