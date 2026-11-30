@@ -11,7 +11,7 @@ import { DOCUMENT, Injectable, PLATFORM_ID, inject } from "@angular/core";
 
 import "@noldova/context.core";
 
-import { VisitCounterResources } from "./visit-counter-resources";
+import { Resources } from "../../resources";
 
 @Injectable({ providedIn: "root" })
 export class VisitCounter {
@@ -19,13 +19,13 @@ export class VisitCounter {
   private readonly isBrowser: boolean = isPlatformBrowser(inject(PLATFORM_ID));
 
   public start(): void {
-    if (!this.isBrowser || this.document.location.hostname !== VisitCounterResources.productionHost
-      || !Object.isNullOrUndefined(this.document.head.querySelector(VisitCounterResources.beaconSelector)))
+    if (!this.isBrowser || this.document.location.hostname !== Resources.visitCountHost
+      || !Object.isNullOrUndefined(this.document.head.querySelector(Resources.beaconSelector)))
       return;
-    const script = this.document.createElement(VisitCounterResources.scriptTag);
+    const script = this.document.createElement(Resources.scriptTag);
     script.defer = true;
-    script.src = VisitCounterResources.beaconSource;
-    script.setAttribute(VisitCounterResources.beaconAttribute, JSON.stringify({ token: VisitCounterResources.beaconToken }));
+    script.src = Resources.beaconSource;
+    script.setAttribute(Resources.beaconAttribute, JSON.stringify({ token: Resources.beaconToken }));
     this.document.head.append(script);
   }
 }

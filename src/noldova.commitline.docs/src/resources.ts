@@ -14,6 +14,12 @@ export class Resources {
   public static readonly docsTitle: string = "Docs";
   public static readonly siteLink: string = "https://commitline.noldova.dev/";
   public static readonly websiteLink: string = "https://commitline.noldova.com/";
+  public static readonly visitCountHost: string = "commitline.noldova.dev";
+  public static readonly beaconSource: string = "https://static.cloudflareinsights.com/beacon.min.js";
+  public static readonly beaconToken: string = "8197d00de7d447748b1533668df7cecc";
+  public static readonly beaconAttribute: string = "data-cf-beacon";
+  public static readonly scriptTag: "script" = "script";
+  public static readonly beaconSelector: string = `script[src="${Resources.beaconSource}"]`;
   public static readonly websiteLabel: string = "Commitline website";
   public static readonly downloadLink: string = "https://commitline.noldova.com/download/";
   public static readonly downloadLabel: string = "Download";
