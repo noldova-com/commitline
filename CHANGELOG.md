@@ -4,6 +4,8 @@ Each release's changes, newest first; `npm run set-version` names a release over
 
 ## Unreleased
 
+## 0.0.2
+
 ### Added
 
 - **Clone and initialize:** clone a repository from its address, or from the list of a GitHub or Azure DevOps account you're signed in to, and start a repository in a folder.
