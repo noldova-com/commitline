@@ -4,6 +4,15 @@ Each release's changes, newest first; `npm run set-version` names a release over
 
 ## Unreleased
 
+### Added
+
+- **Clone and initialize:** clone a repository from its address, or from the list of a GitHub or Azure DevOps account you're signed in to, and start a repository in a folder.
+  Both are on **Add repository** on the Dashboard and a workspace, and in Search; a folder that isn't a repository offers **Initialize repository** too.
+
+### Changed
+
+- **Versions:** Commitline runs on Noldova Desktop 0.0.20, with git 0.0.12, terminal 0.0.9 and `@noldova/ui.components.angular` 0.0.47.
+
 ## 0.0.1
 
 ### Added

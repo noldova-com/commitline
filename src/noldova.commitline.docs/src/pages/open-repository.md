@@ -59,6 +59,8 @@ When the clone finishes, the repository goes onto the page you added it from, th
 From Search, **Git: Clone repository…** puts it on the Dashboard.
 If the clone fails, the dialog stays open and says why; see [Troubleshooting](troubleshooting.md#cloning).
 
+![The Clone a repository dialog with a GitHub address under URL and the Projects folder under In](/screenshots/clone-repository.png)
+
 To start a repository in a folder:
 
 - On the Dashboard or a workspace, choose **Add repository › Initialize a repository…**, or run **Git: Initialize repository…** from Search, and pick the folder.
@@ -82,7 +84,7 @@ Commitline runs `git init` in the folder, puts it on that page, and opens it.
 | **Can't read this folder** | Your account doesn't have permission to open it. | Open it as a user who can, or change its permissions. |
 | **Git couldn't read this folder** | Git failed, and Commitline shows Git's own message. | Check the message; see [Troubleshooting](troubleshooting.md). |
 
-![A folder that isn't a repository: the Git view and History both say Not a Git repository, and that no folder under plant-notes holds one](/screenshots/not-a-repository.png)
+![A folder that isn't a repository: the Git view and History both say Not a Git repository, that no folder under plant-notes holds one, and offer Initialize repository](/screenshots/not-a-repository.png)
 
 If Commitline can't watch a folder for changes, the Git view says **Changes made outside the Git view aren't followed** with the reason, and offers **Check again**.
 
