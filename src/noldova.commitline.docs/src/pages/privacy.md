@@ -52,7 +52,7 @@ Commitline keeps:
 These are in ~/.noldova/commitline and in Noldova/Commitline (noldova/commitline on Linux) in your system's app data folder.
 
 **Checkpoints.**
-Before each Discard, Commitline copies the working folder's files into a checkpoint, so that Undo can bring them back.
+Before each Discard, and each stash Apply or Pop, Commitline copies the files it changes into a checkpoint, so that Undo can bring them back.
 Checkpoints stay in the data folder and are never added to your repository.
 Commitline doesn't delete them, and it can't delete them for you.
 The only way is to delete the folder ~/.noldova/commitline by hand, which also removes Commitline's settings and sign-ins.
