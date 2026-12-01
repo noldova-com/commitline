@@ -16,8 +16,8 @@ Undo a discard faster in large folders.
   See [Take a discard back](discard.md#take-a-discard-back).
 - **Long files in a diff.**
   A diff of a very long file opens without pausing and scrolls to its last line, and its caret blinks while it has the focus.
-- **Tidier toolbars and terminals.**
-  A view's own toolbar shows on its tab's background, a menu item that can't run is left out rather than shown disabled, and a terminal's text lines up with its tab's label.
+- **Tidier toolbars.**
+  A view's own toolbar shows on its tab's background, and a menu item that can't run is left out rather than shown disabled.
 
 ## 0.0.4
 

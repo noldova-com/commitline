@@ -120,7 +120,7 @@
     "@noldova/git": "0.0.16",
     "@noldova/git.azure-devops": "0.0.16",
     "@noldova/git.github": "0.0.16",
-    "@noldova/terminal": "0.0.11"
+    "@noldova/terminal": "0.0.9"
   },
   "devDependencies": {
     "@noldova/desktop.build": "0.0.24",
