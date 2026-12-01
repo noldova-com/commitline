@@ -20,6 +20,11 @@ A staged change isn't touched: unstage it first if you want it gone too.
 
 After a discard, the Git view says **Discarded the changes to** the file, with **Undo** and **Dismiss**.
 **Undo** puts back only the files you discarded; every other file, what's staged and your branches stay as they are.
+It checks only those files: when one of them changed since the discard, Commitline says so and puts nothing back, while changes elsewhere don't stop it.
+
+An undo waits at most 2 minutes for the checkpoint to be read, and 2 minutes for it to put the files back.
+When reading it takes longer, nothing is put back, and Commitline says to try again.
+When putting the files back takes longer, Commitline says the checkpoint may still be putting files back, and refuses other changes to that repository until it's done.
 
 ![The Git view after a discard: Discarded the changes to README.md, with Undo and Dismiss](/screenshots/discard-undo.png)
 

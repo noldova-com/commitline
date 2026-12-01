@@ -4,6 +4,15 @@ Each release's changes, newest first; `npm run set-version` names a release over
 
 ## Unreleased
 
+## 0.0.4
+
+### Changed
+
+- **Undo of a discard or a stash apply:** an undo of a discard, or of a stash apply or pop, waits at most 2 minutes for its checkpoint to be read and 2 minutes for it to put files back, so it never leaves the Git view busy; while a checkpoint is still putting files back, other changes to that repository are refused until it ends.
+- **Undo after other changes:** an undo of a discard checks only the files it puts back, so a branch or file changed elsewhere since no longer stops it, and the Git view says why an undo was refused.
+- **Discard and stash apply wait:** a discard, or a stash apply or pop, waits at most 2 minutes for its checkpoint, and changes nothing when it takes longer.
+- **Versions:** Commitline runs on git 0.0.15 and checkpoints 0.0.8, still on Noldova Desktop 0.0.21.
+
 ## 0.0.3
 
 ### Changed
