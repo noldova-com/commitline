@@ -5,6 +5,22 @@ To get the newest, see [Download Commitline](https://commitline.noldova.com/down
 
 Each version's files and their SHA-256 hashes are on [Commitline's releases on GitHub](https://github.com/noldova-com/downloads/releases); to check one, see [Check your download](install.md#check-your-download).
 
+## 0.0.4
+
+*November 30, 2026*
+
+Undo a discard or a stash apply without waiting for good.
+
+- **Undo that never hangs.**
+  Undoing a discard, or a stash's **Apply** or **Pop**, waits at most 2 minutes for its checkpoint to be read and 2 minutes for it to put the files back, and the Git view is free again after that.
+  While a checkpoint is still putting files back, Commitline refuses other changes to that repository until it's done.
+  A discard, **Apply** and **Pop** also wait at most 2 minutes to take their checkpoint, and change nothing when it takes longer.
+  See [Take a discard back](discard.md#take-a-discard-back).
+- **Undo after other changes.**
+  Undoing a discard checks only the files it puts back, so a branch or a file you changed elsewhere since no longer stops it, and Commitline says why when an undo is refused, or that it failed, rather than looking done.
+- **Faster in large folders.**
+  A discard, a stash's **Apply** and **Pop**, and their undo read only the files they change and the folders above them, rather than the whole folder.
+
 ## 0.0.3
 
 *November 30, 2026*
