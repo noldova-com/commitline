@@ -38,6 +38,7 @@ A checkpoint is a copy of the files a discard changes, taken just before it; the
 - When the files you discard add up to more than 1 GiB, no checkpoint is taken, and then nothing is discarded; Commitline says so and suggests discarding fewer files.
 - Commitline needs 2 GiB of free disk space beyond what a checkpoint adds.
   With less, it says **Checkpoints paused**, and nothing is discarded.
+- When taking the checkpoint takes more than 2 minutes, nothing is discarded, and Commitline says to try again.
 
 **Settings › Checkpoints › Follow .gitignore files** leaves out the files your `.gitignore` files ignore.
 It's off by default, so a checkpoint keeps them too.
