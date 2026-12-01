@@ -87,11 +87,14 @@ The "Docs" workflow, `.github/workflows/docs.yml`, runs on each push to `main`: 
 Its nginx settings are the folder `src/noldova.commitline.docs/deploy/nginx`, the shared `nginx.conf` and `headers.conf` with one change: `/release-notes` and `/release-notes/`, the Changelog's old address, answer 308 to `/changelog`, keeping the query, as the website redirects its own paths.
 The site check's server, `scripts/docs/docs-site-server.ts`, answers the same, and its test checks that it and `nginx.conf` name the same redirects.
 
-The "Deploy" workflow, `.github/workflows/deploy.yml`, started by hand on `main` with `staging` or `production` and a Commitline release tag, such as `commitline-0.0.1`, reads that release in noldova-com/downloads, takes the commit its "Built from" line names, checks that `main` holds it, finds the image tagged with that commit, waits on the `deploy-staging` or `deploy-production` environment, and moves that label to it; it refuses to run while the environment doesn't exist, since a run would create it unprotected:
+The "Deploy" workflow, `.github/workflows/deploy.yml`, run on `main` with `staging` or `production` and a Commitline release tag, such as `commitline-0.0.1`, reads that release in noldova-com/downloads, takes the commit its "Built from" line names, checks that `main` holds it, finds the image tagged with that commit, waits on the `deploy-staging` or `deploy-production` environment, and moves that label to it; it refuses to run while the environment doesn't exist, since a run would create it unprotected:
 
 ```sh
 gh workflow run deploy.yml -f environment=staging -f tag=commitline-<version>
 ```
+
+It runs on its own after each release: once Release Commitline in noldova-com/releases has published, it sends this repository the `commitline-released` repository dispatch with the release's tag, and "Deploy the release", `.github/workflows/deploy-release.yml`, runs "Deploy" for staging, then for production only once staging has passed.
+Starting it by hand, as above, deploys a release again or moves a label back.
 
 ## Checks
 
