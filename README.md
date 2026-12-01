@@ -30,7 +30,7 @@ The app has no Git logic of its own: the Git modules run inside other apps too, 
 
 ## Building from source
 
-Commitline needs Node.js 26.13.1 and npm 11.20.0, as `package.json` says under `engines`.
+Commitline needs Node.js 26.14.0 and npm 11.21.3, as `package.json` says under `engines`.
 
 ```bash
 npm ci
