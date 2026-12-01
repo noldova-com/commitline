@@ -4,6 +4,15 @@ Each release's changes, newest first; `npm run set-version` names a release over
 
 ## Unreleased
 
+## 0.0.5
+
+### Changed
+
+- **Undo in large folders:** an undo of a discard, or of a stash apply or pop, reads only the files it puts back from its checkpoint, rather than the checkpoint's whole folder, so it takes far less time in a folder of many files.
+- **Long files in a diff:** a diff of a file taller than the browser's largest element scrolls to its last line, a focused diff's caret blinks, and a very long file opens without pausing.
+- **Toolbars:** a view's own toolbar shows on its tab's background rather than as a darker strip, and a menu item whose command isn't there is left out rather than shown disabled.
+- **Versions:** Commitline runs on Noldova Desktop 0.0.24, with git 0.0.16, checkpoints 0.0.9 and the code editor 0.0.3.
+
 ## 0.0.4
 
 ### Changed

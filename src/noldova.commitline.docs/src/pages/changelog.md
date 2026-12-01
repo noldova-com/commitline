@@ -5,6 +5,20 @@ To get the newest, see [Download Commitline](https://commitline.noldova.com/down
 
 Each version's files and their SHA-256 hashes are on [Commitline's releases on GitHub](https://github.com/noldova-com/downloads/releases); to check one, see [Check your download](install.md#check-your-download).
 
+## 0.0.5
+
+*December 1, 2026*
+
+Undo a discard faster in large folders.
+
+- **Faster undo in large folders.**
+  Undoing a discard, or a stash's **Apply** or **Pop**, reads only the files it puts back from its checkpoint, so it takes far less time in a folder of many files.
+  See [Take a discard back](discard.md#take-a-discard-back).
+- **Long files in a diff.**
+  A diff of a very long file opens without pausing and scrolls to its last line, and its caret blinks while it has the focus.
+- **Tidier toolbars.**
+  A view's own toolbar shows on its tab's background, and a menu item that can't run is left out rather than shown disabled.
+
 ## 0.0.4
 
 *November 30, 2026*
