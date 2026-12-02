@@ -5,6 +5,22 @@ To get the newest, see [Download Commitline](https://commitline.noldova.com/down
 
 Each version's files and their SHA-256 hashes are on [Commitline's releases on GitHub](https://github.com/noldova-com/downloads/releases); to check one, see [Check your download](install.md#check-your-download).
 
+## 0.0.6
+
+*December 1, 2026*
+
+See what went wrong where you look for it, and sort your repositories.
+
+- **Notifications.**
+  An action Commitline refused or that failed, such as a push, a clone or a vote, shows as a notification that stays in the notification list until you dismiss it.
+  A refused push offers **Force push…** on it when the upstream has commits your branch doesn't, or **Fetch** when the remote itself refused it; see [Force push](sync.md#force-push).
+- **Every repository on the Dashboard.**
+  The Dashboard lists every repository you opened or added and haven't removed, not only the last 20, and two of the same name each show their parent folder.
+- **Sort by any column.**
+  Choose a column's header to sort the Dashboard or a workspace by it; see [Sort the list](dashboard.md#sort-the-list).
+- **Undo commit.**
+  It's off, and its tooltip says why, when the last commit is already pushed.
+
 ## 0.0.5
 
 *December 1, 2026*

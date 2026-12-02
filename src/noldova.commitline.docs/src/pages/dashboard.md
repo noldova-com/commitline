@@ -9,8 +9,9 @@ A workspace is the same page for a set of repositories you choose, such as the o
   Its number is how many repositories it lists.
 - Or, on the welcome page, choose **Dashboard** under **Recent**.
 
-The Dashboard lists the last 20 repositories you opened or added.
+The Dashboard lists every repository you opened or added and haven't removed, by name.
 A workspace lists the ones you added to it, in the order you set.
+When two repositories share a name, each shows its parent folder after it, dimmed.
 
 ![The Dashboard with three repositories, each on main and never fetched, and Across repositories in its toolbar](/screenshots/dashboard-rows.png)
 
@@ -75,9 +76,18 @@ Choose **Dashboard**, or the workspace, again to show them all.
 ![A new workspace with two repositories, each on main and never fetched, with Fetch all, Add repository and Across repositories on its toolbar](/screenshots/dashboard-workspaces.png)
 
 In a workspace, tick repositories and choose **Move up** or **Move down** to put them in your order.
+Both show only while the workspace is in your order.
 **Remove workspace**, beside the pencil, removes the workspace at once, without asking; the repositories in it stay as they are.
 
-Your workspaces and recent repositories are kept in Commitline on this computer.
+Your workspaces, recent repositories and each page's sort are kept in Commitline on this computer.
+
+## Sort the list
+
+Choose a column's header to sort the Dashboard or a workspace by it; choose it again to reverse the order.
+The sorted header shows an arrow.
+A repository with nothing in that column, such as **None** under **Pull request**, goes last either way.
+The Dashboard starts sorted by name.
+A workspace stays in your order until you choose a header; a third choice of the same header puts it back in your order.
 
 ## Hosts
 

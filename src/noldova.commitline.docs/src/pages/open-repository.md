@@ -33,8 +33,8 @@ When it finds none, it says so: **No repository in projects or the folders under
 
 ## Recent repositories
 
-Commitline remembers the 20 repositories you opened last, on this computer.
-They're the list under **Recent** on the welcome page, and the rows of the [Dashboard](dashboard.md).
+Commitline remembers every repository you open, on this computer.
+The 20 you opened last are the list under **Recent** on the welcome page, and all of them are the rows of the [Dashboard](dashboard.md).
 A folder that isn't a repository doesn't join the list.
 **Remove** on the Dashboard takes a repository off the list; its folder stays as it is.
 A listed folder that is no longer a repository shows **Not a Git repository** on its row, with **Remove** beside it.
@@ -57,7 +57,7 @@ To clone a repository:
 
 When the clone finishes, the repository goes onto the page you added it from, the Dashboard or a workspace, and opens.
 From Search, **Git: Clone repository…** puts it on the Dashboard.
-If the clone fails, the dialog stays open and says why; see [Troubleshooting](troubleshooting.md#cloning).
+If the clone fails, the dialog stays open and a notification says why; see [Troubleshooting](troubleshooting.md#cloning).
 
 ![The Clone a repository dialog with a GitHub address under URL and the Projects folder under In](/screenshots/clone-repository.png)
 
