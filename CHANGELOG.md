@@ -8,7 +8,7 @@ Each release's changes, newest first; `npm run set-version` names a release over
 
 ### Changed
 
-- **Notifications:** an action Commitline refused or that failed, such as a push, a clone, a branch or stash action, a conflict's resolution, a pull request reply or vote, or a switch of account, shows as a notification that stays in the notification list until you dismiss it, rather than as a line in its view, and a push refused because the upstream moved offers **Fetch** and **Force push…** on its notification.
+- **Notifications:** an action Commitline refused or that failed, such as a push, a clone, a branch or stash action, a conflict's resolution, a pull request reply or vote, or a switch of account, shows as a notification that stays in the notification list until you dismiss it, rather than as a line in its view, and a refused push offers **Force push…** on its notification when the upstream has commits your branch doesn't, or **Fetch** when the remote itself refused it.
 - **Undo commit:** it's off, with a tooltip saying why, when the last commit is already pushed or the branch has none, rather than refusing after the click.
 - **Dashboard:** it lists every repository you opened or added and haven't removed, not only the last 20, by name; two repositories of the same name each show their parent folder.
 - **Sort:** a column's header sorts the Dashboard or a workspace by it, and again in reverse; a workspace stays in your own order until you choose one, and each page keeps its sort.

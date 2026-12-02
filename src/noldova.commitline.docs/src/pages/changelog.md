@@ -13,7 +13,7 @@ See what went wrong where you look for it, and sort your repositories.
 
 - **Notifications.**
   An action Commitline refused or that failed, such as a push, a clone or a vote, shows as a notification that stays in the notification list until you dismiss it.
-  A push refused because the upstream moved offers **Fetch** and **Force push…** on it; see [Force push](sync.md#force-push).
+  A refused push offers **Force push…** on it when the upstream has commits your branch doesn't, or **Fetch** when the remote itself refused it; see [Force push](sync.md#force-push).
 - **Every repository on the Dashboard.**
   The Dashboard lists every repository you opened or added and haven't removed, not only the last 20, and two of the same name each show their parent folder.
 - **Sort by any column.**
