@@ -4,6 +4,8 @@ Each release's changes, newest first; `npm run set-version` names a release over
 
 ## Unreleased
 
+## 0.0.6
+
 ### Changed
 
 - **Notifications:** an action Commitline refused or that failed, such as a push, a clone, a branch or stash action, a conflict's resolution, a pull request reply or vote, or a switch of account, shows as a notification that stays in the notification list until you dismiss it, rather than as a line in its view. A push refused because the upstream moved offers **Fetch** and **Force push…** on its notification.
