@@ -1,6 +1,7 @@
 # Troubleshooting
 
-Commitline says what went wrong, and what to do, where it happens.
+Commitline says what went wrong, and what to do.
+What a folder or a view can't show, it says in place; an action it refused or that failed, such as a push, a clone or a vote, shows as a notification, titled by the action, which stays in the notification list until you dismiss it.
 This page gathers the messages you're most likely to meet.
 
 ## Git and folders

@@ -45,12 +45,13 @@ You can change the key in **Settings › Keyboard shortcuts**.
 ### Force push
 
 After you rewrite commits you've already pushed, such as with a [rebase](rebase.md), a push is refused, since the upstream has commits your branch doesn't.
-Commitline then offers **Force push…** with the refusal.
+Commitline then shows the refusal as a notification, which stays in the notification list until you dismiss it, and offers **Force push…** on it.
 
 It asks **Force push with lease?** and names the commit the upstream was on at your last fetch.
 The force push replaces the upstream's commits with yours only while the upstream is still on that commit: if anyone pushed since, the remote refuses it and nothing changes.
 
-When the remote itself refused a push, Commitline offers **Fetch**, so you can see what's there.
+When the remote itself refused a push, the notification offers **Fetch**, so you can see what's there.
+Either works only while the Git view shows that repository: otherwise, or while Git is busy there, Commitline says what to do first.
 
 ## What can't be taken back
 

@@ -57,7 +57,7 @@ To clone a repository:
 
 When the clone finishes, the repository goes onto the page you added it from, the Dashboard or a workspace, and opens.
 From Search, **Git: Clone repository…** puts it on the Dashboard.
-If the clone fails, the dialog stays open and says why; see [Troubleshooting](troubleshooting.md#cloning).
+If the clone fails, the dialog stays open and a notification says why; see [Troubleshooting](troubleshooting.md#cloning).
 
 ![The Clone a repository dialog with a GitHub address under URL and the Projects folder under In](/screenshots/clone-repository.png)
 

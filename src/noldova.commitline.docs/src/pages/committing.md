@@ -85,7 +85,7 @@ It's off during a merge, rebase, cherry-pick or revert, too.
 ### Take a commit back
 
 - **Undo commit**, on History's toolbar, takes back the last commit and keeps its changes staged.
-  Commitline says no, and why, for a commit that's already pushed, and for a branch's first commit.
+  It's off, and its tooltip says why, when the last commit is already pushed or the branch has none; for a branch's first commit, Commitline says no, and why.
 - Or press Ctrl+Z (⌘Z on a Mac) outside any text box; see [Undo](undo.md).
 
 ## The pull request and checks
