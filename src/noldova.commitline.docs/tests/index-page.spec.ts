@@ -43,14 +43,14 @@ describe("The page shell", () => {
     expect(head.querySelector("title")?.textContent).toBe("Noldova Commitline — Docs");
   });
 
-  it("gives Commitline's icon, the website's, as the favicon, as a 128px PNG and an SVG, and at 512px for a home screen", async () => {
+  it("gives Commitline's icon from @noldova/brand as the favicon, as a 32px PNG and an SVG, and at 180px for a home screen", async () => {
     const head = new DOMParser().parseFromString(indexPage, "text/html").head;
     const icons = [...head.querySelectorAll("link[rel=icon], link[rel=apple-touch-icon]")].map(t => [t.getAttribute("rel"), t.getAttribute("href"), t.getAttribute("type"), t.getAttribute("sizes")]);
 
     expect(icons).toEqual([
-      ["icon", "brand/commitline-icon-128.png", "image/png", "128x128"],
-      ["icon", "brand/commitline-icon.svg", "image/svg+xml", null],
-      ["apple-touch-icon", "brand/commitline-icon-512.png", null, "512x512"]
+      ["icon", "brand/commitline-32.png", "image/png", "32x32"],
+      ["icon", "brand/commitline.svg", "image/svg+xml", null],
+      ["apple-touch-icon", "brand/commitline-180.png", null, "180x180"]
     ]);
     const served: string[] = [];
     for (const [, href] of icons) {
@@ -61,6 +61,6 @@ describe("The page shell", () => {
       served.push(`${href} ${response.status} ${isPng ? "png" : isSvg ? "svg" : "other"}`);
     }
 
-    expect(served).toEqual(["brand/commitline-icon-128.png 200 png", "brand/commitline-icon.svg 200 svg", "brand/commitline-icon-512.png 200 png"]);
+    expect(served).toEqual(["brand/commitline-32.png 200 png", "brand/commitline.svg 200 svg", "brand/commitline-180.png 200 png"]);
   });
 });
