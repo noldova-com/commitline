@@ -144,10 +144,10 @@ describe("DocsShellComponent", () => {
         .toEqual(["/", "Commitline home", null, true]);
       expect(DocsFixture.all(lockup, ".nol-site-lockup-icon").map(t => [t.getAttribute("src"), t.getAttribute("alt")]))
         .toEqual([["/brand/commitline-glyph-light.svg", ""], ["/brand/commitline-glyph-dark.svg", ""]]);
-      expect(DocsFixture.one(lockup, ".nol-site-wordmark-size").getAttribute("src")).toBe("/brand/commitline-wordmark.svg");
+      expect(DocsFixture.one(lockup, ".nol-site-wordmark-size").getAttribute("src")).toBe("/brand/commitline-wordmark-on-light.svg");
       const footerHome = DocsFixture.one(footer, ".nol-site-lockup-link");
       expect([DocsFixture.one(footer, ".nol-site-wordmark-size").getAttribute("src"), footer.querySelector(".nol-site-lockup-name"), footerHome.getAttribute("href"), footerHome.getAttribute("aria-label"),
-        DocsFixture.one(footer, "nol-site-lockup").classList.contains("nol-site-lockup-large")]).toEqual(["/brand/commitline-wordmark.svg", null, "/", "Commitline home", true]);
+        DocsFixture.one(footer, "nol-site-lockup").classList.contains("nol-site-lockup-large")]).toEqual(["/brand/commitline-wordmark-on-light.svg", null, "/", "Commitline home", true]);
       expect([version?.textContent.trim(), version?.getAttribute("href")]).toEqual(released === String.empty ? [undefined, undefined] : [`v${released}`, "/changelog"]);
       expect(linksOf(header, ".nol-site-nav-link")).toEqual([new FrameLink("Commitline website", "https://commitline.noldova.com/", null), new FrameLink("Changelog", "/changelog", null)]);
       expect(DocsFixture.all(header, ".nol-site-social").map(t => [t.getAttribute("aria-label"), t.getAttribute("href")]))
@@ -185,7 +185,7 @@ describe("DocsShellComponent", () => {
       expect([box.top, box.left, box.right]).toEqual([0, 0, edge]);
       expect(mark.left / rem).toBeCloseTo(contentStart(size) / rem, 2);
       expect([mark.height / rem, wordmark.left >= mark.right]).toEqual([expect.closeTo(wordmark.height / rem, 2), true]);
-      expect(wordmark.width / wordmark.height).toBeCloseTo(1708.818 / 201.396, 1);
+      expect(wordmark.width / wordmark.height).toBeCloseTo(1709.207 / 201.396, 1);
       expect([mark, wordmark, end].map(t => Math.abs(t.top + t.height / 2 - middle) / rem <= 0.05)).toEqual([true, true, true]);
       expect(end.right).toBeLessThanOrEqual(edge - contentStart(size));
       if (width !== DocsFixture.PHONE_WIDTH)
