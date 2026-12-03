@@ -21,7 +21,7 @@ Once undone, an action leaves the list, so nothing is undone twice, and an actio
 
 ## Cancel an undo
 
-While an undo runs, the Git view says **Undoing. Cancel stops it before it changes anything.**, with **Cancel**.
+While an undo runs, the Git view shows a banner with **Cancel**, which stops the undo before it changes anything.
 Once it starts changing the repository, **Cancel** turns off, and the undo finishes.
 
 ## What undo puts back
