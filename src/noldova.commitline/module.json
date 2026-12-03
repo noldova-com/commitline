@@ -4,8 +4,8 @@
   "displayName": "Commitline",
   "description": "Opens Git repositories and shows each one's history, beside the Git module's changes and branches.",
   "parts": ["window"],
-  "dependencies": { "git": "0.0.18" },
-  "noldovaDesktop": ">=0.0.24 <0.1.0",
+  "dependencies": { "git": "0.0.22" },
+  "noldovaDesktop": ">=0.0.31 <0.1.0",
   "contributes": {
     "commands": ["commitline.openRepository"],
     "placeholders": ["commitline.welcome"]
