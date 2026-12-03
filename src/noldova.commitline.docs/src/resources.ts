@@ -31,8 +31,8 @@ export class Resources {
   public static readonly xLink: string = "https://x.com/noldova";
   public static readonly xLabel: string = "X";
   public static readonly xIcon: string = "/brand/x.svg";
-  public static readonly productWordmarkFile: string = "/brand/commitline-wordmark.svg";
-  public static readonly productWordmarkRatio: number = 1708.818 / 201.396;
+  public static readonly productWordmarkFile: string = "/brand/commitline-wordmark-on-light.svg";
+  public static readonly productWordmarkRatio: number = 1709.207 / 201.396;
   public static readonly productMarkFile: string = "/brand/commitline-glyph-light.svg";
   public static readonly productMarkDarkFile: string = "/brand/commitline-glyph-dark.svg";
   public static readonly homeLabel: string = "Commitline home";

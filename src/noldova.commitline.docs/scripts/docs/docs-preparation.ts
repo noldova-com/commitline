@@ -11,6 +11,7 @@ import path from "node:path";
 import type { Writable } from "node:stream";
 
 import { ProcessException } from "../../../../scripts/processes/process.exception.ts";
+import { DocsBrand } from "./docs-brand.ts";
 import { DocsPageGenerator } from "./docs-page-generator.ts";
 
 export class DocsPreparation {
@@ -38,5 +39,7 @@ export class DocsPreparation {
     await pages.writeIndexAsync();
     await pages.writeReleaseAsync();
     output.write(`Wrote the text of ${count} pages, the page shell and the released version to ${DocsPageGenerator.GENERATED_FOLDER}.\n`);
+    await new DocsBrand(this.root).copyAsync();
+    output.write(`Copied the site's icon and wordmark from @noldova/brand to ${DocsBrand.FOLDER}.\n`);
   }
 }

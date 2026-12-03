@@ -46,7 +46,7 @@
         "linux": "noldova/commitline"
       },
       "dataDirectoryVariable": "COMMITLINE_DATA_DIR",
-      "icons": "assets/icons",
+      "icons": "_build/brand-icons",
       "releaseRepository": "noldova-com/downloads",
       "updateFeed": "https://updates.commitline.noldova.com/",
       "about": {
@@ -123,6 +123,7 @@
     "@noldova/terminal": "0.0.14"
   },
   "devDependencies": {
+    "@noldova/brand": "0.0.1",
     "@noldova/desktop.build": "0.0.32",
     "electron": "44.9.1"
   },
