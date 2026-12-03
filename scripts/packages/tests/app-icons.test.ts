@@ -11,10 +11,12 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, it } from "node:test";
 
+import { SampleFiles } from "../../checks/tests/fixtures/sample-files.fixture.ts";
 import { SampleFolders } from "../../checks/tests/fixtures/sample-folders.fixture.ts";
 import { JsonFields } from "../../totals/json-fields.ts";
 import { AppIcons } from "../app-icons.ts";
 import { PackageException } from "../package.exception.ts";
+import { WrittenIcons } from "./fixtures/written-icons.fixture.ts";
 
 const folders = new SampleFolders("app-icons-");
 const REPOSITORY = path.resolve(import.meta.dirname, "..", "..", "..");
@@ -28,14 +30,6 @@ const SAMPLE = {
   "assets/tray/tray-idleTemplate@2x.png": "idle template"
 };
 
-function without(isLeftOut: (file: string) => boolean): Record<string, string> {
-  return Object.fromEntries(Object.entries(SAMPLE).filter(([t]) => !isLeftOut(t)));
-}
-
-function written(app: string, ...segments: readonly string[]): string {
-  return readFileSync(path.join(app, ...AppIcons.FOLDER.split("/"), ...segments), "utf8");
-}
-
 describe("AppIcons", () => {
   afterEach(() => {
     folders.removeAll();
@@ -46,8 +40,8 @@ describe("AppIcons", () => {
 
     await AppIcons.writeAsync(app);
 
-    assert.deepEqual([written(app, "icon-dark.ico"), written(app, "icon-dark-512.png"), written(app, "icon-dock-512.png")], ["ico", "png 512", "dock 512"]);
-    assert.deepEqual([written(app, "tray", "tray-idle.png"), written(app, "tray", "tray-idleTemplate@2x.png")], ["idle", "idle template"]);
+    assert.deepEqual([WrittenIcons.read(app, "icon-dark.ico"), WrittenIcons.read(app, "icon-dark-512.png"), WrittenIcons.read(app, "icon-dock-512.png")], ["ico", "png 512", "dock 512"]);
+    assert.deepEqual([WrittenIcons.read(app, "tray", "tray-idle.png"), WrittenIcons.read(app, "tray", "tray-idleTemplate@2x.png")], ["idle", "idle template"]);
     assert.deepEqual(readdirSync(path.join(app, ...AppIcons.FOLDER.split("/"))).sort(), ["icon-dark-512.png", "icon-dark.ico", "icon-dock-512.png", "tray"]);
   });
 
@@ -60,14 +54,14 @@ describe("AppIcons", () => {
   });
 
   it("refuses, naming the file, when the installed brand package lacks one of Commitline's icons, and writes nothing", async () => {
-    const app = folders.createWith(without(t => t.endsWith("/commitline-dock-512.png")));
+    const app = folders.createWith(SampleFiles.without(SAMPLE, t => t.endsWith("/commitline-dock-512.png")));
 
     await assert.rejects(AppIcons.writeAsync(app), (error: unknown) => error instanceof PackageException && error.message.includes("icons/commitline-dock-512.png"));
     assert.equal(existsSync(path.join(app, AppIcons.FOLDER)), false);
   });
 
   it("refuses when the app has no tray icons", async () => {
-    const app = folders.createWith(without(t => t.startsWith("assets/tray/")));
+    const app = folders.createWith(SampleFiles.without(SAMPLE, t => t.startsWith("assets/tray/")));
 
     await assert.rejects(AppIcons.writeAsync(app), (error: unknown) => error instanceof PackageException && error.message.includes("app/assets/tray is missing"));
   });

@@ -11,6 +11,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, it } from "node:test";
 
+import { SampleFiles } from "../../../../../scripts/checks/tests/fixtures/sample-files.fixture.ts";
 import { SampleFolders } from "../../../../../scripts/checks/tests/fixtures/sample-folders.fixture.ts";
 import { ProcessException } from "../../../../../scripts/processes/process.exception.ts";
 import { JsonFields } from "../../../../../scripts/totals/json-fields.ts";
@@ -26,10 +27,6 @@ const SAMPLE = {
   [`${BRAND}/icons/commitline-512.png`]: "png 512",
   [`${BRAND}/logos/commitline-wordmark-on-light.svg`]: "wordmark"
 };
-
-function without(isLeftOut: (file: string) => boolean): Record<string, string> {
-  return Object.fromEntries(Object.entries(SAMPLE).filter(([t]) => !isLeftOut(t)));
-}
 
 describe("DocsBrand", () => {
   afterEach(() => {
@@ -56,7 +53,7 @@ describe("DocsBrand", () => {
   });
 
   it("refuses, naming the file, when the installed brand package lacks one, and copies nothing", async () => {
-    const root = folders.createWith(without(t => t.endsWith("/commitline-wordmark-on-light.svg")));
+    const root = folders.createWith(SampleFiles.without(SAMPLE, t => t.endsWith("/commitline-wordmark-on-light.svg")));
 
     await assert.rejects(new DocsBrand(root).copyAsync(), (error: unknown) => error instanceof ProcessException && error.message.includes("logos/commitline-wordmark-on-light.svg"));
     assert.equal(existsSync(path.join(root, ...DocsBrand.FOLDER.split("/"))), false);
@@ -65,8 +62,9 @@ describe("DocsBrand", () => {
   it("copies into the folder angular.json serves as brand/", () => {
     const angular: unknown = JSON.parse(readFileSync(path.join(SITE, "angular.json"), "utf8"));
     const listed = ["projects", "docs", "architect", "build", "options", "assets"].reduce<unknown>((value, name) => JsonFields.read(value, name), angular);
-    const assets = Array.isArray(listed) ? listed.map(t => [JsonFields.read(t, "input"), JsonFields.read(t, "output")]) : [];
+    assert.ok(Array.isArray(listed), "angular.json's docs build options hold no assets list.");
+    const assets: readonly unknown[] = listed;
 
-    assert.deepEqual(assets.filter(([, output]) => output === "brand"), [[path.posix.relative("src/noldova.commitline.docs", DocsBrand.FOLDER), "brand"]]);
+    assert.deepEqual(assets.filter(t => JsonFields.read(t, "output") === "brand").map(t => JsonFields.read(t, "input")), [path.posix.relative("src/noldova.commitline.docs", DocsBrand.FOLDER)]);
   });
 });
