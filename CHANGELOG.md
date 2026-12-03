@@ -8,6 +8,9 @@ Each release's changes, newest first; `npm run set-version` names a release over
 
 - **Install folder on macOS:** Commitline started from **Applications**, as from the `.zip` dragged there, moves itself into **Applications › Noldova** and starts again from there, rather than quitting once it has moved; the copy it left moves to the Trash when the moved copy starts.
 - **Icon:** Commitline's icon is Noldova's new one, a white branch on a green tile, in the app, its installers, its About box and its tray, and on the documentation site as its favicon, with the site's wordmark set in Noldova's own typeface; all of them come from `@noldova/brand` 0.0.2.
+- **Cancel an undo:** a running undo shows in a banner in the Git view with **Cancel**, which stops it before it changes anything and turns off once it does.
+- **Undo refusals:** an undo refused says why and what to do next, such as where to look at what moved or to turn checkpoints on, and **Edit › Undo** shows it as a notification, as the Git view's **Undo** does; an undo of a stash apply or pop is refused once a file it changed has changed since, rather than putting the stash's version back over your edit, and an action whose checkpoint is gone leaves **Recent actions**.
+- **One Git action at a time:** asking for another action while one runs, from a command, a menu, the branch card or the Repository panel, shows a warning naming the action still running.
 - **Versions:** Commitline runs on Noldova Desktop 0.0.32, with git 0.0.23, checkpoints 0.0.12, terminal 0.0.14 and the UI kit 0.0.57.
 
 ## 0.0.6

@@ -17,7 +17,12 @@ Choose one to undo it.
 ![Recent actions open on the Git view: Commit on main and Stage on main, each with its time and Undo](/screenshots/undo-recent-actions.png)
 
 An action that can't be undone, or can't be any more, is greyed out.
-Once undone, an action leaves the list, so nothing is undone twice.
+Once undone, an action leaves the list, so nothing is undone twice, and an action whose checkpoint is gone leaves it too.
+
+## Cancel an undo
+
+While an undo runs, the Git view says **Undoing. Cancel stops it before it changes anything.**, with **Cancel**.
+Once it starts changing the repository, **Cancel** turns off, and the undo finishes.
 
 ## What undo puts back
 
@@ -36,6 +41,7 @@ Once undone, an action leaves the list, so nothing is undone twice.
 | Discard | Puts back the discarded files from their checkpoint. See [Discard and checkpoints](discard.md). |
 
 Undo never throws away a change you made since: when something it would put back has moved, Commitline says so and leaves everything as it is.
+The message says what to do next, such as where to look at what moved, or to turn checkpoints on and undo again; after **Edit › Undo** or Ctrl+Z, it shows as a notification.
 
 ## What can't be undone
 

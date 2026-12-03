@@ -5,6 +5,24 @@ To get the newest, see [Download Commitline](https://commitline.noldova.com/down
 
 Each version's files and their SHA-256 hashes are on [Commitline's releases on GitHub](https://github.com/noldova-com/downloads/releases); to check one, see [Check your download](install.md#check-your-download).
 
+## 0.0.7
+
+*December 3, 2026*
+
+A new icon, and an undo you can stop.
+
+- **A new icon.**
+  Commitline's icon is Noldova's new one, a white branch on a green tile, in the app, its installers, its About box and its tray, and on this site.
+- **Applications › Noldova on macOS.**
+  Started from **Applications**, as from the `.zip`, Commitline moves itself into **Applications › Noldova** and starts again from there, and the copy it left moves to the Trash; see [macOS](install.md#macos).
+- **Cancel an undo.**
+  A running undo shows in the Git view with **Cancel**, which stops it before it changes anything; see [Cancel an undo](undo.md#cancel-an-undo).
+- **Clearer undo refusals.**
+  An undo refused says why and what to do next, and **Edit › Undo** shows it as a notification.
+  An undo of a stash's **Apply** or **Pop** is refused once a file it changed has changed since, so it never puts the stash's version back over your edit.
+- **One Git action at a time.**
+  Asking for another action while one runs shows a warning naming the action still running.
+
 ## 0.0.6
 
 *December 1, 2026*
