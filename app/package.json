@@ -109,10 +109,10 @@
     "@noldova/context.json": "0.0.18",
     "@noldova/context.text": "0.0.18",
     "@noldova/context.threading": "0.0.18",
-    "@noldova/desktop.cli": "0.0.31",
-    "@noldova/desktop.electron": "0.0.31",
-    "@noldova/desktop.protocol": "0.0.31",
-    "@noldova/desktop.runtime": "0.0.31",
+    "@noldova/desktop.cli": "0.0.32",
+    "@noldova/desktop.electron": "0.0.32",
+    "@noldova/desktop.protocol": "0.0.32",
+    "@noldova/desktop.runtime": "0.0.32",
     "@noldova/code.editor": "0.0.3",
     "@noldova/code.editor.angular": "0.0.3",
     "@noldova/code.editor.merge.angular": "0.0.3",
@@ -124,7 +124,7 @@
   },
   "devDependencies": {
     "@noldova/brand": "0.0.1",
-    "@noldova/desktop.build": "0.0.31",
+    "@noldova/desktop.build": "0.0.32",
     "electron": "44.9.1"
   },
   "allowScripts": {
