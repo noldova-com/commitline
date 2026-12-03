@@ -1,6 +1,6 @@
 {
   "name": "commitline-app",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "workspaces": [
     "src/noldova.commitline.window.app"
   ],
@@ -99,7 +99,7 @@
   },
   "dependencies": {
     "@noldova/checkpoints": "0.0.12",
-    "@noldova/commitline": "0.0.6",
+    "@noldova/commitline": "0.0.7",
     "@noldova/context.collections": "0.0.18",
     "@noldova/context.core": "0.0.18",
     "@noldova/context.data": "0.0.18",
