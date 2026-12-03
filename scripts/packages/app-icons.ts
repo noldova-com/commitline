@@ -15,7 +15,7 @@ import { PackageException } from "./package.exception.ts";
 export class AppIcons {
   public static readonly FOLDER: string = "_build/brand-icons";
   private static readonly BRAND_ICONS: readonly string[] = ["node_modules", "@noldova", "brand", "icons"];
-  private static readonly TRAY_SOURCE: readonly string[] = ["assets", "tray"];
+  private static readonly TRAY_SOURCE: readonly string[] = ["tray", "commitline"];
   private static readonly TRAY_FOLDER: string = "tray";
   private static readonly FILES: ReadonlyMap<string, string> = new Map([
     ["icon-dark.ico", "commitline.ico"],
@@ -25,12 +25,12 @@ export class AppIcons {
 
   public static async writeAsync(appFolder: string): Promise<void> {
     const brand = path.join(appFolder, ...AppIcons.BRAND_ICONS);
-    const tray = path.join(appFolder, ...AppIcons.TRAY_SOURCE);
+    const tray = path.join(brand, ...AppIcons.TRAY_SOURCE);
     for (const file of AppIcons.FILES.values())
       if (!existsSync(path.join(brand, file)))
         throw new PackageException(`app/node_modules/@noldova/brand has no icons/${file}, so the app has no icon; pin @noldova/brand in app/package.json and run npm run lock:app, then npm run install:app.`);
     if (!existsSync(tray))
-      throw new PackageException(`app/${AppIcons.TRAY_SOURCE.join("/")} is missing, so the app has no tray icons.`);
+      throw new PackageException(`app/node_modules/@noldova/brand has no icons/${AppIcons.TRAY_SOURCE.join("/")}, so the app has no tray icons; pin a version of @noldova/brand that ships them and run npm run lock:app, then npm run install:app.`);
     const target = path.join(appFolder, ...AppIcons.FOLDER.split("/"));
     await rm(target, { recursive: true, force: true });
     await mkdir(target, { recursive: true });
