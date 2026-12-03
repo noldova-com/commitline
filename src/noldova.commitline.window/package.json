@@ -27,10 +27,10 @@
     "api/index.d.ts"
   ],
   "peerDependencies": {
-    "@angular/core": "22.3.0",
-    "@noldova/desktop.window": ">=0.0.24 <0.1.0",
-    "@noldova/git.window": "0.0.18",
-    "@noldova/ui.components.angular": ">=0.0.50 <0.1.0"
+    "@angular/core": "22.3.2",
+    "@noldova/desktop.window": ">=0.0.31 <0.1.0",
+    "@noldova/git.window": "0.0.22",
+    "@noldova/ui.components.angular": ">=0.0.57 <0.1.0"
   },
   "peerDependenciesMeta": {
     "@angular/core": {

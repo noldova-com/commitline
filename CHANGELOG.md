@@ -4,6 +4,11 @@ Each release's changes, newest first; `npm run set-version` names a release over
 
 ## Unreleased
 
+### Changed
+
+- **Install folder on macOS:** Commitline started from **Applications**, as from the `.zip` dragged there, moves itself into **Applications › Noldova** and starts again from there, rather than quitting once it has moved; the copy it left moves to the Trash when the moved copy starts.
+- **Versions:** Commitline runs on Noldova Desktop 0.0.31, with git 0.0.22, checkpoints 0.0.11, terminal 0.0.14 and the UI kit 0.0.57.
+
 ## 0.0.6
 
 ### Changed
