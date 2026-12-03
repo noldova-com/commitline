@@ -98,7 +98,7 @@
     "start": "noldova-desktop-build start"
   },
   "dependencies": {
-    "@noldova/checkpoints": "0.0.11",
+    "@noldova/checkpoints": "0.0.12",
     "@noldova/commitline": "0.0.6",
     "@noldova/context.collections": "0.0.18",
     "@noldova/context.core": "0.0.18",
@@ -117,9 +117,9 @@
     "@noldova/code.editor.angular": "0.0.3",
     "@noldova/code.editor.merge.angular": "0.0.3",
     "@noldova/code.editor.textmate": "0.0.3",
-    "@noldova/git": "0.0.22",
-    "@noldova/git.azure-devops": "0.0.22",
-    "@noldova/git.github": "0.0.22",
+    "@noldova/git": "0.0.23",
+    "@noldova/git.azure-devops": "0.0.23",
+    "@noldova/git.github": "0.0.23",
     "@noldova/terminal": "0.0.14"
   },
   "devDependencies": {
