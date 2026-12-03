@@ -123,7 +123,7 @@
     "@noldova/terminal": "0.0.14"
   },
   "devDependencies": {
-    "@noldova/brand": "0.0.1",
+    "@noldova/brand": "0.0.2",
     "@noldova/desktop.build": "0.0.32",
     "electron": "44.9.1"
   },
