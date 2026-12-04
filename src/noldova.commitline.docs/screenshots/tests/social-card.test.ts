@@ -10,8 +10,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { SocialCard } from "../social-card.ts";
+import { SocialCardParts } from "../social-card-parts.ts";
 
-const PARTS = { glyph: "data:image/svg+xml;base64,R0xZUEg=", styles: ["file:///kit/fonts.css", "file:///kit/theme.css"], window: "data:image/png;base64,V0lORE9X", wordmark: "data:image/svg+xml;base64,V09SRE1BUks=" };
+const PARTS: SocialCardParts = new SocialCardParts("data:image/svg+xml;base64,R0xZUEg=", ["file:///kit/fonts.css", "file:///kit/theme.css"], "data:image/png;base64,V0lORE9X", "data:image/svg+xml;base64,V09SRE1BUks=");
 
 describe("SocialCard", () => {
   it("draws the brand's glyph and wordmark, named Commitline, and the app's window, from the parts it's given", () => {
@@ -28,6 +29,10 @@ describe("SocialCard", () => {
     assert.match(html, /<link rel="stylesheet" href="file:\/\/\/kit\/fonts\.css"><link rel="stylesheet" href="file:\/\/\/kit\/theme\.css">/u);
     assert.match(html, /font-family: "Noldova Sans"/u);
     assert.match(html, /font-family: "Noldova Mono"/u);
+  });
+
+  it("takes its background from the kit's window colour, as the docs' pages do, rather than a colour of its own", () => {
+    assert.match(SocialCard.html(PARTS), /body \{[^}]*background: var\(--nol-window\);/u);
   });
 
   it("says Marketing's words, with \"and back.\" in the accent on a line of its own", () => {
