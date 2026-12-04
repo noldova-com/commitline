@@ -33,8 +33,8 @@ export class Resources {
   public static readonly xIcon: string = "/brand/x.svg";
   public static readonly productWordmarkFile: string = "/brand/commitline-wordmark-on-light.svg";
   public static readonly productWordmarkRatio: number = 1709.207 / 201.396;
-  public static readonly productMarkFile: string = "/brand/commitline-glyph-light.svg";
-  public static readonly productMarkDarkFile: string = "/brand/commitline-glyph-dark.svg";
+  public static readonly productMarkFile: string = "/brand/commitline-glyph-on-light.svg";
+  public static readonly productMarkDarkFile: string = "/brand/commitline-glyph-on-dark.svg";
   public static readonly homeLabel: string = "Commitline home";
   public static readonly footerLine: string = "Commit, merge, rebase. Then change your mind.";
   public static readonly finePrint: string = "Product names, logos and trademarks belong to their owners. Commitline isn't affiliated with or endorsed by them. Git is a trademark of Software Freedom Conservancy. GitHub is a trademark of GitHub, Inc. Azure DevOps is a trademark of the Microsoft group of companies.";

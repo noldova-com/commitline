@@ -25,6 +25,7 @@
     "package:smoke": "node scripts/app.ts package-smoke",
     "relock:app": "npm run install:root && npm run build && npm run lock:app",
     "screenshots:docs": "node src/noldova.commitline.docs/screenshots/take-screenshots.ts",
+    "social-card:docs": "node src/noldova.commitline.docs/screenshots/social-card.ts",
     "set-version": "node scripts/set-version.ts",
     "start": "node scripts/app.ts start",
     "test": "node scripts/test.ts",
