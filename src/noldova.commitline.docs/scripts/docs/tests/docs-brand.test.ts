@@ -25,6 +25,9 @@ const SAMPLE = {
   [`${BRAND}/icons/commitline-32.png`]: "png 32",
   [`${BRAND}/icons/commitline-180.png`]: "png 180",
   [`${BRAND}/icons/commitline-512.png`]: "png 512",
+  [`${BRAND}/icons/commitline-glyph-on-light.svg`]: "glyph on light",
+  [`${BRAND}/icons/commitline-glyph-on-dark.svg`]: "glyph on dark",
+  [`${BRAND}/icons/browser-glyph-on-light.svg`]: "another app's glyph",
   [`${BRAND}/logos/commitline-wordmark-on-light.svg`]: "wordmark"
 };
 
@@ -33,15 +36,15 @@ describe("DocsBrand", () => {
     folders.removeAll();
   });
 
-  it("copies the site's icon and wordmark from the installed brand package into the site's brand folder, and nothing else", async () => {
+  it("copies the site's icon, glyph and wordmark from the installed brand package into the site's brand folder, and nothing else", async () => {
     const root = folders.createWith(SAMPLE);
 
     await new DocsBrand(root).copyAsync();
 
     const target = path.join(root, ...DocsBrand.FOLDER.split("/"));
-    assert.deepEqual(readdirSync(target).sort(), ["commitline-180.png", "commitline-32.png", "commitline-wordmark-on-light.svg", "commitline.svg"]);
-    assert.deepEqual(["commitline.svg", "commitline-32.png", "commitline-180.png", "commitline-wordmark-on-light.svg"].map(t => readFileSync(path.join(target, t), "utf8")),
-      ["svg", "png 32", "png 180", "wordmark"]);
+    assert.deepEqual(readdirSync(target).sort(), ["commitline-180.png", "commitline-32.png", "commitline-glyph-on-dark.svg", "commitline-glyph-on-light.svg", "commitline-wordmark-on-light.svg", "commitline.svg"]);
+    assert.deepEqual(["commitline.svg", "commitline-32.png", "commitline-180.png", "commitline-glyph-on-light.svg", "commitline-glyph-on-dark.svg", "commitline-wordmark-on-light.svg"].map(t => readFileSync(path.join(target, t), "utf8")),
+      ["svg", "png 32", "png 180", "glyph on light", "glyph on dark", "wordmark"]);
   });
 
   it("replaces what an earlier copy left", async () => {
@@ -57,6 +60,12 @@ describe("DocsBrand", () => {
 
     await assert.rejects(new DocsBrand(root).copyAsync(), (error: unknown) => error instanceof ProcessException && error.message.includes("logos/commitline-wordmark-on-light.svg"));
     assert.equal(existsSync(path.join(root, ...DocsBrand.FOLDER.split("/"))), false);
+  });
+
+  it("refuses, naming the glyph, a brand package without the glyph files, as 0.0.2 was", async () => {
+    const root = folders.createWith(SampleFiles.without(SAMPLE, t => t.includes("/commitline-glyph-on-")));
+
+    await assert.rejects(new DocsBrand(root).copyAsync(), (error: unknown) => error instanceof ProcessException && error.message.includes("icons/commitline-glyph-on-light.svg"));
   });
 
   it("copies into the folder angular.json serves as brand/", () => {

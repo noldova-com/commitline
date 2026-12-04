@@ -143,7 +143,7 @@ describe("DocsShellComponent", () => {
       expect([home.getAttribute("href"), home.getAttribute("aria-label"), lockup.querySelector(".nol-site-lockup-name"), lockup.classList.contains("nol-site-lockup-large")])
         .toEqual(["/", "Commitline home", null, true]);
       expect(DocsFixture.all(lockup, ".nol-site-lockup-icon").map(t => [t.getAttribute("src"), t.getAttribute("alt")]))
-        .toEqual([["/brand/commitline-glyph-light.svg", ""], ["/brand/commitline-glyph-dark.svg", ""]]);
+        .toEqual([["/brand/commitline-glyph-on-light.svg", ""], ["/brand/commitline-glyph-on-dark.svg", ""]]);
       expect(DocsFixture.one(lockup, ".nol-site-wordmark-size").getAttribute("src")).toBe("/brand/commitline-wordmark-on-light.svg");
       const footerHome = DocsFixture.one(footer, ".nol-site-lockup-link");
       expect([DocsFixture.one(footer, ".nol-site-wordmark-size").getAttribute("src"), footer.querySelector(".nol-site-lockup-name"), footerHome.getAttribute("href"), footerHome.getAttribute("aria-label"),
@@ -292,7 +292,7 @@ describe("DocsShellComponent", () => {
         const marks = DocsFixture.all(DocsFixture.host(await renderAsync("/")), "nol-site-header .nol-site-header-bar img.nol-site-lockup-icon");
 
         expect(marks.filter(t => getComputedStyle(t).display !== "none").map(t => [t.getAttribute("src"), t.getBoundingClientRect().width > 0]))
-          .toEqual([[`/brand/commitline-glyph-${theme}.svg`, true]]);
+          .toEqual([[`/brand/commitline-glyph-on-${theme}.svg`, true]]);
       }
       finally {
         await EmulatedMediaFixture.resetAsync();

@@ -15,7 +15,7 @@ import { ProcessException } from "../../../../scripts/processes/process.exceptio
 export class DocsBrand {
   public static readonly FOLDER: string = "src/noldova.commitline.docs/_build/brand";
   private static readonly PACKAGE: readonly string[] = ["node_modules", "@noldova", "brand"];
-  private static readonly FILES: readonly string[] = ["icons/commitline.svg", "icons/commitline-32.png", "icons/commitline-180.png", "logos/commitline-wordmark-on-light.svg"];
+  private static readonly FILES: readonly string[] = ["icons/commitline.svg", "icons/commitline-32.png", "icons/commitline-180.png", "logos/commitline-wordmark-on-light.svg", "icons/commitline-glyph-on-light.svg", "icons/commitline-glyph-on-dark.svg"];
 
   private readonly root: string;
 
