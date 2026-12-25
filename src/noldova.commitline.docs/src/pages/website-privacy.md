@@ -32,6 +32,7 @@ What the app keeps on your computer, and every address it connects to, are on [P
 ## Hosting
 
 Cloudflare receives each request to this website, including your IP address and browser details, and passes it on under its own privacy policy.
+It keeps a log of these requests for a while, and Noldova can see it there.
 Noldova's own servers then serve the page.
 For each request, they record the page's address without the part after "?", the time, how the request was answered and how long it took.
 They don't record your IP address, your browser or the site that sent you.
