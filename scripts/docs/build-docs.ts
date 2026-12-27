@@ -10,12 +10,12 @@ import { rm } from "node:fs/promises";
 import path from "node:path";
 import type { Writable } from "node:stream";
 
-import { ProcessRunner } from "../../../scripts/processes/process-runner.ts";
-import { ProcessException } from "../../../scripts/processes/process.exception.ts";
-import { DocsPreparation } from "./docs/docs-preparation.ts";
+import { ProcessRunner } from "../processes/process-runner.ts";
+import { ProcessException } from "../processes/process.exception.ts";
+import { DocsPreparation } from "./docs-preparation.ts";
 
 export class BuildDocs {
-  private static readonly ANGULAR_CLI: string = "node_modules/@angular/cli/bin/ng.js";
+  private static readonly ANGULAR_CLI: string = "src/noldova.commitline.docs/node_modules/@angular/cli/bin/ng.js";
   private static readonly BUILD_ARGUMENTS: readonly string[] = ["build", "docs"];
   private static readonly OUTPUT_FOLDER: string = "_build/docs";
   private static readonly SITE_FOLDER: string = "src/noldova.commitline.docs";
@@ -46,4 +46,4 @@ export class BuildDocs {
 }
 
 if (import.meta.main)
-  process.exitCode = await new BuildDocs(path.resolve(import.meta.dirname, "../../.."), new ProcessRunner(), process.stdout).runAsync();
+  process.exitCode = await new BuildDocs(path.resolve(import.meta.dirname, "../.."), new ProcessRunner(), process.stdout).runAsync();

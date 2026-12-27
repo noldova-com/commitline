@@ -21,11 +21,11 @@ export class SocialCard {
   public static readonly WIDTH: number = 1200;
   public static readonly HEIGHT: number = 630;
   public static readonly SCALE: number = 2;
-  private static readonly BRAND: readonly string[] = ["node_modules", "@noldova", "brand"];
+  private static readonly BRAND: readonly string[] = ["src", "noldova.commitline.docs", "node_modules", "@noldova", "brand"];
   private static readonly GLYPH: string = "icons/commitline-glyph-on-light.svg";
   private static readonly WORDMARK: string = "logos/commitline-wordmark-on-light.svg";
   private static readonly WINDOW: string = "src/noldova.commitline.docs/screenshots/social-card-window.png";
-  private static readonly KIT: readonly string[] = ["node_modules", "@noldova", "ui.components.angular", "styles"];
+  private static readonly KIT: readonly string[] = ["src", "noldova.commitline.docs", "node_modules", "@noldova", "ui.components.angular", "styles"];
   private static readonly KIT_STYLES: readonly string[] = ["fonts.css", "theme.css"];
   private static readonly PAGE: string = "_build/social-card/card.html";
 

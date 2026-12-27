@@ -11,15 +11,15 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, it } from "node:test";
 
-import { SampleFiles } from "../../../../../scripts/checks/tests/fixtures/sample-files.fixture.ts";
-import { SampleFolders } from "../../../../../scripts/checks/tests/fixtures/sample-folders.fixture.ts";
-import { ProcessException } from "../../../../../scripts/processes/process.exception.ts";
-import { JsonFields } from "../../../../../scripts/totals/json-fields.ts";
+import { SampleFiles } from "../../checks/tests/fixtures/sample-files.fixture.ts";
+import { SampleFolders } from "../../checks/tests/fixtures/sample-folders.fixture.ts";
+import { ProcessException } from "../../processes/process.exception.ts";
+import { JsonFields } from "../../totals/json-fields.ts";
 import { DocsBrand } from "../docs-brand.ts";
 
 const folders = new SampleFolders("docs-brand-");
-const SITE = path.resolve(import.meta.dirname, "..", "..", "..");
-const BRAND = "node_modules/@noldova/brand";
+const SITE = path.resolve(import.meta.dirname, "..", "..", "..", "src", "noldova.commitline.docs");
+const BRAND = "src/noldova.commitline.docs/node_modules/@noldova/brand";
 const SAMPLE = {
   [`${BRAND}/icons/commitline.svg`]: "svg",
   [`${BRAND}/icons/commitline-32.png`]: "png 32",

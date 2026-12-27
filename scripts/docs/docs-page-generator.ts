@@ -11,7 +11,7 @@ import path from "node:path";
 
 import "@noldova/context.core";
 
-import { ProcessException } from "../../../../scripts/processes/process.exception.ts";
+import { ProcessException } from "../processes/process.exception.ts";
 import { DocsModuleWriter } from "./docs-module-writer.ts";
 import { DocsPageFile } from "./docs-page-file.ts";
 

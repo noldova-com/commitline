@@ -6,7 +6,7 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -->
 
-<nol-site-header #header [wordmark]="resources.productWordmarkFile" [wordmarkRatio]="resources.productWordmarkRatio" [icon]="resources.productMarkFile" [iconDark]="resources.productMarkDarkFile" [homeLabel]="resources.homeLabel" [wordmarkSize]="large" [translucent]="false" [homeHref]="resources.homeLink" [version]="version" [versionHref]="changelogLink"
+<nol-site-header #header [wordmark]="resources.productWordmarkFile" [wordmarkRatio]="resources.productWordmarkRatio" [icon]="resources.productMarkFile" [iconDark]="resources.productMarkDarkFile" [iconRatio]="resources.productMarkRatio" [homeLabel]="resources.homeLabel" [wordmarkSize]="large" [translucent]="false" [homeHref]="resources.homeLink" [version]="version" [versionHref]="changelogLink"
   [links]="links()" [social]="social" [downloadHref]="resources.downloadLink" [contentId]="resources.mainId"
   [(menuOpen)]="isSiteMenuOpen" (click)="followLink($event)" />
 <nol-docs-pages-bar #pagesBar controls="nol-docs-menu" [open]="isMenuOpen()" (openChange)="toggleMenu($event)" />
