@@ -37,6 +37,18 @@ class FrameLink {
   }
 }
 
+class FoundPage {
+  public readonly title: string;
+  public readonly section: string;
+  public readonly href: string;
+
+  public constructor(title: string, section: string, href: string) {
+    this.title = title;
+    this.section = section;
+    this.href = href;
+  }
+}
+
 describe("DocsShellComponent", () => {
   const renderAsync = async (url: string): Promise<ComponentFixture<DocsShellComponent>> => {
     TestBed.configureTestingModule({ providers: [provideRouter([...routes, SamplePageFixture.ROUTE], withComponentInputBinding()), provideMarkdown(), TooltipFixture.atOnce] });
@@ -856,28 +868,28 @@ describe("DocsShellComponent", () => {
     const host = DocsFixture.host(await renderAsync("/"));
     const field = DocsFixture.one(host, "input[type=search]");
     const list = ".nol-site-docs-search-results";
-    const searchAsync = async (query: string): Promise<readonly (readonly string[])[]> => {
+    const searchAsync = async (query: string): Promise<readonly FoundPage[]> => {
       await userEvent.fill(field, String.empty);
       await DocsFixture.untilAsync(() => expect(host.querySelector(list)).toBeNull());
       await userEvent.fill(field, query);
       await DocsFixture.untilAsync(() => expect(host.querySelector(list)).not.toBeNull());
-      return DocsFixture.all(host, ".nol-site-docs-search-result").map(t => [
+      return DocsFixture.all(host, ".nol-site-docs-search-result").map(t => new FoundPage(
         DocsFixture.one(t, ".nol-site-docs-search-title").textContent.trim(),
         t.querySelector(".nol-site-docs-search-section")?.textContent.trim() ?? String.empty,
         String(t.getAttribute("href"))
-      ]);
+      ));
     };
     const titlesOf = (group: DocsGroup): readonly string[] => DocsCatalog.pages.filter(t => t.group === group).map(t => t.title);
 
-    expect((await searchAsync(" Install "))[0]).toEqual(["Install", "", "/install"]);
-    expect((await searchAsync("check your DOWNLOAD"))[0]).toEqual(["Install", "Check your download", "/install#check-your-download"]);
-    expect((await searchAsync("START")).slice(0, titlesOf(DocsGroup.Start).length).map(t => t[0])).toEqual(titlesOf(DocsGroup.Start));
-    expect((await searchAsync("reference")).slice(0, titlesOf(DocsGroup.Reference).length).map(t => t[0])).toEqual(titlesOf(DocsGroup.Reference));
-    expect(await searchAsync("1. Check your Git")).toContainEqual(["Getting started", "1. Check your Git", "/getting-started#1-check-your-git"]);
+    expect((await searchAsync(" Install "))[0]).toEqual(new FoundPage("Install", "", "/install"));
+    expect((await searchAsync("check your DOWNLOAD"))[0]).toEqual(new FoundPage("Install", "Check your download", "/install#check-your-download"));
+    expect((await searchAsync("START")).slice(0, titlesOf(DocsGroup.Start).length).map(t => t.title)).toEqual(titlesOf(DocsGroup.Start));
+    expect((await searchAsync("reference")).slice(0, titlesOf(DocsGroup.Reference).length).map(t => t.title)).toEqual(titlesOf(DocsGroup.Reference));
+    expect(await searchAsync("1. Check your Git")).toContainEqual(new FoundPage("Getting started", "1. Check your Git", "/getting-started#1-check-your-git"));
     const forced = await searchAsync("push force");
-    expect(forced[0]?.slice(0, 2)).toEqual(["Fetch, pull and push", "Force push"]);
+    expect([forced[0]?.title, forced[0]?.section]).toEqual(["Fetch, pull and push", "Force push"]);
     expect(await searchAsync("force push")).toEqual(forced);
-    const common = (await searchAsync("the")).map(t => t[0]);
+    const common = (await searchAsync("the")).map(t => t.title);
     expect(new Set(common).size).toBe(common.length);
     for (const mark of ["](", "![", "**", "``", "| ---", "zzzz-no-such-term"])
       expect(await searchAsync(mark), mark).toEqual([]);
