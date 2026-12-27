@@ -21,10 +21,11 @@ export class DocsRoot {
     this.path = root;
   }
 
-  public static createIn(folders: SampleFolders, changelog: string): DocsRoot {
+  public static createIn(folders: SampleFolders, changelog: string, pages: Readonly<Record<string, string>> = {}): DocsRoot {
     return new DocsRoot(folders.createWith({
       [`${DocsRoot.PAGES}/changelog.md`]: "# Changelog\n\nWhat each version brings.\n",
       [`${DocsRoot.PAGES}/install.md`]: "# Install\n\nRun it.\n",
+      ...Object.fromEntries(Object.entries(pages).map(([name, text]) => [`${DocsRoot.PAGES}/${name}.md`, text])),
       "CHANGELOG.md": changelog
     }));
   }

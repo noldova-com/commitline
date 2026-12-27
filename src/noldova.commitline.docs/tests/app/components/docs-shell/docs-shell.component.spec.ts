@@ -827,6 +827,24 @@ describe("DocsShellComponent", () => {
     expect(host.querySelector(".nol-docs-search-results")).toBeNull();
   });
 
+  it("reaches a section of the same page from a link in its text, and again from the same link once the reader has scrolled back up", async () => {
+    const host = DocsFixture.host(await renderAsync("/accounts"));
+    const link = await DocsFixture.untilAsync(() => DocsFixture.byText(host, "main .nol-docs-page-body a", "Several accounts"));
+    const reachedAsync = (): Promise<void> => DocsFixture.untilAsync(() => {
+      const section = DocsFixture.one(host, "#several-accounts").getBoundingClientRect();
+      expect(Math.abs(section.top - DocsFixture.one(host, ".nol-docs-main-search").getBoundingClientRect().bottom)).toBeLessThanOrEqual(1);
+    });
+
+    await userEvent.click(link);
+    await reachedAsync();
+    expect(TestBed.inject(Router).url).toBe("/accounts#several-accounts");
+    window.scrollTo(0, 0);
+    await DocsFixture.untilAsync(() => expect(window.scrollY).toBe(0));
+
+    link.click();
+    await reachedAsync();
+  });
+
   it("shows the Commitline page at the site's root", async () => {
     expect(heading(await renderAsync("/"))).toBe("Commitline");
   });
