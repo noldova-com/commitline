@@ -170,6 +170,14 @@ describe("DocsShellComponent", () => {
       expect(linksOf(DocsFixture.one(host, "nol-site-footer"), "a.nol-site-footer-link").filter(t => t.current === "page").map(t => t.text)).toEqual(["Changelog"]);
     });
 
+    it("reserves the glyph's own proportions before its file loads", async () => {
+      const glyphs = DocsFixture.all(await renderSiteAsync("/"), `.nol-site-header-bar .nol-site-lockup-icon-${mode.toLowerCase()}`).filter(t => t instanceof HTMLImageElement);
+      await Promise.all(glyphs.map(t => t.decode()));
+
+      expect(glyphs).toHaveLength(1);
+      expect(glyphs.map(t => Number(t.style.aspectRatio.split(" ")[1]))).toEqual(glyphs.map(t => expect.closeTo(t.naturalWidth / t.naturalHeight, 2)));
+    });
+
     it("lays the header at the kit's header height across the window at its top, Commitline's mark at the site's inset outside the content width, its wordmark in its proportions after it, and its parts centered on its line", async () => {
       const host = await renderSiteAsync("/");
       const rem = DocsFixture.rem();
