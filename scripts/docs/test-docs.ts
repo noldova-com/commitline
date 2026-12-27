@@ -11,18 +11,18 @@ import { glob, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 import type { Writable } from "node:stream";
 
-import { AngularTestReport } from "../../../scripts/angular/angular-test-report.ts";
-import { ProcessRunner } from "../../../scripts/processes/process-runner.ts";
-import { RetriedDownload } from "../../../scripts/processes/retried-download.ts";
-import { JsonFields } from "../../../scripts/totals/json-fields.ts";
-import { TotalsException } from "../../../scripts/totals/totals.exception.ts";
+import { AngularTestReport } from "../angular/angular-test-report.ts";
+import { ProcessRunner } from "../processes/process-runner.ts";
+import { RetriedDownload } from "../processes/retried-download.ts";
+import { JsonFields } from "../totals/json-fields.ts";
+import { TotalsException } from "../totals/totals.exception.ts";
 import { BuildDocs } from "./build-docs.ts";
 import { DocsSiteCheck } from "./docs-site-check.ts";
-import { DocsSymbols } from "./docs/docs-symbols.ts";
+import { DocsSymbols } from "./docs-symbols.ts";
 
 export class TestDocs {
-  private static readonly ANGULAR_CLI: string = "node_modules/@angular/cli/bin/ng.js";
-  private static readonly PLAYWRIGHT_CLI: string = "node_modules/playwright/cli.js";
+  private static readonly ANGULAR_CLI: string = "src/noldova.commitline.docs/node_modules/@angular/cli/bin/ng.js";
+  private static readonly PLAYWRIGHT_CLI: string = "src/noldova.commitline.docs/node_modules/playwright/cli.js";
   private static readonly BROWSER_ARGUMENTS: readonly string[] = ["install", "--only-shell", "chromium"];
   private static readonly INSTALLING_BROWSER: string = "Installing the browser for the docs site's tests...\n";
   private static readonly BROWSER_SUBJECT: string = "The browser for the docs site's tests";
@@ -32,7 +32,7 @@ export class TestDocs {
   private static readonly RUNNER: string = "docs";
   private static readonly TITLE: string = "The docs site's tests";
   private static readonly COVERAGE_FOLDER: string = "_build/docs-coverage";
-  private static readonly DEPENDENCY_CACHE: string = "node_modules/.vite";
+  private static readonly DEPENDENCY_CACHE: string = "src/noldova.commitline.docs/node_modules/.vite";
   private static readonly SITE_FOLDER: string = "src/noldova.commitline.docs";
   private static readonly SYMBOLS_TITLE: string = "The docs site's subset of the symbol font";
 
@@ -105,4 +105,4 @@ export class TestDocs {
 }
 
 if (import.meta.main)
-  process.exitCode = await new TestDocs(path.resolve(import.meta.dirname, "../../.."), new ProcessRunner(), process.stdout).runAsync();
+  process.exitCode = await new TestDocs(path.resolve(import.meta.dirname, "../.."), new ProcessRunner(), process.stdout).runAsync();

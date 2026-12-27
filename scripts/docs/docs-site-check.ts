@@ -15,14 +15,14 @@ import { pathToFileURL } from "node:url";
 import "@noldova/context.core";
 import { MaterialSymbols } from "@noldova/ui.components.angular/symbols";
 
-import type { ICheck } from "../../../scripts/checks/interfaces/i-check.ts";
-import { JsonFields } from "../../../scripts/totals/json-fields.ts";
-import { DocsMenuLink } from "./docs/docs-menu-link.ts";
-import { DocsSymbols } from "./docs/docs-symbols.ts";
-import { DocsSiteServer } from "./docs/docs-site-server.ts";
-import type { IPlaywrightModule } from "./docs/interfaces/i-playwright-module.ts";
-import type { ISiteBrowser } from "./docs/interfaces/i-site-browser.ts";
-import type { ISitePage } from "./docs/interfaces/i-site-page.ts";
+import type { ICheck } from "../checks/interfaces/i-check.ts";
+import { JsonFields } from "../totals/json-fields.ts";
+import { DocsMenuLink } from "./docs-menu-link.ts";
+import { DocsSymbols } from "./docs-symbols.ts";
+import { DocsSiteServer } from "./docs-site-server.ts";
+import type { IPlaywrightModule } from "./interfaces/i-playwright-module.ts";
+import type { ISiteBrowser } from "./interfaces/i-site-browser.ts";
+import type { ISitePage } from "./interfaces/i-site-page.ts";
 
 export class DocsSiteCheck implements ICheck {
   private static readonly SITE_FOLDER: string = "_build/docs/browser";

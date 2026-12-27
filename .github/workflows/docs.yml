@@ -24,7 +24,7 @@ jobs:
       contents: read
       packages: write
     with:
-      build: npm ci --no-audit --no-fund && npm run build:docs
+      build: npm ci --no-audit --no-fund && npm run install:docs && npm run build:docs
       output: _build/docs/browser
       image: commitline-angular-docs
       nginx: src/noldova.commitline.docs/deploy/nginx

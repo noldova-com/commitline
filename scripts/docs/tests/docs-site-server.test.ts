@@ -14,7 +14,7 @@ import { after, before, describe, it } from "node:test";
 
 import { DocsSiteServer } from "../docs-site-server.ts";
 
-const NGINX_FILE = path.join(import.meta.dirname, "..", "..", "..", "deploy", "nginx", "nginx.conf");
+const NGINX_FILE = path.join(import.meta.dirname, "..", "..", "..", "src", "noldova.commitline.docs", "deploy", "nginx", "nginx.conf");
 const REDIRECT = /location = (\S+) \{\s*return 308 (\S+)\$is_args\$args;\s*\}/gu;
 
 describe("DocsSiteServer", () => {

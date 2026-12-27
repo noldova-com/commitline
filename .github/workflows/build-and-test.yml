@@ -167,6 +167,10 @@ jobs:
         timeout-minutes: 8
         run: npm run install:root
 
+      - name: Install the docs site's packages
+        timeout-minutes: 8
+        run: npm run install:docs
+
       - name: Build
         timeout-minutes: 6
         run: npm run build

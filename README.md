@@ -24,9 +24,9 @@ The app has no Git logic of its own: the Git modules run inside other apps too, 
 
 - `src/noldova.commitline/` is Commitline's module, `@noldova/commitline`: its declaration, `module.json`, and its window part, which comes from `@noldova/commitline.window`.
 - `src/noldova.commitline.window/` is that window part: its welcome page, with the recent repositories and the Dashboard, and its Open repository command, compiled as an Angular package.
-- `src/noldova.commitline.docs/` is the documentation site.
+- `src/noldova.commitline.docs/` is the documentation site, with its own packages and lockfile.
 - `app/` is the Commitline app on Noldova Desktop, with this repository's module, and its [README](app/README.md) says what it holds.
-- `scripts/` builds and checks the packages, installs and builds the app, and holds `npm run set-version`, which a release runs.
+- `scripts/` builds and checks the packages, installs and builds the app, builds and tests the documentation site from `scripts/docs/`, and holds `npm run set-version`, which a release runs.
 
 ## Building from source
 
@@ -38,7 +38,7 @@ npm run build
 npm test
 ```
 
-`npm ci` installs the exact versions the root's `package-lock.json` records, for the root, for the Angular project in `src/`, where the window part compiles and its specs run, and for the documentation site; `npm run build` builds every package under `src/` into an archive in `_packages/`, and runs that `npm ci` itself first when the root has no `node_modules`, and `npm test` runs every check.
+`npm ci` installs the exact versions the root's `package-lock.json` records, for the root and for the Angular project in `src/`, where the window part compiles and its specs run; `npm run build` builds every package under `src/` into an archive in `_packages/`, and runs that `npm ci` itself first when the root has no `node_modules`, and `npm test` runs every check.
 
 The scripts in `scripts/` check a value's type or absence with the checks `@noldova/context.core` adds to `Object`, such as `Object.isNull`, `Object.isUndefined` and `Object.isString`, and each script that calls them imports `@noldova/context.core`.
 The exceptions are `scripts/installs/root-install.ts`, which `npm run build` runs before that install, and `scripts/set-version.ts` with the files it imports, which a release runs before `npm ci`, so they write their checks out and import only Node's own modules, as the Pre-install imports check makes sure.
@@ -58,11 +58,14 @@ It runs `npm run install:app`, then `npm run build:app`, then starts the app wit
 `npm run lock:app` writes `app/package-lock.json` from a temporary copy of `app/`'s manifests, lockfile and `.npmrc`, with the Commitline archives; a change to the app's dependencies needs `npm run lock:app` and a commit of the lockfile, and `npm run relock:app` installs the root, builds and then runs `lock:app`.
 `npm run build:app` builds the app with `npm run build` in `app/`, `npm run package:app` packages it for this machine with `npm run package` there, and `npm run package:smoke` installs, starts and quits that package.
 
-`npm run build:docs` builds the [documentation site](#documentation-site), and `npm run test:docs` builds and tests it.
+After `npm ci`, `npm run install:docs` installs the [documentation site](#documentation-site)'s own packages, `npm run build:docs` builds the site, and `npm run test:docs` builds and tests it.
 
 ## Documentation site
 
-Commitline's documentation site, for people who use the app, is the private workspace `src/noldova.commitline.docs`, served at commitline.noldova.dev.
+Commitline's documentation site, for people who use the app, is the private package `src/noldova.commitline.docs`, served at commitline.noldova.dev.
+It isn't one of the root's workspaces: it has its own lockfile, `src/noldova.commitline.docs/package-lock.json`, and its own `node_modules`, so it can take a newer UI kit and Angular than the app.
+`npm run install:docs` installs exactly what that lockfile records, and `npm run lock:docs` writes it again after a change to the site's dependencies.
+The scripts that build and check the site are in `scripts/docs/` and use the root's packages, so both installs are needed.
 It follows TeamRun's documentation site part for part: the shell, the pages, the page bar, the search at the top of the page column, the outline's sliding mark, the footer, the scripts and the checks.
 What differs is Commitline's content: its pages and their groups, its Licences and Website privacy pages, the footer's Privacy link to Website privacy, the shell's handling of an address that ends in a slash, the redirect from the old Release notes address, and its visit counter's host and token.
 Where TeamRun's code goes against the organization's standards, Commitline's follows the standards instead: its code holds no comments, its product values stay in `src/resources.ts`, no member is public only for its tests, and a missing value is checked with `Object.isNull`.
@@ -75,17 +78,17 @@ The screenshots show the app on macOS with made-up repositories and people, and 
 Until [CHANGELOG.md](CHANGELOG.md) names a release, the build adds a line to the Changelog saying no version is out yet, with a link to Download; the first release's notes replace it with no change to the code.
 For local work, once `npm run build:docs` has written the pages the site reads, `npx ng serve` in `src/noldova.commitline.docs` serves it at http://127.0.0.1:4303/ and serves each code change again; a page's Markdown needs `npm run build:docs` again.
 A page kept off the site until it is ready waits in `src/noldova.commitline.docs/drafts/`, outside the menu, the search and the build.
-The site loads the UI kit's `styles/kit-without-symbol-font.css` rather than its whole Material Symbols font, and serves its own subset holding only the glyphs its pages and the kit's parts it imports draw, `public/assets/fonts/material-symbols-<sha8>.woff2`, built by the kit's `@noldova/ui.components.angular/symbols` tool and recorded in `public/assets/licenses/README.txt`; after adding an icon, `npm run symbols` in `src/noldova.commitline.docs` builds it again.
+The site loads the UI kit's `styles/kit-without-symbol-font.css` rather than its whole Material Symbols font, and serves its own subset holding only the glyphs its pages and the kit's parts it imports draw, `public/assets/fonts/material-symbols-<sha8>.woff2`, built by the `@noldova/ui.components.angular/symbols` tool of the kit the root installs and recorded in `public/assets/licenses/README.txt`; after adding an icon, `npm run symbols` in `src/noldova.commitline.docs` builds it again.
 `npm run build:docs` builds the static, prerendered site into `_build/docs/browser`, and `npm run test:docs` installs Playwright's headless Chromium, as the Angular tests do, runs its tests with coverage, checks their JSON report, `_build/docs-tests.json`, so that every spec file reported and no two tests share a name, checks that the subset matches its record and the icons the site draws, then opens every page the menu links and fails on a page that draws a glyph the subset lacks or loads another copy of the font.
 Each page must be served, read without scripts, with its own share tags, written when the build prerenders it: `og:title` and `twitter:title` equal to its title, `og:description` and `twitter:description` equal to its description, `og:url` its address on commitline.noldova.dev, `og:type` `website`, `twitter:site` `@noldova`, and the large card, `twitter:card` `summary_large_image`, the same `og:image` and `twitter:image` on commitline.noldova.dev with `og:image:width` 2400 and `og:image:height` 1260, and the same `og:image:alt` and `twitter:image:alt`; the image they name must be a 2400 × 1260 PNG in the built site.
-The card, `src/noldova.commitline.docs/public/assets/commitline-docs-social-2.png`, is drawn by `npm run social-card:docs` on Linux after `npm ci`: headless Chromium renders Commitline's glyph and wordmark from `@noldova/brand`, the words in the UI kit's fonts and colours, and the app capture `src/noldova.commitline.docs/screenshots/social-card-window.png`, at 1200 × 630 and twice that scale.
+The card, `src/noldova.commitline.docs/public/assets/commitline-docs-social-2.png`, is drawn by `npm run social-card:docs` on Linux after `npm ci` and `npm run install:docs`: headless Chromium renders Commitline's glyph and wordmark from `@noldova/brand`, the words in the UI kit's fonts and colours, and the app capture `src/noldova.commitline.docs/screenshots/social-card-window.png`, at 1200 × 630 and twice that scale.
 A changed card gets a new file name, with `og:image` and `twitter:image` naming it, since X keeps a card for about a week per address.
 
 The site counts visits to its production, commitline.noldova.dev, with Cloudflare Web Analytics, which sets no cookie and stores nothing in the browser.
 `VisitCounter`, started once as the app starts, adds Cloudflare's beacon, `https://static.cloudflareinsights.com/beacon.min.js`, to the page's head as a deferred script with the site's token, from the site's own script in the browser and on that host only: the prerendered pages hold no script of Cloudflare's, and the sandbox and local runs load none.
 The host, the beacon's address and the token, which every page that loads the beacon publishes, are values in `src/resources.ts`, beside the site's other values.
 
-The "Docs" workflow, `.github/workflows/docs.yml`, runs on each push to `main`: it builds the site with the organization's shared `docs-image.yml`, pinned at the `.github` repository's v2.61.0, running `npm ci --no-audit --no-fund && npm run build:docs`, into the image `ghcr.io/noldova-com/commitline-angular-docs`, tagged with the commit, then moves the image's `latest` label to it, which the sandbox follows.
+The "Docs" workflow, `.github/workflows/docs.yml`, runs on each push to `main`: it builds the site with the organization's shared `docs-image.yml`, pinned at the `.github` repository's v2.61.0, running `npm ci --no-audit --no-fund && npm run install:docs && npm run build:docs`, into the image `ghcr.io/noldova-com/commitline-angular-docs`, tagged with the commit, then moves the image's `latest` label to it, which the sandbox follows.
 Its nginx settings are the folder `src/noldova.commitline.docs/deploy/nginx`, the shared `nginx.conf` and `headers.conf` with one change: `/release-notes` and `/release-notes/`, the Changelog's old address, answer 308 to `/changelog`, keeping the query, as the website redirects its own paths.
 The site check's server, `scripts/docs/docs-site-server.ts`, answers the same, and its test checks that it and `nginx.conf` name the same redirects.
 

@@ -32,4 +32,4 @@ jobs:
       request: ${{ inputs.request }}
       install: false
       prepare-scripts: install:root build
-      lock-scripts: app/package-lock.json=relock:app
+      lock-scripts: app/package-lock.json=relock:app src/noldova.commitline.docs/package-lock.json=lock:docs

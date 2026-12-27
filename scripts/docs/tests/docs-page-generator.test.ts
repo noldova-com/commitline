@@ -9,7 +9,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 
-import { SampleFolders } from "../../../../../scripts/checks/tests/fixtures/sample-folders.fixture.ts";
+import { SampleFolders } from "../../checks/tests/fixtures/sample-folders.fixture.ts";
 import { DocsPageGenerator } from "../docs-page-generator.ts";
 import { DocsRoot } from "./fixtures/docs-root.fixture.ts";
 

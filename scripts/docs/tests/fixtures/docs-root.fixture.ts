@@ -9,7 +9,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import type { SampleFolders } from "../../../../../../scripts/checks/tests/fixtures/sample-folders.fixture.ts";
+import type { SampleFolders } from "../../../checks/tests/fixtures/sample-folders.fixture.ts";
 import { DocsPageGenerator } from "../../docs-page-generator.ts";
 
 export class DocsRoot {

@@ -8,6 +8,6 @@
 
 import path from "node:path";
 
-import { DocsSymbols } from "./docs/docs-symbols.ts";
+import { DocsSymbols } from "./docs-symbols.ts";
 
-await DocsSymbols.create(path.resolve(import.meta.dirname, "../../..")).runAsync(process.argv.slice(2));
+await DocsSymbols.create(path.resolve(import.meta.dirname, "../..")).runAsync(process.argv.slice(2));

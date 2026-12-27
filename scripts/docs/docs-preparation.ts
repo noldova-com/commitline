@@ -10,12 +10,12 @@ import { access, rm } from "node:fs/promises";
 import path from "node:path";
 import type { Writable } from "node:stream";
 
-import { ProcessException } from "../../../../scripts/processes/process.exception.ts";
+import { ProcessException } from "../processes/process.exception.ts";
 import { DocsBrand } from "./docs-brand.ts";
 import { DocsPageGenerator } from "./docs-page-generator.ts";
 
 export class DocsPreparation {
-  private static readonly DEPENDENCIES_FOLDER: string = "node_modules";
+  private static readonly DEPENDENCIES_FOLDER: string = "src/noldova.commitline.docs/node_modules";
   private static readonly MISSING_CODE: string = "ENOENT";
 
   private readonly root: string;
@@ -31,7 +31,7 @@ export class DocsPreparation {
     catch (error) {
       if (!(error instanceof Error && "code" in error && error.code === DocsPreparation.MISSING_CODE))
         throw error;
-      throw new ProcessException("The docs site builds with the root's packages, which are not installed; run npm ci first.", { cause: error });
+      throw new ProcessException("The docs site builds with its own packages, which are not installed; run npm run install:docs first.", { cause: error });
     }
     await rm(path.join(this.root, DocsPageGenerator.GENERATED_FOLDER), { recursive: true, force: true });
     const pages = new DocsPageGenerator(this.root);
