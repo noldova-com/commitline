@@ -34,7 +34,7 @@ export class DocsPageGenerator {
   private static readonly NO_RELEASE: string = "Commitline's first version isn't out yet.\nIts changes will be listed here, newest first.";
   private static readonly RELEASED_VERSION: RegExp = /^## (?!Unreleased$)(.+)$/mu;
   private static readonly DOCUMENT_TITLE: RegExp = /^# ([^\n]*)\n+/u;
-  private static readonly PAGE_LINK: RegExp = /\]\(([a-z0-9-]+)\.md(#[^)\s]*)?\)/gu;
+  private static readonly PAGE_LINK: RegExp = /\]\((?!\))(?:([a-z0-9-]+)\.md)?(#[^)\s]*)?\)/gu;
   private static readonly TEXT_ENCODING: BufferEncoding = "utf8";
 
   private readonly root: string;
@@ -84,8 +84,8 @@ export class DocsPageGenerator {
     const title = DocsPageGenerator.DOCUMENT_TITLE.exec(text);
     if (Object.isNull(title))
       throw new ProcessException(`${DocsPageGenerator.PAGES_FOLDER}/${name}${DocsPageGenerator.DOCUMENT_EXTENSION} doesn't start with its title, a "# " line.`);
-    const body = text.slice(title[0].length).replace(DocsPageGenerator.PAGE_LINK, (_link: string, target: string, anchor: string | undefined) =>
-      `](${DocsPageGenerator.SITE_LINK}${target === DocsPageGenerator.HOME_FILE ? String() : target}${anchor ?? String()})`).trimEnd();
+    const body = text.slice(title[0].length).replace(DocsPageGenerator.PAGE_LINK, (_link: string, target: string = name, anchor: string = String()) =>
+      `](${DocsPageGenerator.SITE_LINK}${target === DocsPageGenerator.HOME_FILE ? String() : target}${anchor})`).trimEnd();
     return new DocsPageFile(name, String(title[1]), body);
   }
 }

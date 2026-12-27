@@ -185,7 +185,7 @@ describe("DocsLinksDirective", () => {
     expect([notes.includes("Commitline's first version isn't out yet.\nIts changes will be listed here, newest first."), notes.includes(`](${Resources.downloadLink})`)]).toEqual([!isReleased(releasedVersion), true]);
   });
 
-  it("leaves no page's link to another page as a relative Markdown file the site can't open", () => {
-    expect(DocsCatalog.pages.filter(t => /\]\([a-z0-9-]+\.md[#)]/u.test(t.text)).map(t => t.file)).toEqual([]);
+  it("leaves no page's link to another page, or to a section of its own, as a relative address the site can't open", () => {
+    expect(DocsCatalog.pages.filter(t => /\]\((?:[a-z0-9-]+\.md[#)]|#)/u.test(t.text)).map(t => t.file)).toEqual([]);
   });
 });

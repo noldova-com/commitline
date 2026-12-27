@@ -52,4 +52,17 @@ describe("DocsPageGenerator", () => {
 
     assert.match(root.generated("pages.ts"), /"text": "What each version brings\."/u);
   });
+
+  it("links a page, a section of another page and a section of the page itself at the site's address, and leaves every other link as written", async () => {
+    const root = DocsRoot.createIn(folders, "# Changelog\n", {
+      accounts: "# Accounts\n\n[a](install.md) [b](install.md#linux) [c](home.md) [d](#several-accounts) [e](https://example.com/#x) [f]()\n",
+      home: "# Commitline\n\n[g](#start) [h](accounts.md#several-accounts)\n"
+    });
+
+    await new DocsPageGenerator(root.path).writePagesAsync();
+
+    const site = "https://commitline.noldova.dev/";
+    assert.ok(root.generated("pages.ts").includes(`"[a](${site}install) [b](${site}install#linux) [c](${site}) [d](${site}accounts#several-accounts) [e](https://example.com/#x) [f]()"`));
+    assert.ok(root.generated("pages.ts").includes(`"[g](${site}#start) [h](${site}accounts#several-accounts)"`));
+  });
 });
