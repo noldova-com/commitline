@@ -31,7 +31,7 @@ Commitline runs the Git already on your computer, with your own settings, creden
 
 ## Merging and rebasing
 
-- [Merge, cherry-pick and revert](merges.md): bring changes across, with a check for conflicts first.
+- [Merge, cherry-pick and revert](merges.md): bring changes across.
 - [Resolve conflicts](conflicts.md): the merge editor, side by side.
 - [Interactive rebase](rebase.md): reorder, squash, edit and drop commits, with a preview.
 

@@ -2,7 +2,8 @@
 
 ## Stash your changes
 
-**Stash**, on History's toolbar, puts away all your uncommitted changes, new files included, and leaves your working folder clean.
+**Stash**, on History's toolbar, puts away the uncommitted changes in this repository, new files included.
+Stash changes inside submodules separately.
 It's off when there's nothing to stash.
 Or press Ctrl+Shift+S (⌘⇧S on a Mac) while the Git view is open.
 

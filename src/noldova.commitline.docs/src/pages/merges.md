@@ -1,6 +1,6 @@
 # Merge, cherry-pick and revert
 
-Commitline merges, cherry-picks and reverts with your own Git, and tells you before you start whether it will conflict.
+Commitline merges, cherry-picks and reverts with your own Git, and can warn you about conflicts before you start.
 
 ## Merge a commit into your branch
 
@@ -9,12 +9,13 @@ Commitline merges, cherry-picks and reverts with your own Git, and tells you bef
 
 Git merges that commit into the branch you're on, and names it by its id, such as **Merging debd2c6 into main** and the message `Merge commit 'debd2c6…'`.
 To merge a branch by its name, drag its chip onto yours; see [Drag a branch onto another](#drag-a-branch-onto-another).
-Under the button, Commitline says beforehand what will happen: **Merge applies cleanly.**, or that it would conflict, naming the files.
+When a prediction is available, Commitline shows it under the button: **Merge applies cleanly.**, or that it would conflict, naming the files.
 
 ## Drag a branch onto another
 
 In History, drag a branch's chip onto another branch's chip.
-Commitline checks for conflicts without touching your files, says **No conflicts predicted**, **Already merged**, or, for example, **Conflicts predicted in two files** with their names, and offers:
+When a prediction is available, Commitline says **No conflicts predicted**, **Already merged**, or, for example, **Conflicts predicted in two files** with their names.
+It offers:
 
 | Choice | When | What it does |
 |---|---|---|
@@ -59,4 +60,5 @@ After a merge, cherry-pick or revert finishes, Ctrl+Z (⌘Z on a Mac) moves your
 See [Undo](undo.md).
 
 Cherry-pick and revert work on one commit at a time.
-Merge, cherry-pick and revert predictions need Git 2.40 or later.
+Cherry-pick and revert predictions need Git 2.40 or later.
+Predictions are unavailable if the repository defines a merge driver.

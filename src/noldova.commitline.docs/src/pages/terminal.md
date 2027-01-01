@@ -1,7 +1,6 @@
 # Terminal and command log
 
 Commitline has terminals of its own, in the bottom dock, for whatever Git or anything else you'd rather type.
-The command log shows every Git command your clicks ran.
 
 ## Open a terminal
 
@@ -45,7 +44,8 @@ Each one has its switch in **Settings › Terminal**.
 
 - Each terminal keeps up to 100 MB of output; **Output kept per terminal (MB)** sets 10 to 10,000.
   `clear` or `cls` clears it.
-- Next time Commitline starts, your terminals come back with the same shell, folder and name, but not their earlier output.
+- With **Restore terminals at start** on, Commitline tries to reopen your tabs when it starts, without their earlier output.
+  It may use another shell or your home folder.
 - Earlier commands, for the suggestions, are kept only while Commitline runs.
 
 ## The command log
