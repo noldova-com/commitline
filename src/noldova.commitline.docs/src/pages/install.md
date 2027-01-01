@@ -84,4 +84,4 @@ A few cases install differently:
 - **Linux AppImage** in a folder you can't write to: Commitline finds updates, but can't install them, and says why.
 - **macOS, outside Applications:** Commitline says **Move Commitline to Applications to get updates**, and doesn't download them until you do.
 
-What each check sends, including a once-a-day count, is on [Privacy and network](privacy.md).
+What each check sends is on [Privacy and network](privacy.md).
