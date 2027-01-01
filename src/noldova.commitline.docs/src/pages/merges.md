@@ -9,7 +9,7 @@ Commitline merges, cherry-picks and reverts with your own Git, and can warn you 
 
 Git merges that commit into the branch you're on, and names it by its id, such as **Merging debd2c6 into main** and the message `Merge commit 'debd2c6…'`.
 To merge a branch by its name, drag its chip onto yours; see [Drag a branch onto another](#drag-a-branch-onto-another).
-When a prediction is available, Commitline shows it under the button: **Merge applies cleanly.**, or that it would conflict, naming the files.
+When a prediction is available, Commitline shows it under the button: **Merge applies cleanly.**, or that it would conflict.
 
 ## Drag a branch onto another
 
