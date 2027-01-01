@@ -1,7 +1,7 @@
 # Interactive rebase
 
 An interactive rebase replays your branch's commits onto another commit, and lets you choose what happens to each one: keep, reword, edit, squash, fold or drop it.
-Commitline checks every step before you start, so you see a conflict coming.
+Commitline can warn you about conflicts before you start.
 
 ## Start a rebase
 
@@ -40,7 +40,7 @@ When a step will stop on a conflict, it says which files and why, so you can mov
 
 ![The Rebase screen for two commits of main onto fix/seed-names, each with a conflict warning, beside the Rebase preview: Step 1 will stop on a conflict](/screenshots/rebase-editor.png)
 
-The Check column needs Git 2.45 or later; with an older Git it says **Not checked on this git**.
+The Check column needs Git 2.45 or later, and a repository that defines no merge driver; otherwise it says **Not checked on this git**.
 
 ## Options
 

@@ -55,7 +55,7 @@ Either works only while the Git view shows that repository: otherwise, or while 
 
 ## What can't be taken back
 
-A fetch, a push and a force push can't be undone, since they change the remote, not just your computer.
+A fetch, a push and a force push can't be undone.
 A pull can: Ctrl+Z (⌘Z on a Mac) puts your branch back where it was.
 See [Undo](undo.md).
 

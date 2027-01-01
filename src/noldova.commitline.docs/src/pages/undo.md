@@ -45,7 +45,7 @@ The message says what to do next, such as where to look at what moved, or to tur
 
 ## What can't be undone
 
-- **Fetch, push and force push**: they change the remote, not just your computer.
+- **Fetch, push and force push**.
 - **Resolving a conflict, continuing, skipping a commit and aborting**, in a merge, rebase, cherry-pick or revert.
 - **A discard** when checkpoints are turned off.
 

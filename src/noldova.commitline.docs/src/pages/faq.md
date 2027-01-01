@@ -25,7 +25,7 @@ A repository on that server then shows its pull requests and checks.
 
 ### What can't Ctrl+Z undo?
 
-Pushes and fetches, because the remote already has them, and resolving a conflict, continuing, skipping a commit or aborting, in a merge, rebase, cherry-pick or revert.
+Pushes and fetches, and resolving a conflict, continuing, skipping a commit or aborting, in a merge, rebase, cherry-pick or revert.
 They show in **Recent actions** with Undo turned off.
 Recent actions last while Commitline is open.
 [Undo](undo.md) has the whole list.

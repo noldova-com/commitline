@@ -32,7 +32,7 @@ Commits that don't match stay in the list, dimmed.
 | **Undo commit** | Takes back the last commit, keeping its changes staged. See [Changes and commits](committing.md#take-a-commit-back). |
 | **Fetch**, **Pull**, **Push** | Keep in step with your remote. See [Fetch, pull and push](sync.md). |
 | **Branch** | Makes a new branch at the commit you're on, and switches to it. See [Branches and tags](branches.md). |
-| **Stash** | Puts all your changes away. See [Stashes, worktrees and submodules](stashes.md). |
+| **Stash** | Puts this repository's changes away. See [Stashes, worktrees and submodules](stashes.md). |
 | **Terminal** | Opens a terminal in the repository's folder. See [Terminal and command log](terminal.md). |
 
 When the window is narrow, the buttons that don't fit move into **More actions**.
@@ -62,7 +62,7 @@ Choose a commit, and the **Commit** view on the right shows it:
 | **Branch here** | Makes a branch at this commit, without switching to it. |
 | **Tag** | Makes a tag at this commit. |
 
-Under the buttons, Commitline says what a merge, cherry-pick or revert would do, before you choose it and without touching your files: **Merge applies cleanly.**, **Revert would conflict in two files**, naming them, or **Merge: already on this branch.** when your branch has the commit.
+Under the buttons, when a prediction is available, Commitline says what a merge, cherry-pick or revert would do, without touching your files: **Merge applies cleanly.**, **Revert would conflict in two files**, naming them, or **Merge: already on this branch.** when your branch has the commit.
 More on these is on [Merge, cherry-pick and revert](merges.md).
 
 ### From GitHub and Azure DevOps
@@ -75,5 +75,5 @@ See [GitHub](github.md) and [Azure DevOps](azure-devops.md).
 
 ## Drag a branch onto another
 
-Drag a branch's chip onto another branch's chip to merge, rebase, or open a pull request between them; Commitline first checks for conflicts.
+Drag a branch's chip onto another branch's chip to merge, rebase, or open a pull request between them.
 See [Merge, cherry-pick and revert](merges.md#drag-a-branch-onto-another).
