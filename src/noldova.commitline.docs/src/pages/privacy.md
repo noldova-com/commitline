@@ -8,7 +8,7 @@ This page lists what it keeps, everything it connects to, and why.
 Commitline sends no crash reports, and nothing about how you use it beyond its update checks.
 To find updates, it reads its update feed at updates.commitline.noldova.com.
 Each check sends the app's name, version, system and processor type.
-A check can also send the word "daily", which helps us estimate how many copies are in use each day.
+A check can also send the word "daily", which helps us estimate how many copies are in use.
 It sends no cookie and no identifier.
 New versions download from GitHub's release file host, which sees your IP address under GitHub's own privacy policy.
 In Settings, **Check for updates** decides when Commitline checks: **Automatically**, the default, **Only at start**, or **Only when I ask**.
