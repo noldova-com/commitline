@@ -8,7 +8,7 @@ See [Getting started](getting-started.md#1-check-your-git).
 
 ### Can I use it on my computer?
 
-Commitline runs on Windows 10 or later on x64, or Windows 11 on ARM64; macOS 13 Ventura or later, on Apple silicon or Intel; and Linux on x64 or ARM64, on Debian 11, Ubuntu 20.04 or later, or another distribution with glibc 2.31 or newer.
+Commitline runs on Windows 10 or later on x64, or Windows 11 on ARM64; macOS 13 Ventura or later, on Apple silicon or Intel; and Linux on x64 or ARM64, on Debian 12, Ubuntu 22.04 or later, or another distribution with glibc 2.34 or newer.
 See [Install](install.md).
 
 ### Does it work with GitLab, Bitbucket or my own server?
