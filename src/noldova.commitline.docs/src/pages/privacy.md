@@ -5,7 +5,7 @@ This page lists what it keeps, everything it connects to, and why.
 
 ## Crash reports and usage
 
-Commitline sends no crash reports, and nothing about how you use it beyond its daily update check.
+Commitline sends no crash reports, and nothing about how you use it beyond its update checks.
 To find updates, it reads its update feed at updates.commitline.noldova.com.
 Each check sends the app's name, version, system and processor type.
 Once a day, it also sends the word "daily", so we can count how many copies are in use.

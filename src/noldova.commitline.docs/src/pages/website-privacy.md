@@ -2,21 +2,21 @@
 
 This website has no advertising, accounts or payment forms.
 It sets no cookies and keeps no browsing profile.
-It counts visits without cookies, as described below.
+It counts visits, as described below.
 
 ## Your appearance preference
 
-If you choose a theme, this website saves that choice in your browser's local storage.
+If you choose a theme, this website saves that choice in your browser's local storage, if the browser allows it.
 It is used only to remember Light, Dark or System and is not sent to a server.
-Clearing this site's browser data restores the system default.
+With no saved choice, the site follows your system.
 
 ## Visit counts
 
 To learn which pages people read, this website uses Cloudflare Web Analytics.
-For each page view, it records the page, the site that linked to it, the country, the kind of browser, system and device, and how fast the page loaded.
-It sets no cookie, stores nothing in your browser, leaves out the part of the address after "?", and doesn't fingerprint you or follow you from site to site.
-We see only totals.
 Its script loads from Cloudflare's address, static.cloudflareinsights.com, and Cloudflare handles the data under its own privacy policy.
+The reports show the page, the site that linked to it, the country, the browser, the operating system, the kind of device, how the page was opened, and how fast it loaded and responded.
+We see only totals.
+Cloudflare explains each field in [its documentation](https://developers.cloudflare.com/web-analytics/data-metrics/).
 
 ## Assets and external links
 
@@ -27,7 +27,7 @@ Source-code and support links open GitHub, and the X link opens X; each site's o
 ## The Commitline app
 
 This page is about the website.
-What the app keeps on your computer, and every address it connects to, are on [Privacy and network](privacy.md).
+What the app keeps on your computer, and the addresses it connects to, are on [Privacy and network](privacy.md).
 
 ## Hosting
 
@@ -35,8 +35,8 @@ Cloudflare receives each request to this website, including your IP address and 
 It keeps a log of these requests for a while, and Noldova can see it there.
 Noldova's own servers then serve the page.
 For each request, they record the page's address without the part after "?", the time, how the request was answered and how long it took.
+If a request breaks off, an error record can hold the page's full address.
 They don't record your IP address, your browser or the site that sent you.
 Each server keeps these records in a fixed amount of space, where newer ones overwrite the oldest, and they're gone when that server is replaced.
-They are never copied elsewhere.
 
 Questions about privacy: privacy@noldova.com.

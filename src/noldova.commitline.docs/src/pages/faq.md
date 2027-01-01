@@ -53,9 +53,9 @@ See [Accounts and hosts](accounts.md#sign-in-to-azure-devops).
 
 ### What does Commitline send?
 
-It sends no crash reports, and nothing about your use beyond its daily update check.
+It sends no crash reports, and nothing about your use beyond its update checks.
 Author pictures come from your repository's host, or from Gravatar, which is on by default and can be turned off in Settings.
-[Privacy and network](privacy.md) lists every address.
+[Privacy and network](privacy.md) lists the addresses.
 
 ### Where does Commitline keep its data?
 
